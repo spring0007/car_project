@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">暫無音樂</string>
+    <string name="no_install_app">無法啟動應用程式</string>
+    <string name="apps_no_install">應用程式尚未安裝</string>
+    <string name="not_connected">未連線</string>
+    <string name="connected">已連線</string>
+    <string name="music">音樂</string>
+    <string name="music_artist">歌手</string>
+    <string name="navigation">導航</string>
+    <string name="video">影片</string>
+    <string name="android_auto">Android Auto</string>
+</resources>

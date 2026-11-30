@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">कोई संगीत नहीं</string>
+    <string name="no_install_app">ऐप लॉन्च नहीं किया जा सकता</string>
+    <string name="apps_no_install">ऐप इंस्टॉल नहीं है</string>
+    <string name="not_connected">कनेक्ट नहीं है</string>
+    <string name="connected">कनेक्ट है</string>
+    <string name="music">संगीत</string>
+    <string name="music_artist">कलाकार</string>
+    <string name="navigation">नेविगेशन</string>
+    <string name="video">वीडियो</string>
+    <string name="android_auto">Android Auto</string>
+</resources>

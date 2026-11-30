@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">Sin música</string>
+    <string name="no_install_app">No se puede iniciar la aplicación</string>
+    <string name="apps_no_install">La aplicación no está instalada</string>
+    <string name="not_connected">No conectado</string>
+    <string name="connected">Conectado</string>
+    <string name="music">Música</string>
+    <string name="music_artist">Artista</string>
+    <string name="navigation">Navegación</string>
+    <string name="video">Vídeo</string>
+    <string name="android_auto">Android Auto</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">Δεν υπάρχει μουσική</string>
+    <string name="no_install_app">Δεν είναι δυνατή η εκκίνηση της εφαρμογής</string>
+    <string name="apps_no_install">Η εφαρμογή δεν είναι εγκατεστημένη</string>
+    <string name="not_connected">Μη συνδεδεμένο</string>
+    <string name="connected">Συνδεδεμένο</string>
+    <string name="music">Μουσική</string>
+    <string name="music_artist">Καλλιτέχνης</string>
+    <string name="navigation">Πλοήγηση</string>
+    <string name="video">Βίντεο</string>
+    <string name="android_auto">Android Auto</string>
+</resources>

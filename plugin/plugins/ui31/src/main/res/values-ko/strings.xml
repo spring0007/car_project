@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">음악 없음</string>
+    <string name="no_install_app">앱을 실행할 수 없습니다</string>
+    <string name="apps_no_install">앱이 설치되어 있지 않습니다</string>
+    <string name="not_connected">연결되지 않음</string>
+    <string name="connected">연결됨</string>
+    <string name="music">음악</string>
+    <string name="music_artist">아티스트</string>
+    <string name="navigation">내비게이션</string>
+    <string name="video">비디오</string>
+    <string name="android_auto">Android Auto</string>
+</resources>

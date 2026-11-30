@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">音楽がありません</string>
+    <string name="no_install_app">アプリを起動できません</string>
+    <string name="apps_no_install">アプリがインストールされていません</string>
+    <string name="not_connected">未接続</string>
+    <string name="connected">接続済み</string>
+    <string name="music">音楽</string>
+    <string name="music_artist">アーティスト</string>
+    <string name="navigation">ナビゲーション</string>
+    <string name="video">ビデオ</string>
+    <string name="android_auto">Android Auto</string>
+</resources>

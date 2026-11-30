@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="app_name_text_size">20sp</dimen>
+    <dimen name="tv_app_margin_top">10dp</dimen>
+    <dimen name="ll_height">600dp</dimen>
+    <dimen name="ll_width">800dp</dimen>
+    <dimen name="app_icon_width">90dp</dimen>
+    <dimen name="app_icon_height">160dp</dimen>
+    <dimen name="app_icon_margin">20dp</dimen>
+    <dimen name="app_icon_tv_width">90dp</dimen>
+    <dimen name="app_icon_tv_margin">10dp</dimen>
+    <dimen name="app_icon_tv_size">20sp</dimen>
+
+    <dimen name="music_control_margin_bottom">15dp</dimen>
+
+    <dimen name="app_icon_size">110dp</dimen>
+    <dimen name="text_padding">15dp</dimen>
+    <dimen name="music_artist_text_size">24sp</dimen>
+    <dimen name="img_song_art_bg_size">144dp</dimen>
+    <dimen name="iv_radio_image_size">50dp</dimen>
+    <dimen name="text_18sp">18sp</dimen>
+    <dimen name="text_24sp">24sp</dimen>
+    <dimen name="iv_radio_icon_width">67dp</dimen>
+    <dimen name="iv_radio_icon_height">66dp</dimen>
+    <dimen name="recycle_app_icon_size">62dp</dimen>
+    <dimen name="app_icon_bg_size">62dp</dimen>
+    <dimen name="space_item">37dp</dimen>
+    <dimen name="host_cell_size">40dp</dimen>
+    <dimen name="clockTime_size">54sp</dimen>
+    <dimen name="tc_date_size">22sp</dimen>
+    <dimen name="navigation_icon_size">77dp</dimen>
+    <dimen name="navigation_text_size">18sp</dimen>
+    <dimen name="radio_icon_width">31dp</dimen>
+    <dimen name="radio_icon_height">26dp</dimen>
+    <dimen name="bt_state_icon_width">35dp</dimen>
+    <dimen name="bt_state_icon_height">53dp</dimen>
+    <dimen name="bt_state_icon_margin">20dp</dimen>
+    <dimen name="img_music_logo_size">23dp</dimen>
+    <dimen name="text_22sp">22sp</dimen>
+
+</resources>
