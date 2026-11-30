@@ -130,6 +130,9 @@ class UIActivity : Activity(), View.OnClickListener {
         //initFreeformControl()
         //Settings.System.putString(contentResolver, "ui_has_freeform", "true")
 
+        // 初始化 IconManager（提供 Resources，供 getPackageIconMap 推导资源名），必须在设置图标映射之前
+        IconManager.initialize(this)
+
         // 设置主题模式，并同步到 IconManager
         AppsCustomizeControl.setPluginThemeMode(
             AppsCustomizeConfig.Builder()
@@ -153,9 +156,6 @@ class UIActivity : Activity(), View.OnClickListener {
                 .setPluginOtherBgName("ic_other_app3")
                 .build()
         )
-
-        // 初始化 IconManager，预加载资源
-        IconManager.initialize(this)
 
     }
 
