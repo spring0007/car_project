@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <dimen name="app_name_text_size">20sp</dimen>
-    <dimen name="tv_app_margin_top">10dp</dimen>
-    <dimen name="ll_height">600dp</dimen>
     <dimen name="ll_width">800dp</dimen>
     <dimen name="app_icon_width">90dp</dimen>
     <dimen name="app_icon_height">160dp</dimen>
@@ -12,11 +9,8 @@
     <dimen name="app_icon_tv_margin">10dp</dimen>
     <dimen name="app_icon_tv_size">20sp</dimen>
 
-    <dimen name="music_control_margin_bottom">15dp</dimen>
-
     <dimen name="app_icon_size">110dp</dimen>
     <dimen name="text_padding">15dp</dimen>
-    <dimen name="music_artist_text_size">24sp</dimen>
     <dimen name="img_song_art_bg_size">144dp</dimen>
     <dimen name="iv_radio_image_size">50dp</dimen>
     <dimen name="text_18sp">18sp</dimen>

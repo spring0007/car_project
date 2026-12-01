@@ -50,25 +50,21 @@ import com.launcher.ui31.adapter.AppPopAdapter
 import com.launcher.ui31.databinding.UiActivityBinding
 import com.launcher.ui31.utils.IconManager
 import com.launcher.ui31.view.MusicWidget
-import kotlinx.coroutines.Runnable
 import java.io.File
 import kotlin.math.abs
 
 class UIActivity : Activity(), View.OnClickListener {
 
-    private val TAG = UIActivity::class.simpleName
     private lateinit var mViewBinding: UiActivityBinding
 
     private lateinit var mediaControl: AwellMediaControl
     private lateinit var musicWidget: MusicWidget
 
-    val PERMISSION_REQUEST_CODE: Int = 100
-
     private lateinit var appInfoAdapter: AppInofAdapter
     private lateinit var allAppInfoList: List<AppInfo>
     private lateinit var showAppInfoList: ArrayList<AppInfo>
-    lateinit var popupWindow: PopupWindow
-    private lateinit var placehodlerInfo: AppInfo
+    private lateinit var popupWindow: PopupWindow
+    private lateinit var placeholderInfo: AppInfo
 
     private var handler: Handler? = null
     private var startX = 0f
@@ -90,10 +86,9 @@ class UIActivity : Activity(), View.OnClickListener {
         LogUtil.setIsDebuggable()
 
         initView()
-
         initMediaMusic()
 
-        initTouchAndSpeedListener()
+        initTouchDetection()
         initBroadcastReceiver()
         AppsCustomizeControl.setActivity(this)
 
@@ -104,22 +99,13 @@ class UIActivity : Activity(), View.OnClickListener {
         AppsCustomizeControl.setPluginThemeMode(
             AppsCustomizeConfig.Builder()
                 .setIconSize(resources.getDimensionPixelSize(R.dimen.app_icon_size))
-                //.setFontSizeSp(resources.getDimensionPixelSize(R.dimen.font_size_sp)) // 20
-                //.setIconOffsetY(resources.getDimensionPixelSize(R.dimen.icon_offset_y))
                 .setIconTextPadding(resources.getDimensionPixelSize(R.dimen.text_padding))
                 .setThemeMode(0xff)
                 .setRefresh(false)
-            //    .setTextLine(1)
                 .setIconMap(IconManager.getPackageIconMap())
                 .setPluginPackageName("com.launcher.ui31")
-            //    .setIconSizeSame(true)
-                //.setCellWidthDp(resources.getDimensionPixelSize(R.dimen.cell_width))
-                //.setCellHeightDp(resources.getDimensionPixelSize(R.dimen.cell_height))
                 .setAutoHeightGap(true)
                 .setAutoWidthGap(true)
-//                .setBackgroundTheme(2)
-//                .setRowCount(3)
-//                .setColumnCount(5)
                 .setPluginOtherBgName("ic_other_app3")
                 .build()
         )
@@ -130,7 +116,6 @@ class UIActivity : Activity(), View.OnClickListener {
         LogUtil.i("onResume")
         setBtstatus()
         verifyInstalledApps()
-
     }
 
     override fun onPause() {
@@ -139,9 +124,9 @@ class UIActivity : Activity(), View.OnClickListener {
     }
 
     /**
-     * 初始化长按切换壁纸和监听gps速度变化
+     * 初始化长按切换壁纸所需的 Handler / 触摸阈值
      */
-    private fun initTouchAndSpeedListener() {
+    private fun initTouchDetection() {
         handler = Handler(Looper.getMainLooper())
         viewConfiguration = ViewConfiguration.get(this)
     }
@@ -149,19 +134,14 @@ class UIActivity : Activity(), View.OnClickListener {
     private fun initView() {
         clickStartApp()
         initAddAppView()
-
     }
 
 
-    @SuppressLint("UseCompatLoadingForDrawables")
     private fun initAddAppView() {
         showAppInfoList = ArrayList<AppInfo>()
         allAppInfoList = ArrayList<AppInfo>()
 
-        placehodlerInfo = createMismatchPlaceholder();
-        // 获取已保存需要显示的app包名，如果没有，则显示默认
-        //myDbHelper = MyDbHelper(this, "show_app", null, 1)
-        //sqLiteDatabase = myDbHelper.writableDatabase
+        placeholderInfo = createMismatchPlaceholder()
 
         appInfoAdapter =
             AppInofAdapter(this, showAppInfoList, showPopupI, addSelectAppCallback)
@@ -170,8 +150,8 @@ class UIActivity : Activity(), View.OnClickListener {
         mViewBinding.rvAppsList.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         mViewBinding.rvAppsList.adapter = appInfoAdapter
 
-        // item水平方向间距40dp，首尾与容器的间距也是40dp
-        val horizontalSpacing = resources.getDimensionPixelSize(R.dimen.space_item) //(40 * resources.displayMetrics.density).toInt()
+        // item 水平方向间距，首尾与容器的间距一致
+        val horizontalSpacing = resources.getDimensionPixelSize(R.dimen.space_item)
         mViewBinding.rvAppsList.addItemDecoration(object : RecyclerView.ItemDecoration() {
             override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
                 val position = parent.getChildAdapterPosition(view)
@@ -179,36 +159,19 @@ class UIActivity : Activity(), View.OnClickListener {
                 outRect.right = horizontalSpacing
             }
         })
-
-        Thread {
-            showHostApp()
-        }.start()
-
-    }
-
-    private fun showHostApp() {
-        // 刷新应用列表
-        refreshAppListAsync()
-
-        runOnUiThread {
-            appInfoAdapter.setContentList(showAppInfoList)
-            appInfoAdapter.notifyDataSetChanged()
-        }
     }
 
     val addSelectAppCallback: AddSelectAppCallback = object : AddSelectAppCallback {
-        @SuppressLint("NotifyDataSetChanged")
         override fun addAppInfo(appInfo: AppInfo) {
             for (pack in showAppInfoList)
-                if (pack.package_name.equals(appInfo.package_name)) {
-                    popupWindow.dismiss()
+                if (pack.package_name == appInfo.package_name) {
                     showPopupI.hidePopup()
                     return
                 }
-            showAppInfoList.remove(placehodlerInfo)
+            showAppInfoList.remove(placeholderInfo)
 
             showAppInfoList.add(appInfo)
-            showAppInfoList.add(placehodlerInfo)
+            showAppInfoList.add(placeholderInfo)
             appInfoAdapter.setContentList(showAppInfoList)
             AppListStorage.addItem(this@UIActivity, appInfo.package_name)
 
@@ -217,9 +180,9 @@ class UIActivity : Activity(), View.OnClickListener {
         }
 
         override fun removeAppInfo(packageName: String?) {
-            AppListStorage.removeItem(this@UIActivity, packageName);
+            AppListStorage.removeItem(this@UIActivity, packageName)
             for (pack in showAppInfoList)
-                if (pack.package_name.equals(packageName)) {
+                if (pack.package_name == packageName) {
                     showAppInfoList.remove(pack)
                     break
                 }
@@ -231,7 +194,6 @@ class UIActivity : Activity(), View.OnClickListener {
     private val showPopupI: ShowPopupI = object : ShowPopupI {
         override fun showPopup() {
             showPopupAllApp()
-           // backgroundAlpha(0.1f)
         }
 
         override fun hidePopup() {
@@ -241,16 +203,11 @@ class UIActivity : Activity(), View.OnClickListener {
 
     private fun showPopupAllApp() {
         val view: View = LayoutInflater.from(this).inflate(R.layout.layout_allapp, null)
-        
-        // 计算屏幕尺寸的 80% 和 60%
-        //val displayMetrics = resources.displayMetrics
-       // val popupWidth = (displayMetrics.widthPixels * 0.8).toInt()
-        //val popupHeight = (displayMetrics.heightPixels * 0.8).toInt()
-        
+
         popupWindow = PopupWindow(
             view,
-            WindowManager.LayoutParams.MATCH_PARENT  ,
-           WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
             true
         )
 
@@ -263,21 +220,21 @@ class UIActivity : Activity(), View.OnClickListener {
         val rvPop = view.findViewById<RecyclerView>(R.id.rv_pop_allapp)
         val gridLayoutManager = GridLayoutManager(this, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
-        
-        // 添加垂直方向间隔（50dp）- 只在行与行之间有间隔
+
+        // 行与行之间间隔 20dp
         val verticalSpacing = (20 * resources.displayMetrics.density).toInt()
         rvPop.addItemDecoration(object : RecyclerView.ItemDecoration() {
-            override fun getItemOffsets(outRect: android.graphics.Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+            override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
                 outRect.top = verticalSpacing
                 outRect.bottom = verticalSpacing
             }
         })
-        
-        val appInfoAdapter = AppPopAdapter(this, allAppInfoList, addSelectAppCallback)
-        rvPop.layoutManager = gridLayoutManager
-        rvPop.adapter = appInfoAdapter
 
-        popupWindow.showAtLocation(findViewById(android.R.id.content), Gravity.CENTER, 0,0)
+        val popAdapter = AppPopAdapter(this, allAppInfoList, addSelectAppCallback)
+        rvPop.layoutManager = gridLayoutManager
+        rvPop.adapter = popAdapter
+
+        popupWindow.showAtLocation(findViewById(android.R.id.content), Gravity.CENTER, 0, 0)
     }
 
 
@@ -285,15 +242,10 @@ class UIActivity : Activity(), View.OnClickListener {
     private fun initBroadcastReceiver() {
         // 注册不需要 dataScheme 的广播
         val filter = IntentFilter()
-        filter.addAction(CommonData.BROADCAST_LAMP_SWITCH)
         filter.addAction(CommonData.ACTION_ZLINK)
         filter.addAction(CommonData.ACTION_SHOW_ALL_APP)
-        filter.addAction(CommonData.BROADCAST_MEDIA_EXIT)
-        filter.addAction(CommonData.ACTION_SPEED_UNIT_CHANGE)
-        filter.addAction(CommonData.ACTION_TOP_SESSION_CHANGE)
-        filter.addAction("awellauto.backcar.on")
-
         filter.addAction("com.awell.360floatview.fullscreen")
+        filter.addAction("awellauto.backcar.on")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(receiver, filter, RECEIVER_EXPORTED)
         } else {
@@ -314,9 +266,7 @@ class UIActivity : Activity(), View.OnClickListener {
 
     override fun onDestroy() {
         super.onDestroy()
-        //        mMediaListener.cleanup()
         unregisterReceiver(receiver)
-        //systemUIClient.unbindService(this)
         AppsCustomizeControl.setActivity(null)
         cancelLongPressDetection()
         AppsCustomizeControl.hideApps()
@@ -333,8 +283,6 @@ class UIActivity : Activity(), View.OnClickListener {
      *
      */
     private fun initMediaMusic() {
-
-//        mMediaListener.initDependencies(baseContext)
         mediaControl = AwellMediaControl()
         mediaControl.bindDataService(this)
         mediaControl.updateMusicView = mediaImpl
@@ -343,7 +291,6 @@ class UIActivity : Activity(), View.OnClickListener {
         musicWidget.setMediaLibrary(mediaControl)
         musicWidget.setActivity(this, musicWidget)
         mediaControl.refreshCurrentMediaState()
-
     }
 
 
@@ -352,24 +299,8 @@ class UIActivity : Activity(), View.OnClickListener {
             val action = intent?.action
             LogUtil.i("action=$action")
             when (action) {
-                CommonData.BROADCAST_LAMP_SWITCH -> {
-                    if (intent.getIntExtra("lamplet_state", 0) == 1) {
-                       // mViewBinding.ivLampSwitchBg.setImageResource(R.drawable.open)
-                    } else {
-                       // mViewBinding.ivLampSwitchBg.setImageResource(R.drawable.off)
-                    }
-                }
-
-                CommonData.BROADCAST_MEDIA_EXIT -> {
-                    val pkg = intent.getStringExtra("package")
-                    if (pkg != null && (pkg == "cn.kuwo.kwmusiccar" || pkg == "exitAll")) {
-
-                    }
-                }
-
                 CommonData.ACTION_ZLINK -> {
                     val zlinkStatus = intent.getStringExtra("status")
-                    val phoneMode = intent.getStringExtra("phoneMode")
                     LogUtil.d("zlinkStatus:$zlinkStatus")
                     if (zlinkStatus == null) {
                         return
@@ -378,30 +309,23 @@ class UIActivity : Activity(), View.OnClickListener {
                         if ("REFRESH_JEPG" == zlinkStatus) {
                             updateCarplayImageAlbum()
                         }
-                        musicWidget.setCarPlayData(zlinkStatus, phoneMode)
+                        musicWidget.setCarPlayData(zlinkStatus)
                     }
                 }
 
                 CommonData.ACTION_SHOW_ALL_APP -> {
-                    Settings.System.putString(contentResolver, "freeform_launcher_idle", "0");
+                    Settings.System.putString(contentResolver, "freeform_launcher_idle", "0")
                     LogUtil.w("freeform_launcher_idle,0")
                     AppsCustomizeControl.showApps(findViewById<ViewGroup>(android.R.id.content))
                 }
 
-
-                CommonData.ACTION_TOP_SESSION_CHANGE -> {
-                    val sessionTopPkg = intent.getStringExtra(CommonData.EXTRA_TOP_PACKAGE)
-                    handleMediaPlaybackResult(sessionTopPkg!!, "start", 3, 4)
-                }
                 "com.awell.360floatview.fullscreen",
-		        "awellauto.backcar.on" -> {
-                    val freePkg = Settings.System.getString(contentResolver,"freeform_app_package_name")
-                    if("cn.cardoor.zt360".equals(freePkg)) {
-                        // 检查 popupWindow 是否已初始化
+                "awellauto.backcar.on" -> {
+                    val freePkg = Settings.System.getString(contentResolver, "freeform_app_package_name")
+                    if ("cn.cardoor.zt360" == freePkg) {
                         if (::popupWindow.isInitialized && popupWindow.isShowing) {
                             popupWindow.dismiss()
                         }
-                        //systemUIClient.fullScreenFreeform()
                     }
                 }
                 Intent.ACTION_PACKAGE_REMOVED -> {
@@ -430,40 +354,6 @@ class UIActivity : Activity(), View.OnClickListener {
         }
     }
 
-    fun handleMediaPlaybackResult(value1: String, value2: String, value3: Int, value4: Int) {
-
-        val oldPlayingPackage = mediaControl.getCurrentPkgName()
-        val isStartCommand = "start" == value2
-        val isStopCommand = "stop" == value2
-        val isValidPackage = !TextUtils.isEmpty(value1)
-        // 处理本地音乐的特殊情况
-        if (isValidPackage && (value1.contains("localmusic") || value1.contains("com.awell.bluetooth") || value1.contains(
-                "/system/bin/gocsdk"
-            )) && isStartCommand
-        ) {
-//            mMediaListener.removeCallbacks()
-            return
-        }
-
-        // 处理停止播放的情况
-        //if (isValidPackage && isStopCommand) {
-        //    mMediaListener.setCurrentPlayingPackage(null);
-        //    return;
-        //}
-
-        // 处理开始播放的情况
-        if (isValidPackage && isStartCommand) {
-            // 当前没有播放或切换到新包时，更新并启动回调
-            if (oldPlayingPackage != null && oldPlayingPackage != value1) {
-//                mMediaListener.togglePause() //有些播放器未暂停，手动暂停
-//                mMediaListener.removeCallbacks()
-            }
-
-//            mMediaListener.setPlayingPackage(value1)
-//            mMediaListener.startCallbacks()
-        }
-    }
-
     /**
      * 实现媒体回调接口
      * 更新媒体信息FM、音乐播放等
@@ -476,8 +366,7 @@ class UIActivity : Activity(), View.OnClickListener {
             ) {
                 runOnUiThread {
                     if ("com.awell.radio" != pkg)
-                        musicWidget.switchMediaController(pkg, command, mediaType, currentMedia)
-
+                        musicWidget.switchMediaController(pkg, command, mediaType)
                 }
             }
 
@@ -546,31 +435,20 @@ class UIActivity : Activity(), View.OnClickListener {
 
             override fun updateViewRadioFreq(bundle: Bundle, fmOrAm: String, freq: String, unit: String ) {
                 runOnUiThread {
-                    runOnUiThread(java.lang.Runnable {
-                        mViewBinding.layoutRadioLayout.tvRadioFreq.text = freq
-                        mViewBinding.layoutRadioLayout.tvRadioAmFm.text = fmOrAm
-                        mViewBinding.layoutRadioLayout.tvRadioFreqUnit.setText(unit)
-                    })
+                    mViewBinding.layoutRadioLayout.tvRadioFreq.text = freq
+                    mViewBinding.layoutRadioLayout.tvRadioAmFm.text = fmOrAm
+                    mViewBinding.layoutRadioLayout.tvRadioFreqUnit.setText(unit)
                 }
             }
 
             override fun handleOriginBundle(bundle: Bundle) {
                 //todo update music widget
-                val status = bundle.getString(AwellTool.STATUS_ACCEPT, AwellTool.DEFAULT_S)
-
             }
         }
     }
 
     private fun clickStartApp() {
-
-
         mViewBinding.hostApps.setOnClickListener {
-
-//            LogUtil.w("freeform_launcher_idle,0")
-//            systemUIClient.hideFreeform()
-//            Settings.System.putString(contentResolver, "freeform_launcher_idle", "0");
-//            systemUIClient.fullScreenFreeform()
             AppsCustomizeControl.showApps(this.findViewById<ViewGroup>(android.R.id.content))
         }
 
@@ -581,39 +459,15 @@ class UIActivity : Activity(), View.OnClickListener {
             startActivity(btIntent)
         }
 
-//        mViewBinding.freeformFullScreen.setOnClickListener(this)
-//        mViewBinding.freeformFullScreen.setOnLongClickListener {
-//            cancelLongPressDetection()
-//            val mIntent = Intent()
-//            mIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-//            mIntent.setPackage("com.awell.carsetting")
-//            mIntent.component =
-//                ComponentName("com.awell.carsetting", "com.awell.carsetting.MainActivity")
-//            mIntent.putExtra("SelectDefaultId", 3)
-//            mIntent.putExtra("SelectDefaultFragment", 30)
-//            startActivity(mIntent)
-//            true
-//        }
-
-
         mViewBinding.layoutRadioLayout.layoutRadioLayout.setOnClickListener(this)
         mViewBinding.layoutRadioLayout.ivRadioNext.setOnClickListener(this)
         mViewBinding.layoutRadioLayout.ivRadioPre.setOnClickListener(this)
-       // mViewBinding.layoutRadioLayout.ivRadioPlayPause.setOnClickListener(this)
         mViewBinding.layoutRadioLayout.tvRadioAmFm.setOnClickListener(this)
-
     }
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         AppsCustomizeControl.hideApps()
-//        Settings.System.putString(contentResolver, "freeform_launcher_idle", "1");
-//        LogUtil.w("freeform_launcher_idle,1")
-//        findViewById<ImageView>(R.id.freeform_image).post {
-//            if (findViewById<ImageView>(R.id.freeform_image).isVisibleOnScreen()) {
-//                updateImagePosition(findViewById(R.id.freeform_image), " back press")
-//            }
-//        }
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -621,23 +475,23 @@ class UIActivity : Activity(), View.OnClickListener {
         AppsCustomizeControl.hideApps()
     }
 
-    private fun startActivity(packName: String, className: String?) {
-        val intent = packageManager.getLaunchIntentForPackage(packName)
+    private fun startActivity(packName: String) {
+        val intent = packageManager.getLaunchIntentForPackage(packName) ?: return
         var isboot = true
-        if (intent != null) {
-            for (index in IconCache.WorkSpacePackageName.indices) {
-                if (packName != IconCache.WorkSpacePackageName[index]) {
-                    isboot = false
-                    break
-                }
+        for (index in IconCache.WorkSpacePackageName.indices) {
+            if (packName != IconCache.WorkSpacePackageName[index]) {
+                isboot = false
+                break
             }
-            if (packName.contains("com.autonavi")) {
-                if (isboot) Settings.System.putString(getContentResolver(), "boot_apk1", packName)
-            } else {
-                if (isboot) Settings.System.putString(getContentResolver(), "boot_apk2", packName)
-            }
-            startActivity(intent)
         }
+        if (isboot) {
+            Settings.System.putString(
+                getContentResolver(),
+                if (packName.contains("com.autonavi")) "boot_apk1" else "boot_apk2",
+                packName
+            )
+        }
+        startActivity(intent)
     }
 
 
@@ -690,19 +544,18 @@ class UIActivity : Activity(), View.OnClickListener {
     private fun startLongPressDetection() {
         cancelLongPressDetection()
 
-        longPressRunnable = Runnable { // 只有事件没有被消费且长按可能时才触发
+        val runnable = Runnable { // 只有事件没有被消费且长按可能时才触发
             if (!isEventConsumedByChild && isLongPressPossible) {
                 handleLongPressAction()
             }
         }
-        handler?.postDelayed(
-            longPressRunnable!!, ViewConfiguration.getLongPressTimeout().toLong()
-        )
+        longPressRunnable = runnable
+        handler?.postDelayed(runnable, ViewConfiguration.getLongPressTimeout().toLong())
     }
 
     private fun cancelLongPressDetection() {
-        if (longPressRunnable != null) {
-            handler?.removeCallbacks(longPressRunnable!!)
+        longPressRunnable?.let {
+            handler?.removeCallbacks(it)
             longPressRunnable = null
         }
     }
@@ -714,77 +567,59 @@ class UIActivity : Activity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
             mViewBinding.layoutRadioLayout.ivRadioNext.id -> {
-                if (ClickUtils.isFastClick())
-                    return
-                mediaControl.sendStrToHost(AwellTool.RADIO.NEXT)
-
-            }
-            mViewBinding.layoutRadioLayout.ivRadioPre.id -> {
-                if (ClickUtils.isFastClick()) {
-                    return
+                if (!ClickUtils.isFastClick()) {
+                    mediaControl.sendStrToHost(AwellTool.RADIO.NEXT)
                 }
-                mediaControl.sendStrToHost(AwellTool.RADIO.PREVIOUS)
             }
-//            mViewBinding.layoutRadioLayout.ivRadioPlayPause.id -> {
-//            }
+
+            mViewBinding.layoutRadioLayout.ivRadioPre.id -> {
+                if (!ClickUtils.isFastClick()) {
+                    mediaControl.sendStrToHost(AwellTool.RADIO.PREVIOUS)
+                }
+            }
+
             mViewBinding.layoutRadioLayout.tvRadioAmFm.id -> {
                 mediaControl.sendStrToHost(AwellTool.RADIO.SET_FMAM)
             }
+
             mViewBinding.layoutRadioLayout.layoutRadioLayout.id -> {
-                startActivity("com.awell.radio", "com.awell.radio.AwellFmActivity")
+                startActivity("com.awell.radio")
             }
+
             mViewBinding.ivNavigationBg.id -> {
                 val navPkg = SystemProperties.get("persist.sys.navi.packagename", "")
-                if (TextUtils.isEmpty(navPkg) || !getNaviApps(navPkg)) startActivity(
-                    "com.awell.navigation",
-                    "com.awell.navigation.MainActivity"
-                )
-                else {
-                    val intent = this.getPackageManager().getLaunchIntentForPackage(navPkg!!)
+                if (TextUtils.isEmpty(navPkg) || !getNaviApps(navPkg)) {
+                    startActivity("com.awell.navigation")
+                } else {
+                    val intent = packageManager.getLaunchIntentForPackage(navPkg)
                     if (intent != null) {
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         startActivity(intent)
                     } else {
-                        startActivity("com.awell.navigation", "com.awell.navigation.MainActivity")
+                        startActivity("com.awell.navigation")
                     }
                 }
             }
+
             mViewBinding.tvNavigationText.id,
             mViewBinding.ivNavigationIcon.id -> {
-                startActivity("com.zjinnova.zlink", "com.zjinnova.android.zlink.features.main.MainActivity")
-
+                startActivity("com.zjinnova.zlink")
             }
+
             mViewBinding.tvVideoText.id,
             mViewBinding.ivVideoIcon.id -> {
-                startActivity("com.awell.localvideo", "com.awell.localvideo.activity.VideoListActivity")
+                startActivity("com.awell.localvideo")
             }
-
-
         }
     }
 
     private fun updateAppListAfterUninstall(packageName: String) {
-        // Remove from showAppInfoList
-        val iterator: MutableIterator<AppInfo?> = showAppInfoList.iterator()
-        while (iterator.hasNext()) {
-            val appInfo = iterator.next()
-            if (appInfo != null && packageName == appInfo.package_name) {
-                iterator.remove()
-                break
-            }
+        showAppInfoList.removeAll { it.package_name == packageName }
+        AppListStorage.removeItem(this, packageName)
+
+        runOnUiThread {
+            appInfoAdapter.setContentList(showAppInfoList)
         }
-
-        // Remove from database
-        AppListStorage.removeItem(this, packageName);
-
-        // Refresh the adapter
-        runOnUiThread(object : Runnable {
-            override fun run() {
-                if (appInfoAdapter != null) {
-                    appInfoAdapter.setContentList(showAppInfoList)
-                }
-            }
-        })
     }
 
     private fun refreshAppListAsync() {
@@ -796,7 +631,7 @@ class UIActivity : Activity(), View.OnClickListener {
         val storageAppList = AppListStorage.load(this)
 
         // 3. 后台：构建新的显示列表
-        val newShowList: MutableList<AppInfo> = ArrayList<AppInfo>()
+        val newShowList = ArrayList<AppInfo>()
         for (packageName in storageAppList) {
             val app = Utils.getAppInfoFromPackage(packageName, freshAllList)
             if (app != null) {
@@ -813,74 +648,50 @@ class UIActivity : Activity(), View.OnClickListener {
         addAppPlaceholderTo(newShowList)
 
         // 6. 统一替换 showAppInfoList
-        showAppInfoList = newShowList as ArrayList<AppInfo>
+        showAppInfoList = newShowList
     }
 
     private fun loadDefaultAppsInto(target: MutableList<AppInfo>, allApps: MutableList<AppInfo>) {
-        //val defaultApps = arrayOf<String>("com.google.android.apps.maps", "com.awell.eqselect", "com.awell.bluetooth", "com.awell.localmusic")
-        for (packName  in Utils.getDefaultShowApp(this)) {
+        for (packName in Utils.getDefaultShowApp(this)) {
             val appInfo = Utils.getAppInfoFromPackage(packName, allApps)
             if (appInfo != null) target.add(appInfo)
         }
     }
 
     private fun saveAppListToPref(list: MutableList<AppInfo>) {
-        val packageNames: MutableList<String> = ArrayList<String>()
-        for (app in list) {
-            if (app != null) packageNames.add(app.package_name)
-        }
-        AppListStorage.save(this, packageNames)
+        AppListStorage.save(this, list.map { it.package_name })
     }
 
     private fun addAppPlaceholderTo(list: MutableList<AppInfo>) {
-        list.add(placehodlerInfo)
+        list.add(placeholderInfo)
     }
     private fun verifyInstalledApps() {
-        if (showAppInfoList == null || showAppInfoList.isEmpty()) return
-
-        // 刷新应用列表
-        if (appInfoAdapter != null) {
-            appInfoAdapter.setContentList(showAppInfoList)
-        }
-
-        // 检查应用数量是否匹配
-        //checkAppCountMatch()
-
-
-        // 检查应用数量是否匹配
-        //checkAppCountMatch();
-
-        // 刷新适配器
-        Thread(java.lang.Runnable {
+        Thread {
             // 后台加载所有已安装应用并更新 showAppInfoList
             refreshAppListAsync()
-            runOnUiThread(java.lang.Runnable {
-                if (appInfoAdapter != null) {
-                    appInfoAdapter.setContentList(showAppInfoList)
-                }
+            runOnUiThread {
+                appInfoAdapter.setContentList(showAppInfoList)
                 com.awell.utils.LogUtil.i("end ,verifyInstalledApps")
-            })
-        }).start()
+            }
+        }.start()
     }
+
     private fun createMismatchPlaceholder(): AppInfo {
         val mismatchPlaceholder = AppInfo()
-        //mismatchPlaceholder.setIcon(getDrawable(R.drawable.sf_app_add_icon))
-        //mismatchPlaceholder.setLabel(getString(R.string.add_app))
         mismatchPlaceholder.package_name = "placeholder_mismatch"
         return mismatchPlaceholder
     }
 
     fun getNaviApps(appName: String): Boolean {
-        try {
-            val appinfo =
-                this.getPackageManager().getApplicationInfo(appName, PackageManager.GET_META_DATA)
-            return true
+        return try {
+            packageManager.getApplicationInfo(appName, PackageManager.GET_META_DATA)
+            true
         } catch (e: PackageManager.NameNotFoundException) {
-            //e.printStackTrace();
             LogUtil.i("Exception = $e")
+            false
         }
-        return false
     }
+
     private fun setBtstatus() {
         // flag 0 : BT close   1 : BT NoConnected    2 : BT Connected
         val mBTStatus = Settings.System.getInt(getContentResolver(), "awell_bt_status", 0)

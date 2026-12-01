@@ -257,7 +257,6 @@
         layout="@layout/radio_layout"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_gravity="center_horizontal"
         app:layout_constraintBottom_toBottomOf="@+id/iv_radio_bg"
         app:layout_constraintEnd_toEndOf="@+id/iv_radio_bg"
         app:layout_constraintStart_toStartOf="@+id/iv_radio_bg"

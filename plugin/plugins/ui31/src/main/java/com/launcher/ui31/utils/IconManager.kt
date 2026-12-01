@@ -99,11 +99,6 @@ object IconManager {
         appContext = context.applicationContext ?: context
     }
 
-    /** 清空图标缓存（主题/资源变化后调用） */
-    fun evictAll() {
-        iconCache.evictAll()
-    }
-
     /**
      * 获取应用图标，优先使用插件自定义图标，失败或未命中时回退系统图标。
      *
@@ -114,7 +109,7 @@ object IconManager {
             return getDefaultIcon(context)
         }
 
-        // 命中的 ConstantState 生成独立实例；不按主题加 key，主题变化由 evictAll() 统一清理
+        // 命中的 ConstantState 生成独立实例；缓存按包名区分，不做主题 key
         iconCache.get(packageName)?.let { state ->
             return state.newDrawable(context.resources)
         }
