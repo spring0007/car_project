@@ -105,6 +105,10 @@ data class AppsCustomizeConfig(
     //============ 翻页器 ================
     val indicatorPanel: Int = 0, //翻页指示器样式
 
+    //============ 状态栏 ================
+    // 抽屉是否在顶部让出状态栏高度：主题窗口绘制到状态栏下方时开启，默认打开
+    val statusBarPadding: Boolean = true,
+
 
 ) {
     /**
@@ -160,6 +164,11 @@ data class AppsCustomizeConfig(
          *  翻页指示器样式
          */
         private var indicatorPanel: Int = 0
+
+        /**
+         * 抽屉是否在顶部让出状态栏高度
+         */
+        private var statusBarPadding: Boolean = true
 
         
         /**
@@ -277,6 +286,7 @@ data class AppsCustomizeConfig(
         fun setIconCropWidth(value: Int) = apply { this.iconCropWidth = value }
         fun setIconCropHeight(value: Int) = apply { this.iconCropHeight = value }
         fun setIndicatorPanel(value: Int) = apply { this.indicatorPanel = value }
+        fun setStatusBarPadding(value: Boolean) = apply { this.statusBarPadding = value }
 
         fun setIconSize(value: Int) = apply { this.iconSize = value }
         fun setIconTextPadding(value: Int) = apply { this.iconTextPadding = value }
@@ -326,6 +336,7 @@ data class AppsCustomizeConfig(
             pluginOtherBgName,
             backgroundTheme,
             indicatorPanel,
+            statusBarPadding,
 
         )
     }
@@ -359,6 +370,7 @@ data class AppsCustomizeConfig(
         if (pluginOtherBgName != null) props.add("pluginOtherBgName=$pluginOtherBgName")
         if (backgroundTheme != -1) props.add("backgroundTheme=$backgroundTheme")
         if (indicatorPanel != 0) props.add("indicatorPanel=$indicatorPanel")
+        if (statusBarPadding) props.add("statusBarPadding=$statusBarPadding")
         return "AppsCustomizeConfig(${props.joinToString(", ")})"
     }
 

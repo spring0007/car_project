@@ -45,6 +45,11 @@ object AppsCustomizeControl {
      */
     private var mAppsCustomizeContent: AppsCustomizePagedView? = null
 
+    /**
+     * 抽屉是否在顶部让出状态栏高度（由插件主题配置，默认 true）
+     */
+    private var mStatusBarPadding = true
+
     private lateinit var mAppContext: Context
     private lateinit var mModel: LauncherModel
     private lateinit var mIconCache: IconCache
@@ -74,6 +79,10 @@ object AppsCustomizeControl {
         PluginIconManager.setPluginConfig(config.iconMap,config.pluginPackageName,config.pluginOtherBgName )
         mIconCache.setPluginThemeMode(config.themeMode ,config.iconSizeSame, config.iconCropWidth ,config.iconCropHeight )
 
+        // 状态栏内边距由插件主题决定，切换主题时同步；其他插件默认 false，会把 padding 清零
+        mStatusBarPadding = config.statusBarPadding
+        mAppsCustomizeTabHost?.setStatusBarPadding(mStatusBarPadding)
+
         // 直接传递给 AppsCustomizePagedView 进行数据处理
         mAppsCustomizeContent?.processAppsCustomizeConfig(config)
         mAllIsShowing = false
@@ -94,6 +103,9 @@ object AppsCustomizeControl {
             .inflate(R.layout.apps_customize_pane, null) as AppsCustomizeTabHost?
         mAppsCustomizeContent =
             mAppsCustomizeTabHost?.findViewById<View>(R.id.apps_customize_pane_content) as AppsCustomizePagedView
+
+        // 补一次状态栏内边距：防止配置先于 TabHost 创建时丢失
+        mAppsCustomizeTabHost?.setStatusBarPadding(mStatusBarPadding)
 
         mAppsCustomizeTabHost?.findViewById<LinearLayout>(R.id.apps_customize_content)?.visibility =
             View.VISIBLE

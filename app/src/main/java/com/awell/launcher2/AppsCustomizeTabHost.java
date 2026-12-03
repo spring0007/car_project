@@ -55,13 +55,13 @@ public class AppsCustomizeTabHost extends TabHost implements LauncherTransitiona
     private boolean mInTransition;
     private boolean mTransitioningToWorkspace;
     private boolean mResetAfterTransition;
+    private boolean mStatusBarPadding;
     private Runnable mRelayoutAndMakeVisible;
     private static final String TAG = AppsCustomizeTabHost.LOG_TAG;
 
     public AppsCustomizeTabHost(Context context, AttributeSet attrs) {
         super(context, attrs);
         mLayoutInflater = LayoutInflater.from(context);
-        setPadding(0,getStatusBarHeight(context),0,0);
         mRelayoutAndMakeVisible = new Runnable() {
             public void run() {
                 mTabs.requestLayout();
@@ -80,6 +80,11 @@ public class AppsCustomizeTabHost extends TabHost implements LauncherTransitiona
 
 
         return mStatusBarHeight;
+    }
+
+    public void setStatusBarPadding(boolean enabled) {
+        mStatusBarPadding = enabled;
+        setPadding(0, enabled ? getStatusBarHeight(getContext()) : 0, 0, 0);
     }
 
     /**
