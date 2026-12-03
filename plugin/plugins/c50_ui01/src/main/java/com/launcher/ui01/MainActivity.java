@@ -88,31 +88,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
 
         setContentView(binding.getRoot());
         initLongTouch();
-//        binding.tvApp.setOnClickListener(this);
-//        binding.ivApp.setOnClickListener(this);
-//        binding.tvMusic.setOnClickListener(this);
-//        binding.ivMusic.setOnClickListener(this);
-//        binding.tvNav.setOnClickListener(this);
-//        binding.ivNav.setOnClickListener(this);
-//        binding.tvSetting.setOnClickListener(this);
-//        binding.ivSetting.setOnClickListener(this);
-//        binding.tvPhone.setOnClickListener(this);
-//        binding.ivPhone.setOnClickListener(this);
-
-
-//        binding.itemMusic.setOnClickListener(this);
-//        binding.itemCar.setOnClickListener(this);
-//        binding.itemNavi.setOnClickListener(this);
-//        binding.itemPhone.setOnClickListener(this);
-//        binding.itemRadio.setOnClickListener(this);
-//        binding.itemSetting.setOnClickListener(this);
-//        binding.itemVideo.setOnClickListener(this);
-//        binding.itemWeather.setOnClickListener(this);
-
-        //setBtstatus();
-		
         initReceiver();
-	
 		initLocationListener();
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
@@ -132,11 +108,12 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 .setIconMap(IconManager.INSTANCE.getPackageIconMap())
                 .setBackgroundTheme(3)
                 .setIndicatorPanel(3)
+                .setStatusBarPadding(false)
                 .setPluginPackageName("com.launcher.ui01")
                 .setIconSize((int) getResources().getDimension(R.dimen.app_icon_size))
                 .setFontColor(Color.BLACK)
                 .setFontSizeSp((int) getResources().getDimension(R.dimen.font_size_sp)) // 20
-                        .setCellHeightDp((int) getResources().getDimension(R.dimen.app_cell_height))
+                .setCellHeightDp((int) getResources().getDimension(R.dimen.app_cell_height))
                 .setCellWidthDp((int) getResources().getDimension(R.dimen.app_cell_width))
                 .build());
 
