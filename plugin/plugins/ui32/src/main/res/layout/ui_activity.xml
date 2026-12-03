@@ -130,7 +130,7 @@
         android:layout_height="0dp"
         android:scaleType="fitXY"
         android:src="@drawable/cfp_bg"
-        app:layout_constraintBottom_toBottomOf="@+id/guideline_top2"
+        app:layout_constraintBottom_toBottomOf="@+id/guideline_top3"
         app:layout_constraintEnd_toEndOf="@+id/guideline_right"
         app:layout_constraintStart_toEndOf="@+id/vertical_guideline_3"
         app:layout_constraintTop_toTopOf="@+id/guideline_top" />
@@ -144,7 +144,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/guideline_bottom1"
         app:layout_constraintEnd_toEndOf="@+id/guideline_right"
         app:layout_constraintStart_toStartOf="@+id/vertical_guideline_1"
-        app:layout_constraintTop_toTopOf="@+id/guideline_top2" />
+        app:layout_constraintTop_toTopOf="@+id/guideline_top3" />
 
 
     <!--底部-->

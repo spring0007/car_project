@@ -489,14 +489,16 @@ public class MainActivityUI4 extends Activity implements View.OnClickListener {
     private final AwellMediaControl.UpdateMediaDataToView mediaImpl = new AwellMediaControl.UpdateMediaDataToView() {
         @Override
         public void updateViewMusicPlay(@NotNull Bundle bundle, @NotNull String pkg, @NotNull String command, int mediaType, int currentMedia) {
-            if (!"com.awell.radio".equals(pkg)) {
+            if ("com.awell.localmusic".equals(pkg) ) {
                 musicWidget.switchMediaController(pkg, command, mediaType, currentMedia);
             }
         }
 
         @Override
         public void updateViewPlayStatus(@NotNull Bundle bundle, boolean status, int type) {
-            musicWidget.setCurMusicState(status, type);
+            if (type == MusicWidget.MUSIC) {
+                musicWidget.setCurMusicState(status, type);
+            }
 
         }
 
@@ -507,39 +509,37 @@ public class MainActivityUI4 extends Activity implements View.OnClickListener {
 
         @Override
         public void updateViewPlayInfo(@NotNull Bundle bundle, @NotNull String songName, @NotNull String singerName, @NotNull String album, int type) {
-            musicWidget.setMusicNameTextView(songName, type);
-            musicWidget.setArtistNameTextView(singerName, type);
+            if(MusicWidget.MUSIC != type)
+                return;
             if ("NO_MUSIC_LIST".equals(songName)
                     && "NO_MUSIC_LIST".equals(singerName)
                     && "NO_MUSIC_LIST".equals(album)) {
                 musicWidget.setMusicNameTextView(getResources().getString(R.string.unknown_song), MusicWidget.MUSIC);
                // musicWidget.setArtistNameTextView(getResources().getString(R.string.music_artist), MusicWidget.MUSIC);
-            }
+            }else {
+			 	musicWidget.setMusicNameTextView(songName, type);
+			}
 
-            if (MusicWidget.OTHER_MUSIC == type) {
+           /* if (MusicWidget.OTHER_MUSIC == type) {
                 if (!TextUtils.isEmpty(songName)) {
                     musicWidget.setMusicNameTextView(songName, MusicWidget.OTHER_MUSIC);
                 } else {
                     musicWidget.setMusicNameTextView(getResources().getString(R.string.unknown_song), MusicWidget.OTHER_MUSIC);
                 }
-               /* if (!TextUtils.isEmpty(singerName)) {
-                    musicWidget.setArtistNameTextView(singerName, MusicWidget.OTHER_MUSIC);
-                } else {
-                    musicWidget.setArtistNameTextView(getResources().getString(R.string.music_artist), MusicWidget.OTHER_MUSIC);
-                }*/
-            }
+               
+            }*/
         }
 
         @Override
         public void updateViewPlayTime(@NotNull Bundle bundle, long currentTime, long totalTime, int type) {
-            musicWidget.setMusicSeekBar((int) currentTime, (int) totalTime, type);
+           // musicWidget.setMusicSeekBar((int) currentTime, (int) totalTime, type);
         }
 
         @Override
         public void updateViewRadioFreq(@NotNull Bundle bundle, @NotNull String fmOrAm, @NotNull String freq, @NotNull String unit) {
-            runOnUiThread(() -> {
-                // ((TextView)findViewById(R.id.radio_sub_tv)).setText(String.format("%s %s%s", fmOrAm, freq, unit));
-            });
+            /*runOnUiThread(() -> {
+                 ((TextView)findViewById(R.id.radio_sub_tv)).setText(String.format("%s %s%s", fmOrAm, freq, unit));
+            });*/
 
         }
 

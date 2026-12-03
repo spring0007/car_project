@@ -113,6 +113,7 @@ class UIActivity : Activity(), View.OnClickListener {
             .setIconMap(IconManager.getPackageIconMap())
             .setPluginOtherBgName("apple_other_app3_square")
             .setPluginPackageName("com.launcher.ui02")
+            .setStatusBarPadding(false)
             .setIconSize(icSize)
             .setFontColor(Color.BLACK)
             .setFontSizeSp(resources.getDimensionPixelSize(R.dimen.font_size_sp)) // 20
