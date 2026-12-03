@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="ll_width">740dp</dimen>
+    <dimen name="app_icon_width">80dp</dimen>
+    <dimen name="app_icon_height">160dp</dimen>
+    <dimen name="app_icon_margin">20dp</dimen>
+    <dimen name="app_icon_tv_width">80dp</dimen>
+    <dimen name="app_icon_tv_margin">10dp</dimen>
+    <dimen name="app_icon_tv_size">20sp</dimen>
+    <dimen name="host_cell_size">60dp</dimen>
+    <dimen name="recycle_app_icon_size">74dp</dimen>
+    <dimen name="app_icon_size">110dp</dimen>
+    <dimen name="text_padding">10dp</dimen>
+    <dimen name="ll_item_width">90dp</dimen>
+    <dimen name="cell_height">200dp</dimen>
+
+
+    <dimen name="space_item">24dp</dimen>
+    <dimen name="music_artist_text_size">40sp</dimen>
+    <dimen name="iv_music_play_width">60dp</dimen>
+    <dimen name="iv_music_play_height">60dp</dimen>
+    <dimen name="img_song_art_bg_size">174dp</dimen>
+    <dimen name="gpsSpeed_size">60sp</dimen>
+    <dimen name="app_name_text_size">20sp</dimen>
+    <dimen name="tv_app_margin_top">10dp</dimen>
+    <dimen name="text_20sp">20sp</dimen>
+    <dimen name="seekbar_height">25dp</dimen>
+    <dimen name="seekbar_width">173dp</dimen>
+    <dimen name="icon_size">33dp</dimen>
+    <dimen name="app_icon_bg_size">68dp</dimen>
+    <dimen name="logo_size">46dp</dimen>
+    <dimen name="logo_text_size">22sp</dimen>
+    <dimen name="gpsSpeedUnit_size">20sp</dimen>
+    <dimen name="music_artist_tv_size">26sp</dimen>
+    <dimen name="weather_iv_info_size">109dp</dimen>
+    <dimen name="weather_temperature_size">60sp</dimen>
+    <dimen name="music_line_width">3dp</dimen>
+    <dimen name="music_line_height_outer">23dp</dimen>
+    <dimen name="music_line_height_20">29dp</dimen>
+    <dimen name="music_line_height_30">35dp</dimen>
+    <dimen name="music_line_height_40">45dp</dimen>
+
+</resources>
