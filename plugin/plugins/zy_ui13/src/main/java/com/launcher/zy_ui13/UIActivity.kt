@@ -65,7 +65,6 @@ import kotlin.math.abs
 class UIActivity : Activity(), View.OnClickListener {
 
     private lateinit var mViewBinding: UiActivityBinding
-
     private lateinit var mediaControl: AwellMediaControl
     private lateinit var musicWidget: MusicWidget
     private lateinit var locationManager: LocationManager
@@ -114,17 +113,11 @@ class UIActivity : Activity(), View.OnClickListener {
         mViewBinding = UiActivityBinding.inflate(layoutInflater)
         setContentView(mViewBinding.root)
         LogUtil.setIsDebuggable()
-
         initView()
-
         initMediaMusic()
-
         updateSpeedUnitText()
-
         initTouchAndSpeedListener()
-
         initBroadcastReceiver()
-
         AppsCustomizeControl.setActivity(this)
 
         // 初始化 IconManager（提供 Resources，供 getPackageIconMap 推导资源名），必须在设置图标映射之前
@@ -136,11 +129,13 @@ class UIActivity : Activity(), View.OnClickListener {
                 .setIconSize(resources.getDimensionPixelSize(R.dimen.app_icon_size))
                 .setIconTextPadding(resources.getDimensionPixelSize(R.dimen.text_padding))
                 .setThemeMode(0xff)
-                .setRefresh(false).setCellHeightDp(resources.getDimensionPixelSize(R.dimen.cell_height))
+                .setRefresh(false)
+		.setCellHeightDp(resources.getDimensionPixelSize(R.dimen.cell_height))
                 .setIconMap(IconManager.getPackageIconMap())
                 .setPluginPackageName("com.launcher.zy_ui13")
                 .setAutoHeightGap(true)
                 .setAutoWidthGap(true)
+                .setStatusBarPadding(false)
                 .setPluginOtherBgName("ic_other_app3")
                 .build()
         )
@@ -479,8 +474,7 @@ class UIActivity : Activity(), View.OnClickListener {
                 }
 
                 CommonData.ACTION_SHOW_ALL_APP -> {
-                    Settings.System.putString(contentResolver, "freeform_launcher_idle", "0");
-                    LogUtil.w("freeform_launcher_idle,0")
+                  
                     AppsCustomizeControl.showApps(findViewById<ViewGroup>(android.R.id.content))
                 }
 
@@ -490,13 +484,13 @@ class UIActivity : Activity(), View.OnClickListener {
 
                 "com.awell.360floatview.fullscreen",
 		        "awellauto.backcar.on" -> {
-                    val freePkg = Settings.System.getString(contentResolver,"freeform_app_package_name")
+                   /* val freePkg = Settings.System.getString(contentResolver,"freeform_app_package_name")
                     if("cn.cardoor.zt360".equals(freePkg)) {
                         // 检查 popupWindow 是否已初始化
                         if (::popupWindow.isInitialized && popupWindow.isShowing) {
                             popupWindow.dismiss()
                         }
-                    }
+                    }*/
                 }
                 ACTION_VOLUME_CHANGED -> {
                     val streamType = intent?.getIntExtra(EXTRA_VOLUME_STREAM_TYPE, -1) ?: -1
@@ -555,7 +549,7 @@ class UIActivity : Activity(), View.OnClickListener {
                 bundle: Bundle, pkg: String, command: String, mediaType: Int, currentMedia: Int
             ) {
                 runOnUiThread {
-                    if ("com.awell.radio" != pkg)
+                    if ("com.awell.localmusic".equals(pkg) )
                         musicWidget.switchMediaController(pkg, command, mediaType, currentMedia)
 
                 }
@@ -563,7 +557,8 @@ class UIActivity : Activity(), View.OnClickListener {
 
             override fun updateViewPlayStatus( bundle: Bundle, status: Boolean, type: Int ) {
                 runOnUiThread {
-                    musicWidget.setCurMusicState(status, type)
+		    if (type == MusicWidget.MUSIC) 
+                        musicWidget.setCurMusicState(status, type)
                 }
             }
 
@@ -582,20 +577,21 @@ class UIActivity : Activity(), View.OnClickListener {
                 bundle: Bundle, songName: String, singerName: String, album: String, type: Int
             ) {
                 runOnUiThread {
-                    musicWidget.setMusicNameTextView(songName, type)
-                    musicWidget.setArtistNameTextView(singerName, type)
+                    //musicWidget.setMusicNameTextView(songName, type)
+                    //musicWidget.setArtistNameTextView(singerName, type)
                     if ("NO_MUSIC_LIST" == songName && "NO_MUSIC_LIST" == singerName && "NO_MUSIC_LIST" == album) {
                         musicWidget.setMusicNameTextView(
-                            getResources().getString(R.string.click_play_music),
-                            MusicWidget.MUSIC
+                            getResources().getString(R.string.click_play_music), MusicWidget.MUSIC
                         )
                         musicWidget.setArtistNameTextView(
-                            getResources().getString(R.string.music_artist),
-                            MusicWidget.MUSIC
+                            getResources().getString(R.string.music_artist), MusicWidget.MUSIC
                         )
+                    }else{
+                        musicWidget.setMusicNameTextView(songName, type)
+                        musicWidget.setArtistNameTextView(singerName, type)
                     }
 
-                    if (MusicWidget.OTHER_MUSIC == type) {
+                    /*if (MusicWidget.OTHER_MUSIC == type) {
                         if (!TextUtils.isEmpty(songName)) {
                             musicWidget.setMusicNameTextView(songName, MusicWidget.OTHER_MUSIC)
                         } else {
@@ -614,12 +610,14 @@ class UIActivity : Activity(), View.OnClickListener {
                                 MusicWidget.OTHER_MUSIC
                             )
                         }
-                    }
+                    }*/
                 }
             }
 
             override fun updateViewPlayTime(bundle: Bundle, currentTime: Long, totalTime: Long, type: Int) {
+		
                 runOnUiThread {
+		   if(MusicWidget.MUSIC == type)
                     musicWidget.setMusicSeekBar(currentTime.toInt(), type)
                 }
             }

@@ -269,7 +269,7 @@
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/guideline_left"
-        app:layout_constraintHeight_percent="0.87"
+        app:layout_constraintHeight_percent="0.9459"
         app:layout_constraintStart_toStartOf="parent">
 
         <com.launcher.zy_ui14.view.ImageViewTouch
@@ -412,21 +412,21 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.1549" />
+        app:layout_constraintGuide_percent="0.0725" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.7569" />
+        app:layout_constraintGuide_percent="0.7332" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_bottom1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.7764" />
+        app:layout_constraintGuide_percent="0.7546" />
 
 
     <androidx.constraintlayout.widget.Guideline
@@ -434,7 +434,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.9569" />
+        app:layout_constraintGuide_percent="0.9527" />
 
 
     <androidx.constraintlayout.widget.Guideline

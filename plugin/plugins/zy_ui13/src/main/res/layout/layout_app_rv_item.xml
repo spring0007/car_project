@@ -37,6 +37,5 @@
         android:textColor="@android:color/white"
         android:fontFamily="@font/harmonyos_sans_sc_regular"
         android:layout_marginTop="@dimen/tv_app_margin_top"
-        android:textSize="@dimen/app_name_text_size"
-         />
+        android:textSize="@dimen/app_name_text_size" />
 </LinearLayout>

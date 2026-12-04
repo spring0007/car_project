@@ -14,14 +14,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.1694" />
+        app:layout_constraintGuide_percent="0.0884" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_bottom"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.9194" />
+        app:layout_constraintGuide_percent="0.9115" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_left"
@@ -37,7 +37,7 @@
         android:layout_height="0dp"
         android:scaleType="fitXY"
         android:src="@drawable/sf_left_side"
-        app:layout_constraintHeight_percent="0.9"
+        app:layout_constraintHeight_percent="0.9878"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/guideline_left"
         app:layout_constraintStart_toStartOf="parent" />

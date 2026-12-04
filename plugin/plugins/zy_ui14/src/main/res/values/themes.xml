@@ -4,17 +4,20 @@
     <style name="Activity_Theme" parent="@android:style/Theme.Translucent.NoTitleBar">
         <!-- 关键属性：显示壁纸 -->
         <item name="android:windowShowWallpaper">true</item>
-        <!-- 可选：全屏显示 -->
+        <!-- 全屏会隐藏状态栏（需下滑才显示），与其余主题保持一致：注释掉，状态栏常驻 -->
         <!--<item name="android:windowFullscreen">true</item>-->
-        <!-- 可选：透明状态栏（API 19+） -->
-        <item name="android:windowTranslucentStatus">true</item>
         <!-- 可选：透明导航栏（API 19+） -->
         <item name="android:windowTranslucentNavigation">false</item>
         <!-- 防止内容区域有默认背景 -->
         <item name="android:windowBackground">@android:color/transparent</item>
-
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
+        <!-- false = 白色状态栏图标（true 为深色/黑色图标，深色背景下不可见） -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowTranslucentStatus">false</item>
+
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
 
 </resources>

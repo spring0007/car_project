@@ -78,6 +78,8 @@
         android:layout_height="wrap_content"
         android:max="210"
         android:progress="5"
+        android:clickable="false"
+        android:focusable="false"
         android:progressDrawable="@drawable/progress_radio_freqs"
         android:thumb="@drawable/custom_thumb"
         app:layout_constraintBottom_toTopOf="@+id/ll_radio_freq"

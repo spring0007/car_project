@@ -6,14 +6,6 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <!--    <ImageView-->
-    <!--        android:layout_width="1280dp"-->
-    <!--        android:layout_height="720dp"-->
-    <!--        android:scaleType="fitXY"-->
-    <!--        android:src="@drawable/ui_icon"-->
-    <!--        android:alpha="0.5"-->
-    <!--        />-->
-
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_left"
         android:layout_width="wrap_content"
@@ -54,58 +46,58 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.1097" />
+        app:layout_constraintGuide_percent="0.0228" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.7222" />
+        app:layout_constraintGuide_percent="0.6951" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.7444" />
+        app:layout_constraintGuide_percent="0.7195" />
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.3222" />
+        app:layout_constraintGuide_percent="0.2561" />
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.34" />
+        app:layout_constraintGuide_percent="0.2756" />
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top5"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.6527" />
+        app:layout_constraintGuide_percent="0.6188" />
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.67" />
+        app:layout_constraintGuide_percent="0.6378" />
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_bottom1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.9833" />
+        app:layout_constraintGuide_percent="0.9817" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_bottom"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.9777" />
+        app:layout_constraintGuide_percent="0.9755" />
 
     <ImageView
         android:id="@+id/iv_apps_bg"

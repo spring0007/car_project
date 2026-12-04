@@ -38,6 +38,7 @@ import com.awell.launcher2.IconCache;
 
 import com.awell.library.AwellTool;
 import com.awell.utils.CommonData;
+import com.awell.utils.LogUtil;
 import com.launcher.zy_ui12.databinding.ActivityMainBinding;
 import com.launcher.zy_ui12.databinding.MusicWidgetBinding;
 
@@ -72,7 +73,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         mediaControl.setUpdateMusicView(mediaImpl);
 
         musicWidgetBinding = binding.layoutMusicWidget;
-        musicWidget = musicWidgetBinding.musicWidgetLayout;
+        musicWidget = musicWidgetBinding.layoutMusicWidget;
         musicWidget.setMediaLibrary(mediaControl);
         musicWidget.setActivity(this, musicWidget);
         mediaControl.refreshCurrentMediaState();
@@ -82,7 +83,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         initLongTouch();
 
         clickApp();
-  initLocationListener();
+        initLocationListener();
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             handler.removeMessages(SPEEDHOME);
@@ -91,7 +92,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
         updateSpeedUnitText();
 
         AppsCustomizeControl.INSTANCE.setActivity(this);
-        AppsCustomizeControl.INSTANCE.setPluginThemeMode(new AppsCustomizeConfig.Builder().setThemeMode(100).build());
+        AppsCustomizeControl.INSTANCE.setPluginThemeMode(new AppsCustomizeConfig.Builder()
+		    .setStatusBarPadding(false)
+			.setThemeMode(100).build());
 
     }
 
@@ -275,10 +278,9 @@ private void initLocationListener() {
                     if (zlinStatus == null) {
                         return;
                     }
-                    musicWidget.getCarPlayData(zlinStatus, phoneMode);
+                    //musicWidget.getCarPlayData(zlinStatus, phoneMode);
                     break;
                 case CommonData.ACTION_SHOW_ALL_APP:
-                    Log.d(TAG, "mainReceiver:" + intent.getAction());
                     AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
                     break;
                 case CommonData.ACTION_SPEED_UNIT_CHANGE:
@@ -419,7 +421,7 @@ private void initLocationListener() {
     }
 
     /**
-     * ��תActivity
+     * 跳转Activity
      *
      * @param packName
      * @param className
@@ -450,14 +452,16 @@ private void initLocationListener() {
     private final AwellMediaControl.UpdateMediaDataToView mediaImpl = new AwellMediaControl.UpdateMediaDataToView() {
         @Override
         public void updateViewMusicPlay(@NotNull Bundle bundle, @NotNull String pkg, @NotNull String command, int mediaType, int currentMedia) {
-            if (!"com.awell.radio".equals(pkg)) {
+            if ("com.awell.localmusic".equals(pkg) ) {
                 musicWidget.switchMediaController(pkg, command, mediaType, currentMedia);
             }
         }
 
         @Override
         public void updateViewPlayStatus(@NotNull Bundle bundle, boolean status, int type) {
-            musicWidget.setCurMusicState(status, type);
+            if (type == MusicWidget.MUSIC) {
+                musicWidget.setCurMusicState(status, type);
+            }
 
         }
 
@@ -472,23 +476,27 @@ private void initLocationListener() {
                         uri = parsedUri;
                     }
                 }
-                Log.i(TAG, "updateViewMusicPlayImage: huang uri=>" + uri);
+                LogUtil.i("updateViewMusicPlayImage: uri=>" + uri);
                 musicWidget.loadAlbumArtByUri(uri);
             });
         }
 
         @Override
         public void updateViewPlayInfo(@NotNull Bundle bundle, @NotNull String songName, @NotNull String singerName, @NotNull String album, int type) {
-            musicWidget.setMusicNameTextView(songName, type);
-            musicWidget.setArtistNameTextView(singerName, type);
+            if(MusicWidget.MUSIC != type)
+                return;
+
             if ("NO_MUSIC_LIST".equals(songName)
                     && "NO_MUSIC_LIST".equals(singerName)
                     && "NO_MUSIC_LIST".equals(album)) {
                 musicWidget.setMusicNameTextView(getResources().getString(R.string.click_play_music), MusicWidget.MUSIC);
                 musicWidget.setArtistNameTextView(getResources().getString(R.string.music_artist), MusicWidget.MUSIC);
+            }else {
+                musicWidget.setMusicNameTextView(songName, type);
+                musicWidget.setArtistNameTextView(singerName, type);
             }
 
-            if (MusicWidget.OTHER_MUSIC == type) {
+            /*if (MusicWidget.OTHER_MUSIC == type) {
                 if (!TextUtils.isEmpty(songName)) {
                     musicWidget.setMusicNameTextView(songName, MusicWidget.OTHER_MUSIC);
                 } else {
@@ -499,12 +507,13 @@ private void initLocationListener() {
                 } else {
                     musicWidget.setArtistNameTextView(getResources().getString(R.string.music_artist), MusicWidget.OTHER_MUSIC);
                 }
-            }
+            }*/
         }
 
         @Override
         public void updateViewPlayTime(@NotNull Bundle bundle, long currentTime, long totalTime, int type) {
-           musicWidget.setMusicSeekBar((int) currentTime, (int) totalTime, type);
+           if(MusicWidget.MUSIC == type)
+		       musicWidget.setMusicSeekBar((int) currentTime, (int) totalTime, type);
         }
 
         @Override

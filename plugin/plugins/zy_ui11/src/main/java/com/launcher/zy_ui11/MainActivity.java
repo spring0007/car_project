@@ -105,7 +105,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         mediaControl.setUpdateMusicView(mediaImpl);
 
         musicWidgetBinding = binding.layoutMusicWidget;
-        musicWidget = musicWidgetBinding.musicWidgetLayout;
+        musicWidget = musicWidgetBinding.layoutMusicWidget;
         musicWidget.setMediaLibrary(mediaControl);
         musicWidget.setActivity(this, musicWidget);
         mediaControl.refreshCurrentMediaState();
@@ -143,14 +143,10 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 .setRefresh(false)
                 .setIconSizeSame(true)
                 .setColumnCount(5)
-                //.setRowCount(2)
-                //.setFontSizeSp(fontSize)
                 .setAutoWidthGap(true)
                 .setAutoHeightGap(true)
+                .setStatusBarPadding(false)
                 .setIconTextPadding(textPadding)
-                //.setTextLine(1)
-               // .setCellWidthDp(cellWidth)
-                //.setCellWidthDp(iconWidth)
                 .setCellHeightDp(cellHeight)
                 .setIconSize(iconSize).build();
         AppsCustomizeControl.INSTANCE.setPluginThemeMode(config);
@@ -338,10 +334,10 @@ public class MainActivity extends Activity implements View.OnClickListener {
                     if (zlinStatus == null) {
                         return;
                     }
-                    musicWidget.getCarPlayData(zlinStatus, phoneMode);
+                    //musicWidget.getCarPlayData(zlinStatus, phoneMode);
                     break;
                 case CommonData.ACTION_SHOW_ALL_APP:
-                    LogUtil.d( "mainReceiver:" + intent.getAction());
+                    //LogUtil.d( "mainReceiver:" + intent.getAction());
                     AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
                     break;
                 case CommonData.ACTION_SPEED_UNIT_CHANGE:
@@ -689,14 +685,16 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private final AwellMediaControl.UpdateMediaDataToView mediaImpl = new AwellMediaControl.UpdateMediaDataToView() {
         @Override
         public void updateViewMusicPlay(@NotNull Bundle bundle, @NotNull String pkg, @NotNull String command, int mediaType, int currentMedia) {
-            if (!"com.awell.radio".equals(pkg)) {
+            if ("com.awell.localmusic".equals(pkg) ) {
                 musicWidget.switchMediaController(pkg, command, mediaType, currentMedia);
             }
         }
 
         @Override
         public void updateViewPlayStatus(@NotNull Bundle bundle, boolean status, int type) {
-            musicWidget.setCurMusicState(status, type);
+            if (type == MusicWidget.MUSIC) {
+                musicWidget.setCurMusicState(status, type);
+            }
 
         }
 
@@ -719,16 +717,20 @@ public class MainActivity extends Activity implements View.OnClickListener {
 
         @Override
         public void updateViewPlayInfo(@NotNull Bundle bundle, @NotNull String songName, @NotNull String singerName, @NotNull String album, int type) {
-            musicWidget.setMusicNameTextView(songName, type);
-            musicWidget.setArtistNameTextView(singerName, type);
+            if(MusicWidget.MUSIC != type)
+                return;
+
             if ("NO_MUSIC_LIST".equals(songName)
                     && "NO_MUSIC_LIST".equals(singerName)
                     && "NO_MUSIC_LIST".equals(album)) {
                 musicWidget.setMusicNameTextView(getResources().getString(R.string.click_play_music), MusicWidget.MUSIC);
                 musicWidget.setArtistNameTextView(getResources().getString(R.string.music_artist), MusicWidget.MUSIC);
+            }else {
+                musicWidget.setMusicNameTextView(songName, type);
+                musicWidget.setArtistNameTextView(singerName, type);
             }
 
-            if (MusicWidget.OTHER_MUSIC == type) {
+            /*if (MusicWidget.OTHER_MUSIC == type) {
                 if (!TextUtils.isEmpty(songName)) {
                     musicWidget.setMusicNameTextView(songName, MusicWidget.OTHER_MUSIC);
                 } else {
@@ -739,7 +741,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 } else {
                     musicWidget.setArtistNameTextView(getResources().getString(R.string.music_artist), MusicWidget.OTHER_MUSIC);
                 }
-            }
+            }*/
         }
 
         @Override

@@ -90,7 +90,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
         initLongTouch();
         initReceiver();
 		initLocationListener();
-        binding.layoutRadioWidget.progressRadioFreqs.setOnTouchListener((v, event) -> true);;
+        
+        binding.layoutRadioWidget.progressRadioFreqs.setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+                binding.ivRadioBg.performClick();
+            }
+            return true;
+        });
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             handler.removeMessages(SPEEDHOME);
@@ -280,7 +286,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
-            Log.i(TAG, "mainReceiver:" + action);
+            LogUtil.i( "mainReceiver:" + action);
             switch (action) {
                 case CommonData.BROADCAST_LAMP_SWITCH:
 //                    if (intent.getIntExtra("lamplet_state", 0) == 1)
@@ -303,11 +309,11 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 case CommonData.ACTION_ZLINK:
                     String zlinStatus = intent.getStringExtra("status");
                     String phoneMode = intent.getStringExtra("phoneMode");
-                    Log.d(TAG, "zlinStatus:" + zlinStatus);
+                    LogUtil.d( "zlinStatus:" + zlinStatus);
                     if (zlinStatus == null) {
                         return;
                     }
-                    musicWidget.getCarPlayData(zlinStatus, phoneMode);
+                    //musicWidget.getCarPlayData(zlinStatus, phoneMode);
                     break;
                 case CommonData.ACTION_SHOW_ALL_APP:
                     AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
@@ -331,8 +337,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
         boolean isStartCommand = "start".equals(value2);
         boolean isStopCommand = "stop".equals(value2);
         boolean isValidPackage = !TextUtils.isEmpty(value1);
-        Log.i(TAG, "handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:value1=" + value1 + " --oldPlayingPackage=" + oldPlayingPackage + "--value2=" + value2);
-        Log.i(TAG, "handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:isValidPackage=" + isValidPackage + " --isStartCommand=" + isStartCommand + "-isStopCommand=" + isStopCommand);
+        //Log.i(TAG, "handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:value1=" + value1 + " --oldPlayingPackage=" + oldPlayingPackage + "--value2=" + value2);
+        //Log.i(TAG, "handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:isValidPackage=" + isValidPackage + " --isStartCommand=" + isStartCommand + "-isStopCommand=" + isStopCommand);
 
 
         // 处理停止播放的情况
@@ -486,9 +492,6 @@ public class MainActivity extends Activity implements View.OnClickListener {
             case R.id.item_apps_apps:
                 AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
                 break;
-            case R.id.iv_radio_bg:
-                startActivity("com.awell.radio", "com.awell.radio.MainActivity");
-                break;
             case R.id.item_apps_carinfo:
                 startActivity("com.awell.canbus","com.awell.canbus.showui.MainActivity");
                 break;
@@ -501,6 +504,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
             case R.id.item_apps_music:
                 startActivity("com.awell.localmusic", "com.awell.localmusic.MainActivity");
                 break;
+            case R.id.weekday:
+            case R.id.car_time_tv:
+            case R.id.date:
+                Intent intent = new Intent(Settings.ACTION_DATE_SETTINGS);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                break;
             case R.id.iv_radio_pre:
                 if (ClickUtils.isFastClick()) {
                     return;
@@ -512,6 +522,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
                     return;
                 }
                 mediaControl.sendStrToHost(AwellTool.RADIO.NEXT);
+                break;
+            case R.id.iv_radio_bg:
+                startActivity("com.awell.radio", "com.awell.radio.MainActivity");
                 break;
         }
     }
@@ -527,7 +540,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         boolean isboot = true;
         if (intent != null) {
             for (int index = 0; index < IconCache.WorkSpacePackageName.length; index++) {
-                Log.d(TAG, "packagename11=" + packName);
+                LogUtil.d("packagename11=" + packName);
                 if (!packName.equals(IconCache.WorkSpacePackageName[index])) {
                     isboot = false;
                     break;
@@ -548,14 +561,16 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private final AwellMediaControl.UpdateMediaDataToView mediaImpl = new AwellMediaControl.UpdateMediaDataToView() {
         @Override
         public void updateViewMusicPlay(@NotNull Bundle bundle, @NotNull String pkg, @NotNull String command, int mediaType, int currentMedia) {
-            if (!"com.awell.radio".equals(pkg)) {
+            if ("com.awell.localmusic".equals(pkg) ) {
                 musicWidget.switchMediaController(pkg, command, mediaType, currentMedia);
             }
         }
 
         @Override
         public void updateViewPlayStatus(@NotNull Bundle bundle, boolean status, int type) {
-            musicWidget.setCurMusicState(status, type);
+            if (type == MusicWidget.MUSIC) {
+                musicWidget.setCurMusicState(status, type);
+            }
 
         }
 
@@ -570,7 +585,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
                         uri = parsedUri;
                     }
                 }
-                com.awell.library.util.LogUtil.i("updateViewMusicPlayImage: uri=>" + uri);
+                LogUtil.i("updateViewMusicPlayImage: uri=>" + uri);
                 musicWidget.loadAlbumArtByUri(uri);
             });
 
@@ -578,16 +593,20 @@ public class MainActivity extends Activity implements View.OnClickListener {
 
         @Override
         public void updateViewPlayInfo(@NotNull Bundle bundle, @NotNull String songName, @NotNull String singerName, @NotNull String album, int type) {
-            musicWidget.setMusicNameTextView(songName, type);
-            musicWidget.setArtistNameTextView(singerName, type);
+            if(MusicWidget.MUSIC != type)
+                return;
+
             if ("NO_MUSIC_LIST".equals(songName)
                     && "NO_MUSIC_LIST".equals(singerName)
                     && "NO_MUSIC_LIST".equals(album)) {
                 musicWidget.setMusicNameTextView(getResources().getString(R.string.click_play_music), MusicWidget.MUSIC);
                 musicWidget.setArtistNameTextView(getResources().getString(R.string.music_artist), MusicWidget.MUSIC);
+            }else {
+                musicWidget.setMusicNameTextView(songName, type);
+                musicWidget.setArtistNameTextView(singerName, type);
             }
 
-            if (MusicWidget.OTHER_MUSIC == type) {
+            /*if (MusicWidget.OTHER_MUSIC == type) {
                 if (!TextUtils.isEmpty(songName)) {
                     musicWidget.setMusicNameTextView(songName, MusicWidget.OTHER_MUSIC);
                 } else {
@@ -598,12 +617,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 } else {
                     musicWidget.setArtistNameTextView(getResources().getString(R.string.music_artist), MusicWidget.OTHER_MUSIC);
                 }
-            }
+            }*/
         }
 
         @Override
         public void updateViewPlayTime(@NotNull Bundle bundle, long currentTime, long totalTime, int type) {
-            musicWidget.setMusicSeekBar((int) currentTime, (int) totalTime, type);
+            if(MusicWidget.MUSIC == type)
+			musicWidget.setMusicSeekBar((int) currentTime, (int) totalTime, type);
         }
 
         @Override

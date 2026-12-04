@@ -147,6 +147,7 @@ class UIActivity : Activity(), View.OnClickListener {
                 .setPluginPackageName("com.launcher.zy_ui14")
                 .setAutoHeightGap(true)
                 .setAutoWidthGap(true)
+                .setStatusBarPadding(false)
                 .setPluginOtherBgName("ic_other_app3")
                 .build()
         )
@@ -585,7 +586,7 @@ class UIActivity : Activity(), View.OnClickListener {
                 bundle: Bundle, pkg: String, command: String, mediaType: Int, currentMedia: Int
             ) {
                 runOnUiThread {
-                    if ("com.awell.radio" != pkg)
+                    if ("com.awell.localmusic".equals(pkg) )
                         musicWidget.switchMediaController(pkg, command, mediaType, currentMedia)
 
                 }
@@ -593,7 +594,8 @@ class UIActivity : Activity(), View.OnClickListener {
 
             override fun updateViewPlayStatus( bundle: Bundle, status: Boolean, type: Int ) {
                 runOnUiThread {
-                    musicWidget.setCurMusicState(status, type)
+		    if (type == MusicWidget.MUSIC) 
+                        musicWidget.setCurMusicState(status, type)
                 }
             }
 
@@ -612,20 +614,21 @@ class UIActivity : Activity(), View.OnClickListener {
                 bundle: Bundle, songName: String, singerName: String, album: String, type: Int
             ) {
                 runOnUiThread {
-                    musicWidget.setMusicNameTextView(songName, type)
-                    musicWidget.setArtistNameTextView(singerName, type)
+                    //musicWidget.setMusicNameTextView(songName, type)
+                    //musicWidget.setArtistNameTextView(singerName, type)
                     if ("NO_MUSIC_LIST" == songName && "NO_MUSIC_LIST" == singerName && "NO_MUSIC_LIST" == album) {
                         musicWidget.setMusicNameTextView(
-                            getResources().getString(R.string.click_play_music),
-                            MusicWidget.MUSIC
+                            getResources().getString(R.string.click_play_music), MusicWidget.MUSIC
                         )
                         musicWidget.setArtistNameTextView(
-                            getResources().getString(R.string.music_artist),
-                            MusicWidget.MUSIC
+                            getResources().getString(R.string.music_artist), MusicWidget.MUSIC
                         )
+                    }else{
+                        musicWidget.setMusicNameTextView(songName, type)
+                        musicWidget.setArtistNameTextView(singerName, type)
                     }
 
-                    if (MusicWidget.OTHER_MUSIC == type) {
+                    /*if (MusicWidget.OTHER_MUSIC == type) {
                         if (!TextUtils.isEmpty(songName)) {
                             musicWidget.setMusicNameTextView(songName, MusicWidget.OTHER_MUSIC)
                         } else {
@@ -644,12 +647,14 @@ class UIActivity : Activity(), View.OnClickListener {
                                 MusicWidget.OTHER_MUSIC
                             )
                         }
-                    }
+                    }*/
                 }
             }
 
             override fun updateViewPlayTime(bundle: Bundle, currentTime: Long, totalTime: Long, type: Int) {
+		
                 runOnUiThread {
+		   if(MusicWidget.MUSIC == type)
                     musicWidget.setMusicSeekBar(currentTime.toInt(), type)
                 }
             }

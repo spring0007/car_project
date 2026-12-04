@@ -33,6 +33,7 @@ import com.awell.control.AwellMediaControl;
 import com.awell.launcher2.EarqueeTextView;
 import com.awell.launcher2.IconCache;
 import com.awell.library.AwellTool;
+import com.awell.library.util.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
@@ -41,7 +42,7 @@ import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 
 
-public class MusicWidget extends RelativeLayout implements OnClickListener {
+public class MusicWidget extends ConstraintLayout implements OnClickListener {
     private static final String TAG = "MusicWidgetLog";
 
     private Context mContext;
@@ -72,7 +73,7 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
         @Override
         public boolean onLoadFailed(@Nullable GlideException e, @Nullable Object model, @NonNull Target<Drawable> target, boolean isFirstResource) {
             if (e != null) {
-                Log.e(TAG, "Glide load uri failed!! " + e.getMessage());
+                LogUtil.i("Glide load uri failed!! " + e.getMessage());
                 return true;
             }
             return false;
@@ -142,7 +143,7 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
     }
 
     public void setCarPlayData(String zlinStatus, String phoneMode) {
-        Log.e(TAG, "getCarPlayData zlinStatus:" + zlinStatus + " phoneMode:" + phoneMode);
+        LogUtil.e("getCarPlayData zlinStatus:" + zlinStatus + " phoneMode:" + phoneMode);
         if ("CONNECTED".equals(zlinStatus)) {
 
             setImageIcon(currentMedia);
@@ -162,40 +163,11 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
         } else if (zlinStatus.equals("MAIN_AUDIO_STOP")) {
             setCurMusicState(false, OTHER_MUSIC);
         } else if (zlinStatus.equals("MAIN_AUDIO_START")) {
-            Log.d(TAG, "getCarPlayData-currentMedia: " + currentMedia);
+            LogUtil.d( "getCarPlayData-currentMedia: " + currentMedia);
             setCurMusicState(true, OTHER_MUSIC);
         }
     }
 
-    public void getCarPlayData(String zlinStatus, String phoneMode) {
-        Log.e(TAG, "getCarPlayData zlinStatus:" + zlinStatus + " phoneMode:" + phoneMode);
-        if ("CONNECTED".equals(zlinStatus)) {
-            //zlinkCarPlaySocketThread = new SocketThread(1555, carPlayhandler, phoneMode);
-            //currentMedia = CARPLAY;
-            setImageIcon(currentMedia);
-        } else if ("DISCONNECT".equals(zlinStatus)) {
-            setCurMusicState(false, OTHER_MUSIC);
-            //if(zlinkCarPlaySocketThread!=null) {
-            //    zlinkCarPlaySocketThread.disSocket();
-            //}
-        } else if ("ACTION_ZJ_PHONEFOUND".equals(zlinStatus)) {
-            if (phoneMode.contains("carplay")) {
-                //currentMedia = CARPLAY;
-                setImageIcon(currentMedia);
-            } else if (phoneMode.contains("auto")) {
-                //currentMedia = CARPLAY;
-//                if (icon_music_img != null) {
-//                    icon_music_img.setImageResource(com.awell.launcher.library.R.drawable.icon_autoplay_img);
-//                }
-            }
-        } else if (zlinStatus.equals("MAIN_AUDIO_STOP")) {
-            setCurMusicState(false, OTHER_MUSIC);
-        } else if (zlinStatus.equals("MAIN_AUDIO_START")) {
-            //currentMedia = CARPLAY;
-            Log.d(TAG, "getCarPlayData-currentMedia: " + currentMedia);
-            setCurMusicState(true, OTHER_MUSIC);
-        }
-    }
 
 
     int[] sf_music_bofangId = {R.drawable.sf_music_bofang, R.drawable.sf_music_bofang};
@@ -204,13 +176,13 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
 
     @Override
     public void onClick(View v) {
-        Log.i(TAG, "onClick v.getId() " + v.getId());
+        LogUtil.i("onClick v.getId() " + v.getId());
         int id = v.getId();
-        Log.i(TAG, "onClick: huang currentMedia=>" + currentMedia);
+        LogUtil.i("onClick: huang currentMedia=>" + currentMedia);
         if (id == R.id.music_widget_next) {
-            if (currentMedia == MUSIC) {
+           // if (currentMedia == MUSIC) {
                 mediaControl.sendStrToHost(AwellTool.MUSIC.NEXT);
-            } else if (currentMedia == BT) {
+          /*  } else if (currentMedia == BT) {
                 mediaControl.sendStrToHost(AwellTool.BT.NEXT);
             } else if (currentMedia == KUMUSIC) {
                 mediaControl.sendNextToHost();
@@ -218,11 +190,11 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
                 mediaControl.sendNextToHost();
             } else if (currentMedia == OTHER_MUSIC) {
                 mediaControl.sendNextToHost();
-            }
+            }*/
         } else if (id == R.id.music_widget_pre) {
-            if (currentMedia == MUSIC) {
+           // if (currentMedia == MUSIC) {
                 mediaControl.sendStrToHost(AwellTool.MUSIC.PREVIOUS);
-            } else if (currentMedia == BT) {
+           /* } else if (currentMedia == BT) {
                 mediaControl.sendStrToHost(AwellTool.BT.PREVIOUS);
             } else if (currentMedia == KUMUSIC) {
                 mediaControl.sendPreToHost();
@@ -230,15 +202,15 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
                 mediaControl.sendPreToHost();
             } else if (currentMedia == OTHER_MUSIC) {
                 mediaControl.sendPreToHost();
-            }
+            }*/
         } else if (id == R.id.music_widget_play) {
-            if (currentMedia == MUSIC) {
+           // if (currentMedia == MUSIC) {
                 if (musicState) {
                     mediaControl.sendStrToHost(AwellTool.MUSIC.PAUSE);
                 } else {
                     mediaControl.sendStrToHost(AwellTool.MUSIC.PLAY);
                 }
-            } else if (currentMedia == BT) {
+            /*} else if (currentMedia == BT) {
                 if (mediaControl.sendStrToHost(AwellTool.BT.GET_STATE).equals("true")) {
                     mediaControl.sendStrToHost(AwellTool.BT.PAUSE);
                 } else {
@@ -250,14 +222,14 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
                 mediaControl.sendTogglePlayPause();
             } else if (currentMedia == OTHER_MUSIC) {
                 mediaControl.sendTogglePlayPause();
-            }
+            }*/
         } else if (id == R.id.layout_music_widget
                 /*|| id == R.id.img_song_art
                 || id == R.id.img_song_art_bg
                 || id == R.id.music_widget_seekbars*/) {
-            if (currentMedia == MUSIC) {
+           // if (currentMedia == MUSIC) {
                 startActivity("com.awell.localmusic", "com.awell.localmusic.MainActivity");
-            } else if (currentMedia == BT) {
+            /*} else if (currentMedia == BT) {
                 try {
                     Intent btIntent = new Intent("com.awell.bluetooth");
                     btIntent.setClassName("com.awell.bluetooth", "com.awell.bluetooth.MainActivity");
@@ -269,19 +241,19 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
                 }
             } else if (currentMedia == OTHER_MUSIC && !TextUtils.isEmpty(currentPlayingPackage)) {
                 launchAppByPackageName(mContext, currentPlayingPackage);
-            }
+            }*/
         }
     }
 
     public void stopLoadAnim() {
-        Log.d(TAG, "stopLoadAnim--objectAnimator = " + mObjectAnimator);
+        LogUtil.e("stopLoadAnim--objectAnimator = " + mObjectAnimator);
         if (mObjectAnimator != null) {
             mObjectAnimator.cancel();
         }
     }
 
     public void pauseLoadAnim() {
-        Log.d(TAG, "pauseLoadAnim--objectAnimator = " + mObjectAnimator);
+        LogUtil.e("pauseLoadAnim--objectAnimator = " + mObjectAnimator);
         if (mObjectAnimator != null && mObjectAnimator.isRunning()) {
             mObjectAnimator.pause();
         }
@@ -297,7 +269,7 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
 
     public void startLoadAnim() {
 
-        Log.d(TAG, "startLoadAnim--objectAnimator = " + mObjectAnimator);
+        LogUtil.e("startLoadAnim--objectAnimator = " + mObjectAnimator);
         if (mObjectAnimator != null) {
             mObjectAnimator.setRepeatCount(ValueAnimator.INFINITE);
             mObjectAnimator.setRepeatMode(ObjectAnimator.RESTART);
@@ -312,7 +284,7 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
         boolean isboot = true;
         if (intent != null) {
             for (int index = 0; index < IconCache.WorkSpacePackageName.length; index++) {
-                Log.d(TAG, "packagename11 = " + pkg);
+                LogUtil.e("packagename11 = " + pkg);
                 if (!pkg.equals(IconCache.WorkSpacePackageName[index])) {
                     isboot = false;
                     break;
@@ -330,7 +302,7 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
     }
 
     public void setMusicNameTextView(String musicname, int flag) {
-        Log.d(TAG, "setMusicNameTextView: flag= " + flag + " musicname=" + musicname + " currentMedia=" + currentMedia);
+        LogUtil.d("setMusicNameTextView: flag= " + flag + " musicname=" + musicname + " currentMedia=" + currentMedia);
         if (mMusicNameTextView != null && currentMedia == flag) {
             if (!TextUtils.isEmpty(musicname)) {
                 mMusicNameTextView.setText(musicname);
@@ -397,7 +369,8 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
     }
 
     public void setCurMusicState(boolean musicState, int flag) {
-        Log.e(TAG, "flag = " + flag + "--currentMedia=" + currentMedia);
+        LogUtil.e("flag = " + flag + "--currentMedia=" + currentMedia);
+
         if (currentMedia == flag) {
             setCurMusicState(musicState);
         }
@@ -407,13 +380,13 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
      * 根据当前播放状态，切换UI
      */
     private void setCurMusicState(boolean musicState) {
-        Log.i(TAG, "setCurMusicState = " + musicState);
+        LogUtil.e("setCurMusicState = " + musicState);
         setTextEarquee(musicState);
         if (mPlayStateImageView == null) return;
         this.musicState = musicState;
         if (musicState) {
             if (currentMedia <= BT && mObjectAnimator != null) {
-                Log.i(TAG, "setCurMusicState objectAnimator.isRunning()= " + mObjectAnimator.isRunning());
+                LogUtil.e("setCurMusicState objectAnimator.isRunning()= " + mObjectAnimator.isRunning());
                 /*if (!mObjectAnimator.isRunning()) {
                     startLoadAnim();
                 } else {
@@ -440,19 +413,19 @@ public class MusicWidget extends RelativeLayout implements OnClickListener {
      * 切换当前音频播放器的播放控制器
      */
     public void switchMediaController(String packName, String status, int mediaType, int curMedia) {
-        Log.i(TAG, "switchMediaController: packName = " + packName + ", status= " + status);
-        Log.i(TAG, "switchMediaController: mediaType = " + mediaType + ", curMedia= " + curMedia);
+        //Log.i(TAG, "switchMediaController: packName = " + packName + ", status= " + status);
+        //Log.i(TAG, "switchMediaController: mediaType = " + mediaType + ", curMedia= " + curMedia);
 
         if ("start".equals(status)) {
-            currentPlayingPackage = packName;
-            if (packName.contains("localmusic")) {
+           // currentPlayingPackage = packName;
+            //if (packName.contains("localmusic")) {
                 currentMedia = MUSIC;
-            } else if ((packName.contains("com.awell.bluetooth") || packName.contains("/system/bin/gocsdk"))
+            /*} else if ((packName.contains("com.awell.bluetooth") || packName.contains("/system/bin/gocsdk"))
                     && mediaType == AudioManager.STREAM_MUSIC) {
                 currentMedia = BT;
             } else if (mediaType == AudioManager.STREAM_MUSIC) {
                 currentMedia = OTHER_MUSIC;
-            }
+            }*/
             setCurMusicState(true);
             setImageIcon(currentMedia);
         }
