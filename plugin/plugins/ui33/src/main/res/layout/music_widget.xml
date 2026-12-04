@@ -3,12 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/layout_music_widget"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/music_bg">
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+    android:layout_height="match_parent">
 
         <ImageView
             android:id="@+id/music_logo"
@@ -140,7 +135,4 @@
             app:layout_constraintStart_toEndOf="@+id/music_widget_play"
             app:layout_constraintTop_toTopOf="@+id/guideline_bottom"
             tools:ignore="ContentDescription" />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
 </com.launcher.ui33.view.MusicWidget>
