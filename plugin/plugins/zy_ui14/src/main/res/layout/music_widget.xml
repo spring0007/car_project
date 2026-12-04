@@ -1,0 +1,138 @@
+<com.launcher.zy_ui14.view.MusicWidget xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout_music_widget"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/music_logo"
+            android:layout_width="@dimen/logo_size"
+            android:layout_height="@dimen/logo_size"
+            android:src="@drawable/music_logo"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.026"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.029" />
+
+
+        <ImageView
+            android:id="@+id/img_song_art_bg"
+            android:layout_width="@dimen/img_song_art_bg_size"
+            android:layout_height="@dimen/img_song_art_bg_size"
+            android:scaleType="fitXY"
+            android:src="@drawable/ablum_bg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0672"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.1626" />
+
+        <com.awell.launcher2.EarqueeTextView
+            android:id="@+id/music_widget_music_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="marquee"
+            android:focusable="true"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
+            android:gravity="center_horizontal"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:singleLine="true"
+            android:text="@string/click_play_music"
+            android:textColor="@color/white"
+            android:textSize="@dimen/music_artist_text_size"
+            app:layout_constraintBottom_toTopOf="@+id/music_artist"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/img_song_art_bg"
+            app:layout_constraintTop_toTopOf="@+id/img_song_art_bg"
+            app:layout_constraintWidth_percent="0.5677" />
+
+        <com.awell.launcher2.EarqueeTextView
+            android:id="@+id/music_artist"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:ellipsize="marquee"
+            android:focusable="true"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
+            android:gravity="center_horizontal"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:singleLine="true"
+            android:text="@string/music_artist"
+            android:textColor="#787979"
+            android:textSize="@dimen/music_artist_tv_size"
+            app:layout_constraintBottom_toBottomOf="@+id/img_song_art_bg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/img_song_art_bg"
+            app:layout_constraintTop_toBottomOf="@+id/music_widget_music_name"
+            app:layout_constraintWidth_percent="0.5677" />
+
+        <LinearLayout
+            android:id="@+id/ll_line"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_percent="0.86"
+            app:layout_constraintTop_toBottomOf="@+id/img_song_art_bg"
+            app:layout_constraintBottom_toTopOf="@+id/guideline_bottom" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.8196" />
+
+        <ImageView
+            android:id="@+id/music_iv_list"
+            android:layout_width="@dimen/iv_music_play_width"
+            android:layout_height="@dimen/iv_music_play_height"
+            android:src="@drawable/sf_music_list"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/music_widget_pre"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/guideline_bottom"
+            tools:ignore="ContentDescription" />
+
+        <ImageView
+            android:id="@+id/music_widget_pre"
+            android:layout_width="@dimen/iv_music_play_width"
+            android:layout_height="@dimen/iv_music_play_height"
+            android:src="@drawable/sf_radio_pre"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/music_widget_play"
+            app:layout_constraintStart_toEndOf="@+id/music_iv_list"
+            app:layout_constraintTop_toTopOf="@+id/guideline_bottom"
+            tools:ignore="ContentDescription" />
+
+
+        <ImageView
+            android:id="@+id/music_widget_play"
+            android:layout_width="@dimen/iv_music_play_width"
+            android:layout_height="@dimen/iv_music_play_height"
+            android:src="@drawable/sf_music_bofang"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/music_widget_next"
+            app:layout_constraintStart_toEndOf="@+id/music_widget_pre"
+            app:layout_constraintTop_toTopOf="@+id/guideline_bottom"
+            tools:ignore="ContentDescription" />
+
+        <ImageView
+            android:id="@+id/music_widget_next"
+            android:layout_width="@dimen/iv_music_play_width"
+            android:layout_height="@dimen/iv_music_play_height"
+            android:src="@drawable/sf_radio_next"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/music_widget_play"
+            app:layout_constraintTop_toTopOf="@+id/guideline_bottom"
+            tools:ignore="ContentDescription" />
+</com.launcher.zy_ui14.view.MusicWidget>

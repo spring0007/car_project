@@ -53,7 +53,6 @@ include ':plugin:plugins:ui24'  //freeform
 include ':plugin:plugins:ui25'  //freeform
 include ':plugin:plugins:ui27'
 include ':plugin:plugins:ui28'
-include ':plugin:plugins:ui33'
 include ':plugin:plugins:c50_ui01'
 include ':plugin:plugins:c50_ui02'
 include ':plugin:plugins:yfd_ui01'
@@ -76,3 +75,5 @@ include ':plugin:plugins:zy_ui10'
 include ':plugin:plugins:zy_ui11'
 include ':plugin:plugins:zy_ui12'
 include ':plugin:plugins:zy_ui13'
+include ':plugin:plugins:zy_ui14'
+include ':plugin:plugins:zy_ui15'
