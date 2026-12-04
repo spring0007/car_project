@@ -51,12 +51,9 @@ include ':plugin:plugins:ui22' //freeform
 include ':plugin:plugins:ui23'  //freeform
 include ':plugin:plugins:ui24'  //freeform
 include ':plugin:plugins:ui25'  //freeform
-include ':plugin:plugins:ui26'
 include ':plugin:plugins:ui27'
 include ':plugin:plugins:ui28'
 include ':plugin:plugins:ui29'
-include ':plugin:plugins:ui30'
-include ':plugin:plugins:ui31'
 include ':plugin:plugins:ui32'
 include ':plugin:plugins:ui33'
 include ':plugin:plugins:c50_ui01'
@@ -76,4 +73,6 @@ include ':plugin:plugins:zy_ui05'
 include ':plugin:plugins:zy_ui06'
 include ':plugin:plugins:zy_ui07'
 include ':plugin:plugins:zy_ui08'
-
+include ':plugin:plugins:zy_ui09'
+include ':plugin:plugins:zy_ui10'
+include ':plugin:plugins:zy_ui11'
