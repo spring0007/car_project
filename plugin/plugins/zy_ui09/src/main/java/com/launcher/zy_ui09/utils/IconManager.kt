@@ -96,7 +96,7 @@ object IconManager {
      * 因为 [getPackageIconMap] 依赖它保存的 Resources。
      */
     fun initialize(context: Context) {
-        appContext = context.applicationContext ?: context
+        appContext = context.applicationContext
     }
 
     /** 清空图标缓存（主题/资源变化后调用） */

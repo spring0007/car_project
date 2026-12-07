@@ -43,6 +43,7 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
     private EarqueeTextView mMusicNameTextView ,mArtistNameTextView;
     private ImageView ivLoadnim;
     private ImageView mPlayStateImageView, musicPreIv, musicNextIv;
+    private int dayNight = 0;
     private boolean musicState = false;
     public final static int MUSIC = 0;
     public final static int BT = 1;
@@ -96,11 +97,9 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
         musicNextIv = findViewById(R.id.music_widget_next);
         musicNextIv.setOnClickListener(this);
 
-        mMusicNameTextView.setOnClickListener(this);
         setOnClickListener(this);
 
         ivLoadnim = findViewById(R.id.img_song_art_bg);
-        ivLoadnim.setOnClickListener(this);
 
         mObjectAnimator = ObjectAnimator.ofFloat(ivLoadnim, "rotation", 0f, 360f);
         mObjectAnimator.setInterpolator(new LinearInterpolator());
@@ -115,10 +114,11 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
         } else if ("MAIN_AUDIO_STOP".equals(zlinStatus)) {
             setCurMusicState(false, OTHER_MUSIC);
         } else if ("MAIN_AUDIO_START".equals(zlinStatus)) {
-            Log.d(TAG, "setCarPlayData-currentMedia: " + currentMedia);
             setCurMusicState(true, OTHER_MUSIC);
         }
     }
+        int[] sf_music_bofangId = {R.drawable.sf_music_bofang1_d, R.drawable.sf_music_bofang1_n};
+    int[] sf_music_zantingId = {R.drawable.sf_music_zanting1_d, R.drawable.sf_music_zanting1_n};
 
 
     @Override
@@ -296,8 +296,10 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
                     resumeLoadAnim();
                 }
             }
+            mPlayStateImageView.setImageResource(sf_music_zantingId[dayNight]);
         } else {
             pauseLoadAnim();
+            mPlayStateImageView.setImageResource(sf_music_bofangId[dayNight]);
         }
     }
 

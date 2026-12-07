@@ -48,6 +48,7 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
     private EarqueeTextView mMusicNameTextView ,mArtistNameTextView;
     private ImageView ivLoadnim;
     private ImageView mPlayStateImageView, musicPreIv, musicNextIv;
+    private int dayNight = 0;
     private boolean musicState = false;
     public final static int MUSIC = 0;
     public final static int BT = 1;
@@ -100,12 +101,11 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
         musicPreIv.setOnClickListener(this);
         musicNextIv = findViewById(R.id.music_widget_next);
         musicNextIv.setOnClickListener(this);
+        findViewById(R.id.music_iv_list).setOnClickListener(this);
 
-        mMusicNameTextView.setOnClickListener(this);
         setOnClickListener(this);
 
         ivLoadnim = findViewById(R.id.img_song_art_bg);
-        ivLoadnim.setOnClickListener(this);
 
         mObjectAnimator = ObjectAnimator.ofFloat(ivLoadnim, "rotation", 0f, 360f);
         mObjectAnimator.setInterpolator(new LinearInterpolator());
@@ -163,23 +163,22 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
     }
 
     public void setCarPlayData(String zlinStatus, String phoneMode) {
-        Log.e(TAG, "setCarPlayData zlinStatus:" + zlinStatus + " phoneMode:" + phoneMode);
         if ("DISCONNECT".equals(zlinStatus)) {
             setCurMusicState(false, OTHER_MUSIC);
         } else if ("MAIN_AUDIO_STOP".equals(zlinStatus)) {
             setCurMusicState(false, OTHER_MUSIC);
         } else if ("MAIN_AUDIO_START".equals(zlinStatus)) {
-            Log.d(TAG, "setCarPlayData-currentMedia: " + currentMedia);
             setCurMusicState(true, OTHER_MUSIC);
         }
     }
+        int[] sf_music_bofangId = {R.drawable.sf_music_bofang1_d, R.drawable.sf_music_bofang1_n};
+    int[] sf_music_zantingId = {R.drawable.sf_music_zanting1_d, R.drawable.sf_music_zanting1_n};
 
 
     @Override
     public void onClick(View v) {
-        Log.i(TAG, "onClick v.getId() " + v.getId());
+       
         int id = v.getId();
-        Log.i(TAG, "onClick: huang currentMedia=>" + currentMedia);
         if (id == R.id.music_widget_next) {
            // if (currentMedia == MUSIC) {
                 mediaControl.sendStrToHost(AwellTool.MUSIC.NEXT);
@@ -220,6 +219,8 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
             } else if (currentMedia == OTHER_MUSIC && !TextUtils.isEmpty(currentPlayingPackage)) {
                 launchAppByPackageName(mContext, currentPlayingPackage);
             }*/
+        }else if (id == R.id.music_iv_list){
+            startActivity("com.awell.localmusic");
         }
     }
 
@@ -277,7 +278,6 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
     }
 
     public void setMusicNameTextView(String musicname, int flag) {
-        Log.d(TAG, "setMusicNameTextView: flag= " + flag + " musicname=" + musicname + " currentMedia=" + currentMedia);
         if (mMusicNameTextView != null && currentMedia == flag) {
             if (!TextUtils.isEmpty(musicname)) {
                 mMusicNameTextView.setText(musicname);
@@ -331,7 +331,6 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
     }
 
     public void setCurMusicState(boolean musicState, int flag) {
-        Log.e(TAG, "flag = " + flag + "--currentMedia=" + currentMedia);
         if (currentMedia == flag) {
             setCurMusicState(musicState);
         }
@@ -341,7 +340,6 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
      * 根据当前播放状态，切换UI
      */
     private void setCurMusicState(boolean musicState) {
-        Log.i(TAG, "setCurMusicState = " + musicState);
         setTextEarquee(musicState);
         if (mPlayStateImageView == null) return;
         this.musicState = musicState;
@@ -354,8 +352,10 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
                     resumeLoadAnim();
                 }
             }
+            mPlayStateImageView.setImageResource(sf_music_zantingId[dayNight]);
         } else {
             pauseLoadAnim();
+            mPlayStateImageView.setImageResource(sf_music_bofangId[dayNight]);
         }
     }
 
@@ -363,8 +363,7 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
      * 切换当前音频播放器的播放控制器
      */
     public void switchMediaController(String packName, String status, int mediaType, int curMedia) {
-        Log.i(TAG, "switchMediaController: packName = " + packName + ", status= " + status);
-        Log.i(TAG, "switchMediaController: mediaType = " + mediaType + ", curMedia= " + curMedia);
+
 
         if ("start".equals(status)) {
             //currentPlayingPackage = packName;

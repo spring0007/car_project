@@ -132,8 +132,6 @@
             android:layout_weight="1" />
     </LinearLayout>
 
-    <!-- SeekBar 高度必须大于 thumb 图片高度(seekbar_thumb.png 为 20px),否则滑块会被控件边界裁掉;
-         上下 padding 8dp 让进度条轨道继续保持 6dp 粗细 -->
     <SeekBar
         android:id="@+id/music_widget_seekbars"
         android:layout_width="match_parent"

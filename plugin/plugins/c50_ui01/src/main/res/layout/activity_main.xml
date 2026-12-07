@@ -489,11 +489,13 @@
             android:src="@drawable/car_bg"
             />
         <TextClock
+            android:id="@+id/car_time_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:format12Hour="hh:mm"
             android:format24Hour="HH:mm"
             android:gravity="center_vertical"
+            android:onClick="onClick"
             android:text="00:00"
             android:textColor="@color/tv_color"
             android:textSize="@dimen/time_font_size"
@@ -507,6 +509,7 @@
 
         <TextClock
             android:id="@+id/date"
+            android:onClick="onClick"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:format12Hour="yyyy/MM/dd"
@@ -517,6 +520,7 @@
 
         <TextClock
             android:id="@+id/weekday"
+            android:onClick="onClick"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:format12Hour="E"

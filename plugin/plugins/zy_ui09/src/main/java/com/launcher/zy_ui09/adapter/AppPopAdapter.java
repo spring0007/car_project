@@ -1,8 +1,6 @@
 package com.launcher.zy_ui09.adapter;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,73 +18,39 @@ import com.launcher.zy_ui09.utils.IconManager;
 
 import java.util.List;
 
+/**
+ * 全量应用弹窗的网格适配器，点击条目会把应用加入桌面列表。
+ */
 public class AppPopAdapter extends RecyclerView.Adapter<AppPopAdapter.ViewHolder> {
 
-    private Context mContext;
-    private List<AppInfo> contentList;
+    private final Context context;
+    private final List<AppInfo> contentList;
+    private final AddSelectAppCallback addSelectAppCallback;
 
-    public void setContentList(List<AppInfo> contentList) {
-        this.contentList.clear();
-        this.contentList.addAll(contentList);
-    }
-
-    private AddSelectAppCallback addSelectAppCallback;
-
-    public AppPopAdapter(Context context, List<AppInfo> contentList, AddSelectAppCallback addSelectAppCallback) {
+    public AppPopAdapter(Context context, List<AppInfo> contentList,
+                         AddSelectAppCallback addSelectAppCallback) {
+        this.context = context;
         this.contentList = contentList;
-        this.mContext = context;
         this.addSelectAppCallback = addSelectAppCallback;
     }
 
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(mContext).inflate(R.layout.layout_pop_app_item, parent, false);
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.layout_pop_app_item, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-
         AppInfo appInfo = contentList.get(position);
-        Drawable icon_bg = IconManager.INSTANCE.getAppIcon(mContext,appInfo.package_name);
-        if (icon_bg != null) {
-            holder.iv_app_icon.setImageDrawable(icon_bg);
-        } else {
 
-            try {
-                PackageManager pm = mContext.getPackageManager();
-                Drawable icon = pm.getApplicationIcon(appInfo.package_name);
-                holder.iv_app_icon.setImageDrawable(icon);
-            } catch (PackageManager.NameNotFoundException e) {
-                e.printStackTrace();
+        holder.appIcon.setImageDrawable(
+                IconManager.INSTANCE.getAppIcon(context, appInfo.package_name));
+        holder.appName.setText(appInfo.getLabel());
 
-                //holder.iv_app_icon.setImageResource(R.drawable.sf_app_navi);
-            }
-
-
-        }
-        holder.tv_app_name.setText(appInfo.getLabel());
-
-        //String pckName = appInfo.getPackage_name();
-
-         /*int r = new Random().nextInt(4);
-        holder.iv_app_icon_bg.setImageResource(Utils.iconBg[r]);
-        Log.e("kkkkkkkk"," r = " + r);*/
-
-     /*   holder.ll_item.setOnLongClickListener(view -> {
-            contentList.remove(position);
-            notifyDataSetChanged();
-            return true;
-        });*/
-
-        holder.ll_item.setOnClickListener(vie -> {
-            /*Intent intent = mContext.getPackageManager().getLaunchIntentForPackage(appInfo.package_name);
-            mContext.startActivity(intent);*/
-            addSelectAppCallback.addAppInfo(appInfo);
-        });
-
-
+        holder.item.setOnClickListener(view -> addSelectAppCallback.addAppInfo(appInfo));
     }
 
     @Override
@@ -94,17 +58,17 @@ public class AppPopAdapter extends RecyclerView.Adapter<AppPopAdapter.ViewHolder
         return contentList.size();
     }
 
-    public class ViewHolder extends RecyclerView.ViewHolder {
+    public static class ViewHolder extends RecyclerView.ViewHolder {
 
-        private RelativeLayout ll_item;
-        private ImageView iv_app_icon;
-        private TextView tv_app_name;
+        private final RelativeLayout item;
+        private final ImageView appIcon;
+        private final TextView appName;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
-            ll_item = itemView.findViewById(R.id.ll_item2);
-            iv_app_icon = itemView.findViewById(R.id.iv_app_icon2);
-            tv_app_name = itemView.findViewById(R.id.tv_app_name2);
+            item = itemView.findViewById(R.id.ll_item2);
+            appIcon = itemView.findViewById(R.id.iv_app_icon2);
+            appName = itemView.findViewById(R.id.tv_app_name2);
         }
     }
 }

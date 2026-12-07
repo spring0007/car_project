@@ -5,10 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent" >
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
         <LinearLayout
             android:id="@+id/ll_music_top"
             android:layout_width="0dp"
@@ -196,7 +192,4 @@
                 tools:ignore="ContentDescription" />
 
         </LinearLayout>
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
 </com.launcher.ui01.MusicWidget>

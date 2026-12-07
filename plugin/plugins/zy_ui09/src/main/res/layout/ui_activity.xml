@@ -233,14 +233,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.1028" />
+        app:layout_constraintGuide_percent="0.0153" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.7292" />
+        app:layout_constraintGuide_percent="0.7028" />
 
 
     <androidx.constraintlayout.widget.Guideline
@@ -248,14 +248,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.9681" />
+        app:layout_constraintGuide_percent="0.9650" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_bottom1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.7458" />
+        app:layout_constraintGuide_percent="0.7210" />
 
 
     <androidx.constraintlayout.widget.Guideline

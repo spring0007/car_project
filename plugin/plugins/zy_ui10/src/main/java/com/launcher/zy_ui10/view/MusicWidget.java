@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.ImageView;
@@ -95,6 +96,8 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
         mBar.setOnClickListener(this);
         mBar.setMax(100);
         mBar.setProgress(0);
+        mBar.setOnTouchListener((v, event) -> true);//禁止进度条拖动
+
 
         mPlayStateImageView = view.findViewById(R.id.music_widget_play);
         mPlayStateImageView.setOnClickListener(this);
@@ -104,7 +107,7 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
         setOnClickListener(this);
 
         ivLoadnim = view.findViewById(R.id.img_song_art_bg);
-        ivLoadnim.setOnClickListener(this);
+        //ivLoadnim.setOnClickListener(this);
 
         setCurMusicState(mediaControl.sendStrToHost(AwellTool.MUSIC.GET_STATE).equals("true"), MUSIC);
     }

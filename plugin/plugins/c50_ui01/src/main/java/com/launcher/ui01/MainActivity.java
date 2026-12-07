@@ -90,6 +90,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
         initLongTouch();
         initReceiver();
 		initLocationListener();
+        
+        binding.layoutRadioWidget.progressRadioFreqs.setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_UP) {
+                binding.ivRadioBg.performClick();
+            }
+            return true;
+        });
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             handler.removeMessages(SPEEDHOME);
@@ -485,9 +492,6 @@ public class MainActivity extends Activity implements View.OnClickListener {
             case R.id.item_apps_apps:
                 AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
                 break;
-            case R.id.iv_radio_bg:
-                startActivity("com.awell.radio", "com.awell.radio.MainActivity");
-                break;
             case R.id.item_apps_carinfo:
                 startActivity("com.awell.canbus","com.awell.canbus.showui.MainActivity");
                 break;
@@ -500,6 +504,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
             case R.id.item_apps_music:
                 startActivity("com.awell.localmusic", "com.awell.localmusic.MainActivity");
                 break;
+            case R.id.weekday:
+            case R.id.car_time_tv:
+            case R.id.date:
+                Intent intent = new Intent(Settings.ACTION_DATE_SETTINGS);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                break;
             case R.id.iv_radio_pre:
                 if (ClickUtils.isFastClick()) {
                     return;
@@ -511,6 +522,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
                     return;
                 }
                 mediaControl.sendStrToHost(AwellTool.RADIO.NEXT);
+                break;
+            case R.id.iv_radio_bg:
+                startActivity("com.awell.radio", "com.awell.radio.MainActivity");
                 break;
         }
     }
@@ -569,7 +583,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
                         uri = parsedUri;
                     }
                 }
-                com.awell.library.util.LogUtil.i("updateViewMusicPlayImage: uri=>" + uri);
+                LogUtil.i("updateViewMusicPlayImage: uri=>" + uri);
                 musicWidget.loadAlbumArtByUri(uri);
             });
 

@@ -453,16 +453,7 @@ class UIActivity : Activity(), View.OnClickListener {
     }
 
     private fun clickStartApp() {
-        mViewBinding.hostApps.setOnClickListener {
-            AppsCustomizeControl.showApps(this.findViewById<ViewGroup>(android.R.id.content))
-        }
 
-        mViewBinding.ivBtBg.setOnClickListener {
-            val btIntent = Intent("com.awell.bluetooth")
-            btIntent.setClassName("com.awell.bluetooth", "com.awell.bluetooth.MainActivity")
-            btIntent.putExtra("bt_preference_key", 0)
-            startActivity(btIntent)
-        }
 
         mViewBinding.layoutRadioLayout.layoutRadioLayout.setOnClickListener(this)
         mViewBinding.layoutRadioLayout.ivRadioNext.setOnClickListener(this)
@@ -615,6 +606,23 @@ class UIActivity : Activity(), View.OnClickListener {
             mViewBinding.ivVideoIcon.id -> {
                 startActivity("com.awell.localvideo")
             }
+            mViewBinding.hostApps.id -> {
+                AppsCustomizeControl.showApps(this.findViewById<ViewGroup>(android.R.id.content))
+            }
+
+            mViewBinding.ivBtBg.id -> {
+                val btIntent = Intent("com.awell.bluetooth")
+                btIntent.setClassName("com.awell.bluetooth", "com.awell.bluetooth.MainActivity")
+                btIntent.putExtra("bt_preference_key", 0)
+                startActivity(btIntent)
+            }
+            mViewBinding.layoutTime.id -> {
+                val intent = Intent(Settings.ACTION_DATE_SETTINGS)
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+            }
+
+
         }
     }
 
