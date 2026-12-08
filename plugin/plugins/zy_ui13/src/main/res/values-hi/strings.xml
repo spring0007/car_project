@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="click_play_music">संगीत</string>
+    <string name="click_play_music">गाने का शीर्षक</string>
     <string name="music_artist">अज्ञात कलाकार</string>
     <string name="add_app">आगे कहना</string>
     <string name="no_install_app">ऐप लॉन्च करने में असमर्थ</string>

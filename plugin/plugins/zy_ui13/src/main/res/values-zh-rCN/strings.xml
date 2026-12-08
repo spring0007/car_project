@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="click_play_music">音乐</string>
+    <string name="click_play_music">歌曲</string>
     <string name="music_artist">未知艺术家</string>
     <string name="add_app">添加</string>
     <string name="no_install_app">无法启动应用</string>

@@ -47,6 +47,7 @@ import com.awell.control.AppsCustomizeControl
 import com.awell.control.AwellMediaControl
 import com.awell.launcher2.IconCache
 import com.awell.library.AwellTool
+import com.awell.library.util.ClickUtils
 import com.awell.utils.CommonData
 import com.awell.utils.Utils
 import com.awell.utils.Utils.startWallpaper
@@ -435,7 +436,7 @@ class UIActivity : Activity(), View.OnClickListener {
 
         musicWidget = mViewBinding.layoutMusicWidget.root
         musicWidget.setMediaLibrary(mediaControl)
-        musicWidget.setActivity(this)
+        musicWidget.setActivity(this,musicWidget)
         mediaControl.refreshCurrentMediaState()
 
     }
@@ -617,13 +618,17 @@ class UIActivity : Activity(), View.OnClickListener {
             override fun updateViewPlayTime(bundle: Bundle, currentTime: Long, totalTime: Long, type: Int) {
 		
                 runOnUiThread {
-		   if(MusicWidget.MUSIC == type)
-                    musicWidget.setMusicSeekBar(currentTime.toInt(), type)
+		            if(MusicWidget.MUSIC == type)
+                        musicWidget.setMusicSeekBar(currentTime.toInt(), totalTime.toInt(), type)
                 }
             }
 
             override fun updateViewRadioFreq(bundle: Bundle, fmOrAm: String, freq: String, unit: String ) {
-                // 本套 UI 没有收音机区域，无需展示
+                runOnUiThread {
+                    mViewBinding.layoutRadioWidget.tvRadioAmFm.text = fmOrAm
+                    mViewBinding.layoutRadioWidget.tvRadioFreq.text = freq
+                    //mRadioLayout.tvRadioFreqUnit.text = unit
+                }
             }
 
             override fun handleOriginBundle(bundle: Bundle) {
@@ -827,6 +832,30 @@ class UIActivity : Activity(), View.OnClickListener {
                 intent.component = ComponentName("com.awell.carsetting", "com.awell.carsetting.MainActivity")
                 intent.putExtra("SelectDefaultId", 2)
                 startActivity(intent)
+            }
+
+            mViewBinding.layoutRadioWidget.ivRadioNext.id -> {
+                if (ClickUtils.isFastClick()) {
+                    return
+                }
+                mediaControl.sendStrToHost(AwellTool.RADIO.NEXT)
+            }
+
+            mViewBinding.layoutRadioWidget.ivRadioPre.id -> {
+                if (ClickUtils.isFastClick()) {
+                    return
+                }
+                mediaControl.sendStrToHost(AwellTool.RADIO.PREVIOUS)
+            }
+
+            mViewBinding.layoutRadioWidget.tvRadioAmFm.id -> {
+                if (ClickUtils.isFastClick()) {
+                    return
+                }
+                mediaControl.sendStrToHost(AwellTool.RADIO.SET_FMAM)
+            }
+            mViewBinding.ivRadioBg.id -> {
+                startActivity("com.awell.radio")
             }
         }
     }

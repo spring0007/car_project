@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="click_play_music">Музыка</string>
+    <string name="click_play_music">Название песни</string>
     <string name="music_artist">Неизвестный исполнитель</string>
     <string name="add_app">Добавить</string>
     <string name="no_install_app">Не удалось запустить приложение</string>

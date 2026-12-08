@@ -60,11 +60,53 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:scaleType="fitXY"
-        android:src="@drawable/cfp_bg"
+        android:src="@drawable/car_bg"
         app:layout_constraintBottom_toBottomOf="@+id/guideline_top1"
         app:layout_constraintEnd_toEndOf="@+id/guideline_right"
         app:layout_constraintStart_toEndOf="@+id/vertical_guideline_4"
         app:layout_constraintTop_toTopOf="@+id/guideline_top" />
+    
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/freeform_image"
+        app:layout_constraintEnd_toEndOf="@+id/freeform_image"
+        app:layout_constraintStart_toStartOf="@+id/freeform_image"
+        app:layout_constraintTop_toTopOf="@+id/freeform_image" >
+
+
+        <TextView
+            android:id="@+id/tv_gps_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:gravity="center"
+            android:text="0"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/gpsSpeed_size"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0.25" />
+
+        <TextView
+            android:id="@+id/tv_gps_speed_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="KM/h"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/gpsSpeedUnit_size"
+            app:layout_constraintEnd_toEndOf="@+id/tv_gps_speed"
+            app:layout_constraintStart_toStartOf="@+id/tv_gps_speed"
+            app:layout_constraintTop_toBottomOf="@+id/tv_gps_speed" />
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!--右边底部-->
     <ImageView
@@ -181,52 +223,6 @@
             android:scaleType="fitXY"
             android:src="@drawable/host_apps" />
     </LinearLayout>
-
-
-    <!--view.gone-->
-
-
-    <TextView
-        android:id="@+id/tv_gps_speed"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:gravity="center"
-        android:minWidth="100dp"
-        android:shadowColor="#66000000"
-        android:shadowDy="6"
-        android:shadowRadius="10"
-        android:text="0"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/gpsSpeed_size"
-        android:textStyle="bold"
-        android:visibility="gone"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0"
-        app:layout_constraintVertical_bias="0.1" />
-
-    <TextView
-        android:id="@+id/tv_gps_speed_unit"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:shadowColor="#88000000"
-        android:shadowDx="-3"
-        android:shadowDy="-3"
-        android:shadowRadius="2"
-        android:text="KM/h"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/gpsSpeedUnit_size"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="@+id/tv_gps_speed"
-        app:layout_constraintStart_toStartOf="@+id/tv_gps_speed"
-        app:layout_constraintTop_toBottomOf="@+id/tv_gps_speed" />
-
-
-    <!--    view.gone-->
-
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_top"

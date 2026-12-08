@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="click_play_music">Müzik</string>
+    <string name="click_play_music">Şarkı adı</string>
     <string name="music_artist">Bilinmeyen Sanatçı</string>
     <string name="add_app">Ekle</string>
     <string name="no_install_app">Uygulamayı başlatamadım</string>

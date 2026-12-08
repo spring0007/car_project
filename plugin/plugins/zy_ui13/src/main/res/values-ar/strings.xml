@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="click_play_music">موسيقى</string>
+    <string name="click_play_music">عنوان الأغنية</string>
     <string name="music_artist">فنان غير معروف</string>
     <string name="add_app">إضافة</string>
     <string name="no_install_app">غير قادر على تشغيل التطبيق</string>

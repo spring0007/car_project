@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="click_play_music">音楽</string>
+    <string name="click_play_music">曲名</string>
     <string name="music_artist">不明なアーティスト</string>
     <string name="add_app">追加</string>
     <string name="no_install_app">アプリを起動できません</string>

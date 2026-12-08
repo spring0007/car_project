@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="click_play_music">Hudba</string>
+    <string name="click_play_music">Název skladby</string>
     <string name="music_artist">Neznámý umělec</string>
     <string name="add_app">Přidat</string>
     <string name="no_install_app">Nelze spustit aplikaci</string>

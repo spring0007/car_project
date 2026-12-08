@@ -98,19 +98,42 @@
             app:layout_constraintTop_toTopOf="parent" />
 
 
-
     </androidx.constraintlayout.widget.ConstraintLayout>
     <!--左边中间-->
+    <ImageView
+        android:id="@+id/iv_radio_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/radio_bg"
+        android:onClick="onClick"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom1"
+        app:layout_constraintEnd_toStartOf="@+id/vertical_guideline_1"
+        app:layout_constraintStart_toEndOf="@+id/guideline_left"
+        app:layout_constraintTop_toTopOf="@+id/guideline_top2" />
+
+    <include
+        android:id="@+id/layout_radio_widget"
+        layout="@layout/radio_widget"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_radio_bg"
+        app:layout_constraintEnd_toEndOf="@+id/iv_radio_bg"
+        app:layout_constraintStart_toStartOf="@+id/iv_radio_bg"
+        app:layout_constraintTop_toTopOf="@+id/iv_radio_bg" />
+
+
+    <!--右边顶部-->
     <ImageView
         android:id="@+id/iv_music_bg"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:scaleType="fitXY"
         android:src="@drawable/music_bg"
-        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom1"
-        app:layout_constraintEnd_toStartOf="@+id/vertical_guideline_1"
-        app:layout_constraintStart_toEndOf="@+id/guideline_left"
-        app:layout_constraintTop_toTopOf="@+id/guideline_top2" />
+        app:layout_constraintBottom_toBottomOf="@+id/guideline_top3"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_right"
+        app:layout_constraintStart_toEndOf="@+id/vertical_guideline_3"
+        app:layout_constraintTop_toTopOf="@+id/guideline_top" />
 
     <include
         android:id="@+id/layout_music_widget"
@@ -121,19 +144,6 @@
         app:layout_constraintEnd_toEndOf="@+id/iv_music_bg"
         app:layout_constraintStart_toStartOf="@+id/iv_music_bg"
         app:layout_constraintTop_toTopOf="@+id/iv_music_bg" />
-
-
-    <!--右边顶部-->
-    <ImageView
-        android:id="@+id/freeform_image"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:scaleType="fitXY"
-        android:src="@drawable/cfp_bg"
-        app:layout_constraintBottom_toBottomOf="@+id/guideline_top3"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_right"
-        app:layout_constraintStart_toEndOf="@+id/vertical_guideline_3"
-        app:layout_constraintTop_toTopOf="@+id/guideline_top" />
 
 
     <androidx.recyclerview.widget.RecyclerView

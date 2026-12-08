@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="click_play_music">Musik</string>
+    <string name="click_play_music">Judul lagu</string>
     <string name="music_artist">Artis tidak dikenal</string>
     <string name="add_app">Tambahkan</string>
     <string name="no_install_app">Tidak dapat meluncurkan aplikasi</string>
