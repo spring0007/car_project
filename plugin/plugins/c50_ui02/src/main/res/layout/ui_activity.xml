@@ -62,21 +62,21 @@
             android:layout_height="@dimen/weather_temp_icon_size"
             android:src="@drawable/weather_qing"
             app:layout_constraintBottom_toTopOf="@+id/tv_weather_desc"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.1"
             app:layout_constraintHorizontal_chainStyle="packed"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/iv_weather_icon" />
 
         <TextView
             android:id="@+id/weater_tv_temp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
             android:fontFamily="@font/harmonyos_sans_sc_regular"
             android:text="23℃"
             android:textColor="@color/radio_color"
             android:textSize="@dimen/weather_temp_text_size"
-            android:layout_marginStart="20dp"
             app:layout_constraintBottom_toBottomOf="@+id/weather_iv_info"
             app:layout_constraintStart_toEndOf="@+id/weather_iv_info"
             app:layout_constraintTop_toTopOf="@+id/weather_iv_info" />
@@ -102,11 +102,11 @@
             android:layout_width="@dimen/weather_temp_icon_size"
             android:layout_height="@dimen/weather_temp_icon_size"
             android:src="@drawable/weather_na"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:visibility="gone" />
+            app:layout_constraintTop_toTopOf="parent" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -217,73 +217,81 @@
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="center_horizontal"
-        app:layout_constraintTop_toTopOf="@+id/guideline_top"
-        app:layout_constraintStart_toEndOf="@+id/vertical_guideline_1"
+        android:orientation="vertical"
         app:layout_constraintEnd_toStartOf="@+id/vertical_guideline_4"
-        >
-    <TextView
-        android:id="@+id/tv_gps_speed"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:gravity="end"
-        android:shadowColor="#66000000"
-        android:shadowDx="2"
-        android:shadowDy="5"
-        android:shadowRadius="4"
-        android:text="0"
-        android:textColor="@android:color/white"
-        android:textSize="100sp"
-        android:textStyle="bold" />
+        app:layout_constraintStart_toEndOf="@+id/vertical_guideline_1"
+        app:layout_constraintTop_toTopOf="@+id/guideline_top">
 
-    <TextView
-        android:id="@+id/tv_gps_speed_unit"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:shadowColor="#88000000"
-        android:shadowDx="2"
-        android:shadowDy="5"
-        android:shadowRadius="4"
-        android:text="KM/h"
-        android:textColor="@android:color/white"
-        android:textSize="32sp" />
+        <TextView
+            android:id="@+id/tv_gps_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:gravity="end"
+            android:shadowColor="#66000000"
+            android:shadowDx="2"
+            android:shadowDy="5"
+            android:shadowRadius="4"
+            android:text="0"
+            android:textColor="@android:color/white"
+            android:textSize="100sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_gps_speed_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:shadowColor="#88000000"
+            android:shadowDx="2"
+            android:shadowDy="5"
+            android:shadowRadius="4"
+            android:text="KM/h"
+            android:textColor="@android:color/white"
+            android:textSize="32sp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="center_horizontal"
-        app:layout_constraintTop_toTopOf="@+id/guideline_top2"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="@+id/guideline_top3"
-        app:layout_constraintStart_toEndOf="@+id/vertical_guideline_1"
         app:layout_constraintEnd_toStartOf="@+id/vertical_guideline_4"
-        >
+        app:layout_constraintStart_toEndOf="@+id/vertical_guideline_1"
+        app:layout_constraintTop_toTopOf="@+id/guideline_top2">
 
         <TextClock
             android:id="@+id/tc_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
             android:format12Hour="hh:mm:ss"
             android:format24Hour="HH:mm:ss"
             android:gravity="center_vertical"
+            android:shadowColor="#88000000"
+            android:shadowDx="2"
+            android:shadowDy="5"
+            android:shadowRadius="4"
             android:text="00:00"
-            android:fontFamily="@font/harmonyos_sans_sc_regular"
             android:textColor="@android:color/white"
             android:textSize="50sp" />
+
         <TextClock
             android:id="@+id/tc_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
             android:format12Hour="yyyy-MM-dd  |  EEEE"
             android:format24Hour="yyyy-MM-dd  |  EEEE"
+            android:shadowColor="#88000000"
+            android:shadowDx="2"
+            android:shadowDy="5"
+            android:shadowRadius="4"
             android:text="2026-05-18 | 星期五"
             android:textColor="@color/white"
-            android:textSize="25sp"
-            android:fontFamily="@font/harmonyos_sans_sc_regular"
-            android:layout_marginTop="10dp"/>
+            android:textSize="25sp" />
     </LinearLayout>
 
 

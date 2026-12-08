@@ -5,19 +5,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-        <ImageView
-            android:id="@+id/img_song_art"
-            android:layout_width="@dimen/img_song_art_size"
-            android:layout_height="@dimen/img_song_art_size"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_chainStyle="spread"
-            app:layout_constraintEnd_toStartOf="@+id/ll_name_layout_music"
-            android:scaleType="fitXY"
-            android:src="@drawable/ic_album"
+    <ImageView
+        android:id="@+id/img_song_art"
+        android:layout_width="@dimen/img_song_art_size"
+        android:layout_height="@dimen/img_song_art_size"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_album"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/ll_name_layout_music"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
 
-            tools:ignore="ContentDescription" />
+        tools:ignore="ContentDescription" />
 
     <LinearLayout
         android:id="@+id/ll_name_layout_music"
@@ -26,10 +26,10 @@
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintWidth_percent="0.6"
         app:layout_constraintStart_toEndOf="@+id/img_song_art"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.2">
+        app:layout_constraintVertical_bias="0.2"
+        app:layout_constraintWidth_percent="0.6">
         <!--歌曲名-->
         <com.awell.launcher2.EarqueeTextView
             android:id="@+id/music_widget_music_name"
@@ -101,26 +101,26 @@
         </RelativeLayout>
     </LinearLayout>
 
-<!--    <RelativeLayout-->
-<!--        android:id="@+id/rl_music_ablum_bg"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        app:layout_constraintBottom_toTopOf="@+id/ll_control_layout_music"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintHorizontal_bias="0.1"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toTopOf="parent">-->
-<!--        &lt;!&ndash; 专辑图片 &ndash;&gt;-->
-<!--        <ImageView-->
-<!--            android:id="@+id/img_song_art"-->
-<!--            android:layout_width="@dimen/img_song_art_size"-->
-<!--            android:layout_height="@dimen/img_song_art_size"-->
-<!--            android:layout_centerInParent="true"-->
-<!--            android:scaleType="fitXY"-->
-<!--            android:src="@drawable/ic_album"-->
-<!--            tools:ignore="ContentDescription" />-->
+    <!--    <RelativeLayout-->
+    <!--        android:id="@+id/rl_music_ablum_bg"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        app:layout_constraintBottom_toTopOf="@+id/ll_control_layout_music"-->
+    <!--        app:layout_constraintEnd_toEndOf="parent"-->
+    <!--        app:layout_constraintHorizontal_bias="0.1"-->
+    <!--        app:layout_constraintStart_toStartOf="parent"-->
+    <!--        app:layout_constraintTop_toTopOf="parent">-->
+    <!--        &lt;!&ndash; 专辑图片 &ndash;&gt;-->
+    <!--        <ImageView-->
+    <!--            android:id="@+id/img_song_art"-->
+    <!--            android:layout_width="@dimen/img_song_art_size"-->
+    <!--            android:layout_height="@dimen/img_song_art_size"-->
+    <!--            android:layout_centerInParent="true"-->
+    <!--            android:scaleType="fitXY"-->
+    <!--            android:src="@drawable/ic_album"-->
+    <!--            tools:ignore="ContentDescription" />-->
 
-<!--    </RelativeLayout>-->
+    <!--    </RelativeLayout>-->
     <!-- 音乐控制 -->
     <LinearLayout
         android:id="@+id/ll_control_layout_music"
@@ -129,11 +129,11 @@
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintWidth_percent="0.6"
-        app:layout_constraintVertical_bias="0.8"
+        app:layout_constraintStart_toEndOf="@+id/img_song_art"
         app:layout_constraintTop_toBottomOf="@+id/ll_name_layout_music"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/img_song_art">
+        app:layout_constraintVertical_bias="0.8"
+        app:layout_constraintWidth_percent="0.6">
 
         <View
             android:layout_width="0dp"

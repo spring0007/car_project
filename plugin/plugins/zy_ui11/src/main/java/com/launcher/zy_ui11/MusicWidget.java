@@ -131,7 +131,6 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
         view.findViewById(R.id.layout_music_widget).setOnClickListener(this);
 
         ivLoadnim = view.findViewById(R.id.img_song_art);
-        ivLoadnim.setOnClickListener(this);
         mObjectAnimator = ObjectAnimator.ofFloat(ivLoadnim, "rotation", 0f, 360f);
         mObjectAnimator.setInterpolator(new LinearInterpolator());
         stopLoadAnim();
