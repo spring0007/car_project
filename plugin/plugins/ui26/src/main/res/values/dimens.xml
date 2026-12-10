@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="music_name_text_size">24sp</dimen>
+    <dimen name="text_padding">10dp</dimen>
+    <dimen name="artist_text_size">22sp</dimen>
+    <dimen name="font_size">20dp</dimen>
+    <dimen name="cell_height">220dp</dimen>
+    <dimen name="icon_size">110dp</dimen>
+    <dimen name="host_cell_size">82dp</dimen>
+    <dimen name="recycle_app_icon_size">84dp</dimen>
+    <dimen name="app_icon_bg_size">84dp</dimen>
+    <dimen name="recycle_app_width">110dp</dimen>
+    <dimen name="iv_radio_size">83dp</dimen>
+    <dimen name="time_font_size1">60sp</dimen>
+    <dimen name="date_font_size1">28sp</dimen>
+    <dimen name="img_song_art_size">140dp</dimen>
+    <dimen name="music_play_width">82dp</dimen>
+    <dimen name="music_play_height">82dp</dimen>
+    <dimen name="music_play_size">92dp</dimen>
+    <dimen name="radio_bg_size">156dp</dimen>
+    <dimen name="ll_height">600dp</dimen>
+    <dimen name="ll_width">800dp</dimen>
+    <dimen name="app_icon_width">90dp</dimen>
+    <dimen name="app_icon_height">160dp</dimen>
+    <dimen name="app_icon_margin">20dp</dimen>
+    <dimen name="app_icon_tv_width">90dp</dimen>
+    <dimen name="app_icon_tv_margin">10dp</dimen>
+    <dimen name="app_icon_tv_size">20sp</dimen>
+    <dimen name="car_speed_text_size">70sp</dimen>
+    <dimen name="car_speed_unit_text_size">30sp</dimen>
+    <dimen name="car_speed_min_width">100dp</dimen>
+    <dimen name="space_item_offset">14dp</dimen>
+    <dimen name="music_title_text_size">26sp</dimen>
+    <dimen name="music_name_text_margin_bottom">10dp</dimen>
+
+</resources>
