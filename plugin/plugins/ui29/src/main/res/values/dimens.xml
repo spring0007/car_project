@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="app_icon_size">140dp</dimen>
+    <dimen name="font_size_sp">23sp</dimen>
+    <dimen name="app_icon_padding">15dp</dimen>
+    <dimen name="app_cell_height">190dp</dimen>
+    <dimen name="app_cell_width">180dp</dimen>
+    <dimen name="weather_iv_size">110dp</dimen>
+    <dimen name="weather_iv_tag_size">20dp</dimen>
+
+
+    <dimen name="app_tv_width">96dp</dimen>
+    <dimen name="tv_music_name_size">22sp</dimen>
+    <dimen name="music_ablum_size">116dp</dimen>
+    <dimen name="music_ablum_size2">108dp</dimen>
+    <dimen name="music_ablum_marginstart">-54dp</dimen>
+    <dimen name="music_iv_size">66dp</dimen>
+    <dimen name="weather_tv_title_size">60sp</dimen>
+    <dimen name="time_font_size">80sp</dimen>
+    <dimen name="weekday_font_size">26sp</dimen>
+    <dimen name="app_icon_width">76dp</dimen>
+    <dimen name="app_icon_height">76dp</dimen>
+    <dimen name="tv_apps_size">18sp</dimen>
+    <dimen name="date_margin_start">50dp</dimen>
+    <dimen name="title_font_size">20sp</dimen>
+
+</resources>

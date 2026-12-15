@@ -1,0 +1,151 @@
+<com.launcher.ui29.MusicWidget xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout_music_widget"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/tv_music_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/harmonyos_sans_sc_regular"
+        android:includeFontPadding="false"
+        android:singleLine="true"
+        android:text="@string/music"
+        android:textColor="@color/white"
+        android:textSize="@dimen/title_font_size"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.08"
+        app:layout_constraintWidth_percent="0.8" />
+
+    <!-- 文本容器：相对 ImageView 垂直居中，内部上下排列 -->
+    <LinearLayout
+        android:id="@+id/ll_music_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@+id/music_name"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_music_title">
+
+        <ImageView
+            android:id="@+id/img_song_art"
+            android:layout_width="@dimen/music_ablum_size"
+            android:layout_height="@dimen/music_ablum_size"
+            android:scaleType="fitXY"
+            android:src="@drawable/ablum_default_bg"
+            android:translationZ="2dp"
+            tools:ignore="ContentDescription" />
+
+        <ImageView
+            android:id="@+id/img_song_art2"
+            android:layout_width="@dimen/music_ablum_size2"
+            android:layout_height="@dimen/music_ablum_size2"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/music_ablum_marginstart"
+            android:scaleType="fitXY"
+            android:src="@drawable/ablum_bg"
+            tools:ignore="ContentDescription" />
+    </LinearLayout>
+
+    <!-- 歌曲名：上级 -->
+    <com.awell.launcher2.EarqueeTextView
+        android:id="@+id/music_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="marquee"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:fontFamily="@font/harmonyos_sans_sc_regular"
+        android:gravity="center_horizontal"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:singleLine="true"
+        android:text="@string/click_play_music"
+        android:textColor="@color/white"
+        android:textSize="@dimen/tv_music_name_size"
+        app:layout_constraintBottom_toTopOf="@+id/ll_control_layout_music"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ll_music_info"
+        app:layout_constraintWidth_percent="0.8" />
+
+    <!-- 歌手名：下级 -->
+    <!--            <com.awell.launcher2.EarqueeTextView-->
+    <!--                android:id="@+id/music_artist"-->
+    <!--                android:layout_width="match_parent"-->
+    <!--                android:layout_height="wrap_content"-->
+    <!--                android:ellipsize="marquee"-->
+    <!--                android:focusable="true"-->
+    <!--                android:focusableInTouchMode="true"-->
+    <!--                android:gravity="center_horizontal"-->
+    <!--                android:marqueeRepeatLimit="marquee_forever"-->
+    <!--                android:singleLine="true"-->
+    <!--                android:text="@string/music_artist"-->
+    <!--                android:textColor="@color/tv_color"-->
+    <!--                android:textSize="@dimen/tv_music_artist_size"-->
+    <!--                android:visibility="gone" />-->
+
+
+    <!-- 音乐控制 -->
+    <LinearLayout
+        android:id="@+id/ll_control_layout_music"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ll_music_info"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.94">
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/music_widget_pre"
+            android:layout_width="@dimen/music_iv_size"
+            android:layout_height="@dimen/music_iv_size"
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/sf_music_pre"
+            tools:ignore="ContentDescription" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/music_widget_play"
+            android:layout_width="@dimen/music_iv_size"
+            android:layout_height="@dimen/music_iv_size"
+            android:layout_gravity="center"
+            android:src="@drawable/sf_music_bofang"
+            tools:ignore="ContentDescription" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/music_widget_next"
+            android:layout_width="@dimen/music_iv_size"
+            android:layout_height="@dimen/music_iv_size"
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/sf_music_next"
+            tools:ignore="ContentDescription" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+</com.launcher.ui29.MusicWidget>
