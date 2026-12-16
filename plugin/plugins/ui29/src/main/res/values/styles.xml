@@ -1,26 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="tv_apps_style" >
+
+    <!-- ============ 原有样式 ============ -->
+    <!-- 应用列表图标文字：点击事件由外层 item 容器处理，此处不再重复设置 onClick -->
+    <style name="tv_apps_style">
         <item name="android:ellipsize">end</item>
         <item name="android:gravity">center_horizontal</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">@dimen/tv_apps_size</item>
         <item name="android:singleLine">true</item>
-        <item name="android:onClick">onClick</item>
     </style>
 
+    <!-- 天气温度主数字 -->
     <style name="weather_tv_title_style">
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">@dimen/weather_tv_title_size</item>
         <item name="android:singleLine">true</item>
-
     </style>
-
 
     <!-- ============ HMI 顶部卡片文字样式 ============ -->
     <!-- 卡片头栏标题「时间 / 收音机 / 天气」：20sp / bold / 字距 0.115em -->
-    <style name="card_Title" >
+    <style name="card_Title">
         <item name="android:textSize">@dimen/hmi_title_size</item>
         <item name="android:textColor">@color/hmi_text_title</item>
         <item name="android:fontFamily">@font/harmonyos_sans_sc_regular</item>
@@ -42,7 +43,7 @@
     </style>
 
     <!-- 日期「2026/12/15」：27px / 字距 .6px / rgba(244,250,252,.96) -->
-    <style name="card_Date" >
+    <style name="card_Date">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">@dimen/hmi_date_size</item>
@@ -57,7 +58,7 @@
     </style>
 
     <!-- 星期胶囊「周二」：12px / 600 / 字距 1.2px / #ffd98c -->
-    <style name="card_Weekday" >
+    <style name="card_Weekday">
         <item name="android:fontFamily">@font/harmonyos_sans_sc_bold</item>
         <item name="android:textSize">@dimen/hmi_weekday_size</item>
         <item name="android:textColor">@color/hmi_accent_amber</item>
@@ -67,7 +68,7 @@
     </style>
 
     <!-- 天气状态：20sp / bold / 字距 0.056em；最多两行，长译文由布局 autoSize 自动缩字 -->
-    <style name="card_Condition" >
+    <style name="card_Condition">
         <item name="android:fontFamily">@font/harmonyos_sans_sc_bold</item>
         <item name="android:textSize">@dimen/hmi_cond_size</item>
         <item name="android:textColor">@color/white</item>
@@ -81,7 +82,7 @@
     </style>
 
     <!-- 辅助标签「最高 / 最低」：12sp / regular / 字距 0.017em / rgba(219,236,242,.70) -->
-    <style name="card_Label" >
+    <style name="card_Label">
         <item name="android:fontFamily">@font/harmonyos_sans_sc_regular</item>
         <item name="android:textSize">@dimen/hmi_label_size</item>
         <item name="android:textColor">@color/hmi_text_muted</item>
@@ -91,7 +92,7 @@
     </style>
 
     <!-- 辅助数值「22° / 12°」：16sp / condensed bold / 字距 0.02em -->
-    <style name="card_Value" >
+    <style name="card_Value">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">@dimen/hmi_value_size</item>
@@ -102,7 +103,7 @@
     </style>
 
     <!-- 频段「FM」：18sp / bold / 字距 0.096em / #ffd98c -->
-    <style name="card_Band" >
+    <style name="card_Band">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">@dimen/hmi_band_size</item>
@@ -113,7 +114,7 @@
     </style>
 
     <!-- 单位「MHz」：14sp / condensed / 字距 0.048em / rgba(219,236,242,.62) -->
-    <style name="card_Unit" >
+    <style name="card_Unit">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textSize">@dimen/hmi_unit_size</item>
         <item name="android:textColor">@color/hmi_text_unit</item>
@@ -121,6 +122,5 @@
         <item name="android:includeFontPadding">false</item>
         <item name="android:singleLine">true</item>
     </style>
-
 
 </resources>

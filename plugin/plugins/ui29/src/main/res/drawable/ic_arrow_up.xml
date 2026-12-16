@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 天气「最高」胶囊内的小上三角（暖琥珀 #FFCF64），按原 8px 像素轮廓反演为矢量 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="9dp"
+    android:height="9dp"
+    android:viewportWidth="8"
+    android:viewportHeight="8">
+    <path
+        android:fillColor="#FFCF64"
+        android:pathData="M4,1.3L7.13,6.6L0.87,6.6Z" />
+</vector>

@@ -1,48 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- ============ 通用 / 应用列表 ============ -->
     <dimen name="app_icon_size">140dp</dimen>
     <dimen name="font_size_sp">23sp</dimen>
     <dimen name="app_icon_padding">15dp</dimen>
-    <dimen name="app_cell_height">190dp</dimen>
-    <dimen name="app_cell_width">180dp</dimen>
-    <dimen name="weather_iv_size">110dp</dimen>
-    <dimen name="weather_iv_tag_size">20dp</dimen>
     <dimen name="app_tv_width">96dp</dimen>
+    <dimen name="app_icon_width">76dp</dimen>
+    <dimen name="app_icon_height">76dp</dimen>
+    <dimen name="tv_apps_size">18sp</dimen>
+    <dimen name="title_font_size">20sp</dimen>
+
+    <!-- ============ 音乐卡片 ============ -->
     <dimen name="tv_music_name_size">22sp</dimen>
     <dimen name="music_ablum_size">116dp</dimen>
     <dimen name="music_ablum_size2">108dp</dimen>
     <dimen name="music_ablum_marginstart">-54dp</dimen>
     <dimen name="music_iv_size">66dp</dimen>
-    <dimen name="weather_tv_title_size">66sp</dimen>
-    <dimen name="time_font_size">80sp</dimen>
-    <dimen name="weekday_font_size">26sp</dimen>
-    <dimen name="app_icon_width">76dp</dimen>
-    <dimen name="app_icon_height">76dp</dimen>
-    <dimen name="tv_apps_size">18sp</dimen>
-    <dimen name="date_margin_start">50dp</dimen>
-    <dimen name="title_font_size">20sp</dimen>
 
-    <dimen name="radio_tv_freq_size">66sp</dimen>
-    <dimen name="weekday_padding">11dp</dimen>
-    <dimen name="radio_iv_size">60dp</dimen>
+    <!-- ============ HMI 顶部卡片 ============ -->
+    <dimen name="weather_tv_title_size">66sp</dimen>
+
+    <!-- 时间卡 -->
     <dimen name="hmi_time_text_size">70sp</dimen>
     <dimen name="hmi_time_divider_height">66dp</dimen>
-    <dimen name="hmi_pill_radius">13dp</dimen>
-    <dimen name="hmi_hairline">1dp</dimen>
-    <dimen name="hmi_weekday_chip_radius">7dp</dimen>
+    <dimen name="weekday_padding">11dp</dimen>
     <dimen name="weekday_height">24dp</dimen>
     <dimen name="weekday_margin_top">10dp</dimen>
+
+    <!-- 收音机卡 -->
+    <dimen name="radio_tv_freq_size">66sp</dimen>
+    <dimen name="radio_iv_size">60dp</dimen>
     <dimen name="radio_tv_freq_margin_start">10dp</dimen>
     <dimen name="radio_tv_freq_margin_top">5dp</dimen>
 
-    <dimen name="hmi_unit_size">14sp</dimen>
-    <dimen name="hmi_band_size">18sp</dimen>
-    <dimen name="hmi_value_size">16sp</dimen>
-    <dimen name="hmi_label_size">12sp</dimen>
-    <dimen name="hmi_cond_size">20sp</dimen>
-    <dimen name="hmi_weekday_size">14sp</dimen>
-    <dimen name="hmi_date_size">27sp</dimen>
-    <dimen name="hmi_title_size">20sp</dimen>
+    <!-- 天气卡 -->
     <dimen name="weather_icon_size">88dp</dimen>
     <dimen name="weather_temp_margin_start">5dp</dimen>
     <dimen name="weather_temp_min_width">110dp</dimen>
@@ -53,5 +45,20 @@
     <dimen name="weather_pill_height">26dp</dimen>
     <dimen name="weather_pill_padding">8dp</dimen>
     <dimen name="weather_pill_margin">3dp</dimen>
+
+    <!-- 卡片背景 / 描边 -->
+    <dimen name="hmi_pill_radius">13dp</dimen>
+    <dimen name="hmi_hairline">1dp</dimen>
+    <dimen name="hmi_weekday_chip_radius">7dp</dimen>
+
+    <!-- ============ HMI 卡片字号 ============ -->
+    <dimen name="hmi_unit_size">14sp</dimen>
+    <dimen name="hmi_band_size">18sp</dimen>
+    <dimen name="hmi_value_size">16sp</dimen>
+    <dimen name="hmi_label_size">12sp</dimen>
+    <dimen name="hmi_cond_size">20sp</dimen>
+    <dimen name="hmi_weekday_size">14sp</dimen>
+    <dimen name="hmi_date_size">27sp</dimen>
+    <dimen name="hmi_title_size">20sp</dimen>
 
 </resources>

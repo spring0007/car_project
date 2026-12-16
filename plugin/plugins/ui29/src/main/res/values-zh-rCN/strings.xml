@@ -47,5 +47,9 @@
     <string name="weather_desc_508">强烈的沙尘暴</string>
     <string name="weather_desc_unknown">未知</string>
 
+    <string name="hmi_time">时间</string>
+    <string name="hmi_weather">天气</string>
+    <string name="hmi_temp_high">最高</string>
+    <string name="hmi_temp_low">最低</string>
 
 </resources>

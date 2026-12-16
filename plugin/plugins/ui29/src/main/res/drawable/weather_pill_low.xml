@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 天气「最低」胶囊底：冷蓝色 17% → 7% 渐变 + 26% 描边，13dp 全圆角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/hmi_pill_radius" />
+    <gradient
+        android:angle="270"
+        android:endColor="#127CC6FF"
+        android:startColor="#2B7CC6FF" />
+    <stroke
+        android:width="@dimen/hmi_hairline"
+        android:color="#427CC6FF" />
+</shape>

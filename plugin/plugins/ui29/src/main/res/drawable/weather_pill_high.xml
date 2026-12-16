@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 天气「最高」胶囊底：暖琥珀色 17% → 7% 渐变 + 26% 描边，13dp 全圆角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/hmi_pill_radius" />
+    <gradient
+        android:angle="270"
+        android:endColor="#12FFCB6E"
+        android:startColor="#2BFFCB6E" />
+    <stroke
+        android:width="@dimen/hmi_hairline"
+        android:color="#42FFCB6E" />
+</shape>

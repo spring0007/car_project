@@ -38,6 +38,7 @@ import com.awell.control.AppsCustomizeControl;
 import com.awell.control.AwellMediaControl;
 import com.awell.launcher2.IconCache;
 import com.awell.library.AwellTool;
+import com.awell.library.util.ClickUtils;
 import com.awell.utils.CommonData;
 import com.awell.utils.LogUtil;
 import com.launcher.ui29.databinding.ActivityMainBinding;
@@ -345,24 +346,26 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private void loadWeatherData() {
         new Thread(() -> {
             WeatherHelper.WeatherInfo weatherInfo = WeatherHelper.getCurrentWeather(MainActivity.this);
-            LogUtil.i("loadWeatherData: huang info=>" + weatherInfo);
             handler.post(() -> {
                 if (weatherInfo != null) {
-                    binding.weaterTvTemp.setText(weatherInfo.temperature + "° ");
+                    binding.weaterTvTemp.setText(weatherInfo.temperature + "°");
                     String weather = (WeatherTextMapper.description(MainActivity.this, weatherInfo.condCode));
-                    binding.weaterTvTemp.setVisibility(View.VISIBLE);
-                    binding.weaterIvInfo.setVisibility(View.VISIBLE);
-                    //binding.weaterTvTag.setVisibility(View.VISIBLE);
-                    //binding.weaterIvTag.setVisibility(View.VISIBLE);
-                    //binding.weaterTvTag.setText(weatherInfo.tempMin + "/" + weatherInfo.tempMax + "°");
+                    binding.weatherStatus.setVisibility(View.VISIBLE);
+                    binding.weatherSpace1.setVisibility(View.VISIBLE);
+                    binding.weatherSpace2.setVisibility(View.VISIBLE);
+                    binding.weatherDivider.setVisibility(View.VISIBLE);
+                    binding.hmiWeatherHigh.setText(weatherInfo.tempMax + "°");
+                    binding.hmiWeatherLow.setText(weatherInfo.tempMin + "°");
+                    binding.weatherCond.setText(weather);
                     WeatherIconLoader.getWeatherIcon(binding.weaterIvInfo, weatherInfo.condCode);
                 }else {
 
                     WeatherIconLoader.getWeatherIcon(binding.weaterIvInfo, "999");
-                    binding.weaterTvTemp.setVisibility(View.GONE);
-                    //binding.weaterIvInfo.setVisibility(View.GONE);
-                    //binding.weaterTvTag.setVisibility(View.GONE);
-                    //binding.weaterIvTag.setVisibility(View.GONE);
+                    binding.weaterTvTemp.setText("N/A");
+                    binding.weatherStatus.setVisibility(View.GONE);
+                    binding.weatherSpace1.setVisibility(View.GONE);
+                    binding.weatherSpace2.setVisibility(View.GONE);
+                    binding.weatherDivider.setVisibility(View.GONE);
                 }
             });
         }).start();
@@ -468,7 +471,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 }
                 break;
             }
-            case R.id.iv_weather_bg:
+            case R.id.weather_card:
                 startActivity("com.awell.weather", "com.awell.weather.MainActivity");
                 break;
             case R.id.item_apps_apps:
@@ -480,13 +483,26 @@ public class MainActivity extends Activity implements View.OnClickListener {
             case R.id.item_apps_phone:
                 startActivity("com.awell.bluetooth", "com.awell.bluetooth.MainActivity");
                 break;
-            case R.id.car_time_layout:
+            case R.id.time_card:
                 Intent intent = new Intent(Settings.ACTION_DATE_SETTINGS);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
                 break;
+            case R.id.radio_card:
             case R.id.item_apps_radio:
                 startActivity("com.awell.radio", "com.awell.radio.MainActivity");
+                break;
+            case R.id.iv_radio_pre:
+                if (ClickUtils.isFastClick()) {
+                    return;
+                }
+                mediaControl.sendStrToHost(AwellTool.RADIO.PREVIOUS);
+                break;
+            case R.id.iv_radio_next:
+                if (ClickUtils.isFastClick()) {
+                    return;
+                }
+                mediaControl.sendStrToHost(AwellTool.RADIO.NEXT);
                 break;
         }
     }
@@ -583,23 +599,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
 
         @Override
         public void updateViewRadioFreq(@NotNull Bundle bundle, @NotNull String fmOrAm, @NotNull String freq, @NotNull String unit) {
-            /*runOnUiThread(() -> {
-                binding.layoutRadioWidget.tvRadioFreq.setText(freq);
-                binding.layoutRadioWidget.tvRadioFreqUnit.setText(unit);
-                if("FM".equals(fmOrAm)){
-                    binding.layoutRadioWidget.tvRadioFreqPre.setText("87.0");
-                    binding.layoutRadioWidget.tvRadioFreqNext.setText("108.0");
-                    binding.layoutRadioWidget.progressRadioFreqs.setProgress((int)(Float.parseFloat(freq)*10 -870));
-                    binding.layoutRadioWidget.progressRadioFreqs.setMax(210);
-                }else if("AM".equals(fmOrAm)){
-                    binding.layoutRadioWidget.tvRadioFreqPre.setText("530");
-                    binding.layoutRadioWidget.tvRadioFreqNext.setText("1700");
-                    binding.layoutRadioWidget.progressRadioFreqs.setProgress(Integer.parseInt(freq) -530);
-                    binding.layoutRadioWidget.progressRadioFreqs.setMax(1170);
-                }
+            runOnUiThread(() -> {
+                binding.tvRadioAmFm.setText(fmOrAm);
+                binding.tvRadioFreq.setText(freq);
+                binding.tvRadioFreqUnit.setText(unit);
 
                 LogUtil.i("updateViewRadioFreq: freq=" + freq + ", fmOrAm=" + fmOrAm + ", unit=" + unit);
-            });*/
+            });
         }
 
         @Override
