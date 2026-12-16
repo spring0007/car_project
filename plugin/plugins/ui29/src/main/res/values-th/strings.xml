@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">เพลงที่ไม่รู้จัก</string>
+    <string name="music_artist">ศิลปินที่ไม่รู้จัก</string>
+    <string name="radio">วิทยุ</string>
+    <string name="navigation">นำทาง</string>
+    <string name="music">เพลง</string>
+    <string name="phone">โทรศัพท์</string>
+    <string name="video">วิดีโอ</string>
+    <string name="apps">แอป</string>
+    <string name="speed">ความเร็ว</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">แจ่มใส</string>
+    <string name="weather_desc_101">มีเมฆมาก</string>
+    <string name="weather_desc_102">เมฆเล็กน้อย</string>
+    <string name="weather_desc_103">มีแดดบางส่วน</string>
+    <string name="weather_desc_104">เมฆปกคลุม</string>
+    <string name="weather_desc_300">ฝนตกเป็นหย่อม</string>
+    <string name="weather_desc_301">ฝนตกหนักเป็นหย่อม</string>
+    <string name="weather_desc_302">ฝนฟ้าคะนอง</string>
+    <string name="weather_desc_303">ฝนฟ้าคะนองรุนแรง</string>
+    <string name="weather_desc_304">ฝนฟ้าคะนองกับลูกเห็บ</string>
+    <string name="weather_desc_305">ฝนเบา</string>
+    <string name="weather_desc_306">ฝนปานกลาง</string>
+    <string name="weather_desc_307">ฝนหนัก</string>
+    <string name="weather_desc_308">ฝนหนักมาก</string>
+    <string name="weather_desc_309">ฝนละออง</string>
+    <string name="weather_desc_310">พายุ</string>
+    <string name="weather_desc_311">พายุรุนแรง</string>
+    <string name="weather_desc_312">พายุรุนแรงมาก</string>
+    <string name="weather_desc_313">ฝนเยือกแข็ง</string>
+    <string name="weather_desc_400">หิมะเบา</string>
+    <string name="weather_desc_401">หิมะปานกลาง</string>
+    <string name="weather_desc_402">หิมะหนัก</string>
+    <string name="weather_desc_403">พายุหิมะ</string>
+    <string name="weather_desc_404">หิมะเปียก</string>
+    <string name="weather_desc_405">ฝนและหิมะ</string>
+    <string name="weather_desc_406">หิมะตกปรอยๆ</string>
+    <string name="weather_desc_407">หิมะปลิว</string>
+    <string name="weather_desc_500">หมอกบาง</string>
+    <string name="weather_desc_501">หมอก</string>
+    <string name="weather_desc_502">หมอกควัน</string>
+    <string name="weather_desc_503">หมอกควันหนาแน่น</string>
+    <string name="weather_desc_504">หมอกควันเล็กน้อย</string>
+    <string name="weather_desc_507">พายุทราย</string>
+    <string name="weather_desc_508">พายุทรายรุนแรง</string>
+    <string name="weather_desc_unknown">ไม่ทราบ</string>
+
+    <!-- HMI 顶部卡片：时间 / 收音机 / 天气 -->
+    <string name="hmi_time">เวลา</string>
+    <string name="hmi_weather">อากาศ</string>
+    <string name="hmi_temp_high">สูงสุด</string>
+    <string name="hmi_temp_low">ต่ำสุด</string>
+
+</resources>

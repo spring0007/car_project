@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">שיר לא ידוע</string>
+    <string name="music_artist">אמן לא ידוע</string>
+    <string name="radio">רדיו</string>
+    <string name="navigation">ניווט</string>
+    <string name="music">מוזיקה</string>
+    <string name="phone">טלפון</string>
+    <string name="video">וידאו</string>
+    <string name="apps">אפליקציות</string>
+    <string name="speed">מהירות</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">שמשי</string>
+    <string name="weather_desc_101">מעונן</string>
+    <string name="weather_desc_102">מעט עננים</string>
+    <string name="weather_desc_103">שמשי חלקית</string>
+    <string name="weather_desc_104">מעונן כבד</string>
+    <string name="weather_desc_300">ממטרים</string>
+    <string name="weather_desc_301">ממטרים כבדים</string>
+    <string name="weather_desc_302">סופת רעמים</string>
+    <string name="weather_desc_303">סופת רעמים עזה</string>
+    <string name="weather_desc_304">סופת רעמים עם ברד</string>
+    <string name="weather_desc_305">גשם קל</string>
+    <string name="weather_desc_306">גשם בינוני</string>
+    <string name="weather_desc_307">גשם כבד</string>
+    <string name="weather_desc_308">גשם קיצוני</string>
+    <string name="weather_desc_309">טפטוף</string>
+    <string name="weather_desc_310">סערה</string>
+    <string name="weather_desc_311">סערה חזקה</string>
+    <string name="weather_desc_312">סערה עזה</string>
+    <string name="weather_desc_313">גשם קופא</string>
+    <string name="weather_desc_400">שלג קל</string>
+    <string name="weather_desc_401">שלג בינוני</string>
+    <string name="weather_desc_402">שלג כבד</string>
+    <string name="weather_desc_403">סופת שלגים</string>
+    <string name="weather_desc_404">שלג רטוב</string>
+    <string name="weather_desc_405">גשם ושלג</string>
+    <string name="weather_desc_406">ממטרי שלג</string>
+    <string name="weather_desc_407">משבי שלג</string>
+    <string name="weather_desc_500">ערפל קל</string>
+    <string name="weather_desc_501">ערפל</string>
+    <string name="weather_desc_502">אובך</string>
+    <string name="weather_desc_503">אובך כבד</string>
+    <string name="weather_desc_504">אובך קל</string>
+    <string name="weather_desc_507">סופת חול</string>
+    <string name="weather_desc_508">סופת חול כבדה</string>
+    <string name="weather_desc_unknown">לא ידוע</string>
+
+    <!-- HMI 顶部卡片：时间 / 收音机 / 天气 -->
+    <string name="hmi_time">שעה</string>
+    <string name="hmi_weather">מזג אוויר</string>
+    <string name="hmi_temp_high">מקס׳</string>
+    <string name="hmi_temp_low">מינ׳</string>
+
+</resources>

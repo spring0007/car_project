@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">Música desconhecida</string>
+    <string name="music_artist">Artista desconhecido</string>
+    <string name="radio">Rádio</string>
+    <string name="navigation">Navegação</string>
+    <string name="music">Música</string>
+    <string name="phone">Telefone</string>
+    <string name="video">Vídeo</string>
+    <string name="apps">Aplicações</string>
+    <string name="speed">Velocidade</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">Ensolarado</string>
+    <string name="weather_desc_101">Nublado</string>
+    <string name="weather_desc_102">Poucas nuvens</string>
+    <string name="weather_desc_103">Parcialmente ensolarado</string>
+    <string name="weather_desc_104">Encoberto</string>
+    <string name="weather_desc_300">Aguaceiros</string>
+    <string name="weather_desc_301">Aguaceiros fortes</string>
+    <string name="weather_desc_302">Trovoada</string>
+    <string name="weather_desc_303">Trovoada severa</string>
+    <string name="weather_desc_304">Trovoada com granizo</string>
+    <string name="weather_desc_305">Chuva fraca</string>
+    <string name="weather_desc_306">Chuva moderada</string>
+    <string name="weather_desc_307">Chuva forte</string>
+    <string name="weather_desc_308">Chuva extrema</string>
+    <string name="weather_desc_309">Chuvisco</string>
+    <string name="weather_desc_310">Tempestade</string>
+    <string name="weather_desc_311">Tempestade forte</string>
+    <string name="weather_desc_312">Tempestade severa</string>
+    <string name="weather_desc_313">Chuva gelada</string>
+    <string name="weather_desc_400">Neve fraca</string>
+    <string name="weather_desc_401">Neve moderada</string>
+    <string name="weather_desc_402">Neve forte</string>
+    <string name="weather_desc_403">Nevasca</string>
+    <string name="weather_desc_404">Água-neve</string>
+    <string name="weather_desc_405">Chuva e neve</string>
+    <string name="weather_desc_406">Aguaceiros de neve</string>
+    <string name="weather_desc_407">Rajadas de neve</string>
+    <string name="weather_desc_500">Neblina</string>
+    <string name="weather_desc_501">Nevoeiro</string>
+    <string name="weather_desc_502">Caligem</string>
+    <string name="weather_desc_503">Caligem densa</string>
+    <string name="weather_desc_504">Caligem leve</string>
+    <string name="weather_desc_507">Tempestade de areia</string>
+    <string name="weather_desc_508">Tempestade de areia forte</string>
+    <string name="weather_desc_unknown">Desconhecido</string>
+
+    <!-- HMI 顶部卡片：时间 / 收音机 / 天气 -->
+    <string name="hmi_time">Hora</string>
+    <string name="hmi_weather">Tempo</string>
+    <string name="hmi_temp_high">Máx</string>
+    <string name="hmi_temp_low">Mín</string>
+
+</resources>

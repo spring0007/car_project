@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">Lagu tidak diketahui</string>
+    <string name="music_artist">Artis tidak diketahui</string>
+    <string name="radio">Radio</string>
+    <string name="navigation">Navigasi</string>
+    <string name="music">Muzik</string>
+    <string name="phone">Telefon</string>
+    <string name="video">Video</string>
+    <string name="apps">Aplikasi</string>
+    <string name="speed">Kelajuan</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">Cerah</string>
+    <string name="weather_desc_101">Berawan</string>
+    <string name="weather_desc_102">Sedikit awan</string>
+    <string name="weather_desc_103">Cerah sebahagian</string>
+    <string name="weather_desc_104">Mendung</string>
+    <string name="weather_desc_300">Hujan sebentar</string>
+    <string name="weather_desc_301">Hujan lebat sebentar</string>
+    <string name="weather_desc_302">Hujan guruh</string>
+    <string name="weather_desc_303">Hujan guruh teruk</string>
+    <string name="weather_desc_304">Hujan guruh dengan hujan batu</string>
+    <string name="weather_desc_305">Hujan ringan</string>
+    <string name="weather_desc_306">Hujan sederhana</string>
+    <string name="weather_desc_307">Hujan lebat</string>
+    <string name="weather_desc_308">Hujan amat lebat</string>
+    <string name="weather_desc_309">Hujan renyai</string>
+    <string name="weather_desc_310">Badai</string>
+    <string name="weather_desc_311">Badai kuat</string>
+    <string name="weather_desc_312">Badai teruk</string>
+    <string name="weather_desc_313">Hujan beku</string>
+    <string name="weather_desc_400">Salji ringan</string>
+    <string name="weather_desc_401">Salji sederhana</string>
+    <string name="weather_desc_402">Salji lebat</string>
+    <string name="weather_desc_403">Badai salji</string>
+    <string name="weather_desc_404">Salji basah</string>
+    <string name="weather_desc_405">Hujan dan salji</string>
+    <string name="weather_desc_406">Salji sebentar</string>
+    <string name="weather_desc_407">Tiupan salji</string>
+    <string name="weather_desc_500">Kabus nipis</string>
+    <string name="weather_desc_501">Kabus</string>
+    <string name="weather_desc_502">Jerebu</string>
+    <string name="weather_desc_503">Jerebu tebal</string>
+    <string name="weather_desc_504">Jerebu nipis</string>
+    <string name="weather_desc_507">Badai pasir</string>
+    <string name="weather_desc_508">Badai pasir kuat</string>
+    <string name="weather_desc_unknown">Tidak diketahui</string>
+
+    <!-- HMI 顶部卡片：时间 / 收音机 / 天气 -->
+    <string name="hmi_time">Masa</string>
+    <string name="hmi_weather">Cuaca</string>
+    <string name="hmi_temp_high">Tinggi</string>
+    <string name="hmi_temp_low">Rendah</string>
+
+</resources>

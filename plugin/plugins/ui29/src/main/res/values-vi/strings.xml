@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">Bài hát không xác định</string>
+    <string name="music_artist">Nghệ sĩ không xác định</string>
+    <string name="radio">Radio</string>
+    <string name="navigation">Điều hướng</string>
+    <string name="music">Âm nhạc</string>
+    <string name="phone">Điện thoại</string>
+    <string name="video">Video</string>
+    <string name="apps">Ứng dụng</string>
+    <string name="speed">Tốc độ</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">Nắng</string>
+    <string name="weather_desc_101">Nhiều mây</string>
+    <string name="weather_desc_102">Ít mây</string>
+    <string name="weather_desc_103">Nắng một phần</string>
+    <string name="weather_desc_104">Âm u</string>
+    <string name="weather_desc_300">Mưa rào</string>
+    <string name="weather_desc_301">Mưa rào nặng hạt</string>
+    <string name="weather_desc_302">Mưa dông</string>
+    <string name="weather_desc_303">Mưa dông dữ dội</string>
+    <string name="weather_desc_304">Mưa dông kèm mưa đá</string>
+    <string name="weather_desc_305">Mưa nhỏ</string>
+    <string name="weather_desc_306">Mưa vừa</string>
+    <string name="weather_desc_307">Mưa lớn</string>
+    <string name="weather_desc_308">Mưa cực lớn</string>
+    <string name="weather_desc_309">Mưa phùn</string>
+    <string name="weather_desc_310">Bão</string>
+    <string name="weather_desc_311">Bão lớn</string>
+    <string name="weather_desc_312">Bão dữ dội</string>
+    <string name="weather_desc_313">Mưa đóng băng</string>
+    <string name="weather_desc_400">Tuyết nhẹ</string>
+    <string name="weather_desc_401">Tuyết vừa</string>
+    <string name="weather_desc_402">Tuyết dày</string>
+    <string name="weather_desc_403">Bão tuyết</string>
+    <string name="weather_desc_404">Mưa tuyết</string>
+    <string name="weather_desc_405">Mưa và tuyết</string>
+    <string name="weather_desc_406">Tuyết rào</string>
+    <string name="weather_desc_407">Tuyết lất phất</string>
+    <string name="weather_desc_500">Sương mù nhẹ</string>
+    <string name="weather_desc_501">Sương mù</string>
+    <string name="weather_desc_502">Sương khói</string>
+    <string name="weather_desc_503">Sương khói dày</string>
+    <string name="weather_desc_504">Sương khói nhẹ</string>
+    <string name="weather_desc_507">Bão cát</string>
+    <string name="weather_desc_508">Bão cát mạnh</string>
+    <string name="weather_desc_unknown">Không rõ</string>
+
+    <!-- HMI 顶部卡片：时间 / 收音机 / 天气 -->
+    <string name="hmi_time">Thời gian</string>
+    <string name="hmi_weather">Thời tiết</string>
+    <string name="hmi_temp_high">Cao</string>
+    <string name="hmi_temp_low">Thấp</string>
+
+</resources>

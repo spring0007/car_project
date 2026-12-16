@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">Morceau inconnu</string>
+    <string name="music_artist">Artiste inconnu</string>
+    <string name="radio">Radio</string>
+    <string name="navigation">Navigation</string>
+    <string name="music">Musique</string>
+    <string name="phone">Téléphone</string>
+    <string name="video">Vidéo</string>
+    <string name="apps">Applications</string>
+    <string name="speed">Vitesse</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">Ensoleillé</string>
+    <string name="weather_desc_101">Nuageux</string>
+    <string name="weather_desc_102">Peu nuageux</string>
+    <string name="weather_desc_103">Partiellement ensoleillé</string>
+    <string name="weather_desc_104">Couvert</string>
+    <string name="weather_desc_300">Averses</string>
+    <string name="weather_desc_301">Fortes averses</string>
+    <string name="weather_desc_302">Orage</string>
+    <string name="weather_desc_303">Orage violent</string>
+    <string name="weather_desc_304">Orage avec grêle</string>
+    <string name="weather_desc_305">Pluie légère</string>
+    <string name="weather_desc_306">Pluie modérée</string>
+    <string name="weather_desc_307">Forte pluie</string>
+    <string name="weather_desc_308">Pluie extrême</string>
+    <string name="weather_desc_309">Bruine</string>
+    <string name="weather_desc_310">Tempête</string>
+    <string name="weather_desc_311">Forte tempête</string>
+    <string name="weather_desc_312">Tempête violente</string>
+    <string name="weather_desc_313">Pluie verglaçante</string>
+    <string name="weather_desc_400">Légère neige</string>
+    <string name="weather_desc_401">Neige modérée</string>
+    <string name="weather_desc_402">Forte neige</string>
+    <string name="weather_desc_403">Blizzard</string>
+    <string name="weather_desc_404">Grésil</string>
+    <string name="weather_desc_405">Pluie et neige</string>
+    <string name="weather_desc_406">Averses de neige</string>
+    <string name="weather_desc_407">Bourrasque de neige</string>
+    <string name="weather_desc_500">Brume</string>
+    <string name="weather_desc_501">Brouillard</string>
+    <string name="weather_desc_502">Brume sèche</string>
+    <string name="weather_desc_503">Brume épaisse</string>
+    <string name="weather_desc_504">Brume légère</string>
+    <string name="weather_desc_507">Tempête de sable</string>
+    <string name="weather_desc_508">Forte tempête de sable</string>
+    <string name="weather_desc_unknown">Inconnu</string>
+
+    <!-- HMI 顶部卡片：时间 / 收音机 / 天气 -->
+    <string name="hmi_time">Heure</string>
+    <string name="hmi_weather">Météo</string>
+    <string name="hmi_temp_high">Max</string>
+    <string name="hmi_temp_low">Min</string>
+
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">Άγνωστο τραγούδι</string>
+    <string name="music_artist">Άγνωστος καλλιτέχνης</string>
+    <string name="radio">Ραδιόφωνο</string>
+    <string name="navigation">Πλοήγηση</string>
+    <string name="music">Μουσική</string>
+    <string name="phone">Τηλέφωνο</string>
+    <string name="video">Βίντεο</string>
+    <string name="apps">Εφαρμογές</string>
+    <string name="speed">Ταχύτητα</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">Ηλιοφάνεια</string>
+    <string name="weather_desc_101">Νεφώσεις</string>
+    <string name="weather_desc_102">Λίγα σύννεφα</string>
+    <string name="weather_desc_103">Μερική ηλιοφάνεια</string>
+    <string name="weather_desc_104">Πλήρης συννεφιά</string>
+    <string name="weather_desc_300">Βροχές</string>
+    <string name="weather_desc_301">Ισχυρές βροχές</string>
+    <string name="weather_desc_302">Καταιγίδα</string>
+    <string name="weather_desc_303">Σφοδρή καταιγίδα</string>
+    <string name="weather_desc_304">Καταιγίδα με χαλάζι</string>
+    <string name="weather_desc_305">Ασθενής βροχή</string>
+    <string name="weather_desc_306">Μέτρια βροχή</string>
+    <string name="weather_desc_307">Ισχυρή βροχή</string>
+    <string name="weather_desc_308">Ακραία βροχή</string>
+    <string name="weather_desc_309">Ψιλόβροχο</string>
+    <string name="weather_desc_310">Θύελλα</string>
+    <string name="weather_desc_311">Ισχυρή θύελλα</string>
+    <string name="weather_desc_312">Σφοδρή θύελλα</string>
+    <string name="weather_desc_313">Παγετώδης βροχή</string>
+    <string name="weather_desc_400">Ασθενής χιονόπτωση</string>
+    <string name="weather_desc_401">Μέτρια χιονόπτωση</string>
+    <string name="weather_desc_402">Ισχυρή χιονόπτωση</string>
+    <string name="weather_desc_403">Χιονοθύελλα</string>
+    <string name="weather_desc_404">Χιονόνερο</string>
+    <string name="weather_desc_405">Βροχή και χιόνι</string>
+    <string name="weather_desc_406">Χιονοπτώσεις</string>
+    <string name="weather_desc_407">Ριπές χιονιού</string>
+    <string name="weather_desc_500">Αχλύς</string>
+    <string name="weather_desc_501">Ομίχλη</string>
+    <string name="weather_desc_502">Καπνομίχλη</string>
+    <string name="weather_desc_503">Πυκνή καπνομίχλη</string>
+    <string name="weather_desc_504">Ελαφριά καπνομίχλη</string>
+    <string name="weather_desc_507">Αμμοθύελλα</string>
+    <string name="weather_desc_508">Ισχυρή αμμοθύελλα</string>
+    <string name="weather_desc_unknown">Άγνωστο</string>
+
+    <!-- HMI 顶部卡片：时间 / 收音机 / 天气 -->
+    <string name="hmi_time">Ώρα</string>
+    <string name="hmi_weather">Καιρός</string>
+    <string name="hmi_temp_high">Μέγ.</string>
+    <string name="hmi_temp_low">Ελάχ.</string>
+
+</resources>

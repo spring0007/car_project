@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">Neznámá skladba</string>
+    <string name="music_artist">Neznámý interpret</string>
+    <string name="radio">Rádio</string>
+    <string name="navigation">Navigace</string>
+    <string name="music">Hudba</string>
+    <string name="phone">Telefon</string>
+    <string name="video">Video</string>
+    <string name="apps">Aplikace</string>
+    <string name="speed">Rychlost</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">Jasno</string>
+    <string name="weather_desc_101">Oblačno</string>
+    <string name="weather_desc_102">Málo oblaků</string>
+    <string name="weather_desc_103">Polojasno</string>
+    <string name="weather_desc_104">Zataženo</string>
+    <string name="weather_desc_300">Přeháňky</string>
+    <string name="weather_desc_301">Silné přeháňky</string>
+    <string name="weather_desc_302">Bouřka</string>
+    <string name="weather_desc_303">Silná bouřka</string>
+    <string name="weather_desc_304">Bouřka s krupobitím</string>
+    <string name="weather_desc_305">Slabý déšť</string>
+    <string name="weather_desc_306">Mírný déšť</string>
+    <string name="weather_desc_307">Silný déšť</string>
+    <string name="weather_desc_308">Extrémní déšť</string>
+    <string name="weather_desc_309">Mrholení</string>
+    <string name="weather_desc_310">Bouře</string>
+    <string name="weather_desc_311">Silná bouře</string>
+    <string name="weather_desc_312">Velmi silná bouře</string>
+    <string name="weather_desc_313">Mrznoucí déšť</string>
+    <string name="weather_desc_400">Slabé sněžení</string>
+    <string name="weather_desc_401">Mírné sněžení</string>
+    <string name="weather_desc_402">Silné sněžení</string>
+    <string name="weather_desc_403">Sněhová bouře</string>
+    <string name="weather_desc_404">Plískanice</string>
+    <string name="weather_desc_405">Déšť a sníh</string>
+    <string name="weather_desc_406">Sněhové přeháňky</string>
+    <string name="weather_desc_407">Sněhové vločky</string>
+    <string name="weather_desc_500">Opar</string>
+    <string name="weather_desc_501">Mlha</string>
+    <string name="weather_desc_502">Zákal</string>
+    <string name="weather_desc_503">Hustý zákal</string>
+    <string name="weather_desc_504">Slabý zákal</string>
+    <string name="weather_desc_507">Písečná bouře</string>
+    <string name="weather_desc_508">Silná písečná bouře</string>
+    <string name="weather_desc_unknown">Neznámé</string>
+
+    <!-- HMI 顶部卡片：时间 / 收音机 / 天气 -->
+    <string name="hmi_time">Čas</string>
+    <string name="hmi_weather">Počasí</string>
+    <string name="hmi_temp_high">Max</string>
+    <string name="hmi_temp_low">Min</string>
+
+</resources>

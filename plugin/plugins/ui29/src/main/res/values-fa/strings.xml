@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="click_play_music">آهنگ ناشناس</string>
+    <string name="music_artist">هنرمند ناشناس</string>
+    <string name="radio">رادیو</string>
+    <string name="navigation">مسیریابی</string>
+    <string name="music">موسیقی</string>
+    <string name="phone">تلفن</string>
+    <string name="video">ویدیو</string>
+    <string name="apps">برنامه‌ها</string>
+    <string name="speed">سرعت</string>
+
+    <!-- 天气描述 -->
+    <string name="weather_desc_100">آفتابی</string>
+    <string name="weather_desc_101">ابری</string>
+    <string name="weather_desc_102">کمی ابری</string>
+    <string name="weather_desc_103">نیمه آفتابی</string>
+    <string name="weather_desc_104">کاملاً ابری</string>
+    <string name="weather_desc_300">رگبار</string>
+    <string name="weather_desc_301">رگبار شدید</string>
+    <string name="weather_desc_302">رعدوبرق</string>
+    <string name="weather_desc_303">رعدوبرق شدید</string>
+    <string name="weather_desc_304">رعدوبرق با تگرگ</string>
+    <string name="weather_desc_305">باران کم</string>
+    <string name="weather_desc_306">باران متوسط</string>
+    <string name="weather_desc_307">باران شدید</string>
+    <string name="weather_desc_308">باران بسیار شدید</string>
+    <string name="weather_desc_309">نم‌نم باران</string>
+    <string name="weather_desc_310">طوفان</string>
+    <string name="weather_desc_311">طوفان شدید</string>
+    <string name="weather_desc_312">طوفان بسیار شدید</string>
+    <string name="weather_desc_313">باران منجمد</string>
+    <string name="weather_desc_400">برف کم</string>
+    <string name="weather_desc_401">برف متوسط</string>
+    <string name="weather_desc_402">برف سنگین</string>
+    <string name="weather_desc_403">کولاک</string>
+    <string name="weather_desc_404">برف مرطوب</string>
+    <string name="weather_desc_405">باران و برف</string>
+    <string name="weather_desc_406">رگبار برف</string>
+    <string name="weather_desc_407">وزش برف</string>
+    <string name="weather_desc_500">مه رقیق</string>
+    <string name="weather_desc_501">مه</string>
+    <string name="weather_desc_502">غبار</string>
+    <string name="weather_desc_503">غبار غلیظ</string>
+    <string name="weather_desc_504">غبار رقیق</string>
+    <string name="weather_desc_507">طوفان شن</string>
+    <string name="weather_desc_508">طوفان شن شدید</string>
+    <string name="weather_desc_unknown">ناشناخته</string>
+
+    <string name="hmi_time">زمان</string>
+    <string name="hmi_weather">آب‌وهوا</string>
+    <string name="hmi_temp_high">بیشترین</string>
+    <string name="hmi_temp_low">کمترین</string>
+
+</resources>
