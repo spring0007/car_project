@@ -9,6 +9,10 @@
     <string name="music">Music</string>
     <string name="add_app">Adds</string>
 
+    <!-- 车速单位 -->
+    <string name="speed_unit_kmh" translatable="false">KM/h</string>
+    <string name="speed_unit_mph" translatable="false">mph</string>
+
     <string-array name="wallpapers" translatable="false">
         <item>wallpaper_00</item>
         <item>wallpaper_01</item>

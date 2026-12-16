@@ -2,18 +2,14 @@ package com.launcher.ui26.adapter;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.awell.addapp.AddSelectAppCallback;
@@ -25,89 +21,88 @@ import com.launcher.ui26.R;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 桌面收藏栏适配器：普通应用点击启动，长按移除；最后一个“添加”占位项点击弹出应用列表。
+ */
 public class AppInofAdapter extends RecyclerView.Adapter<AppInofAdapter.ViewHolder> {
 
-    private Context mContext;
+    /** 与 MainActivity#createPlaceholder 约定的占位包名 */
+    public static final String PLACEHOLDER_PACKAGE = "placeholder_mismatch";
 
-    private List<AppInfo> contentList = new ArrayList<>();
+    private final Context mContext;
+    private final List<AppInfo> contentList = new ArrayList<>();
+    private final ShowPopupI showPopupI;
+    private final AddSelectAppCallback addSelectAppCallback;
+
+    public AppInofAdapter(Context context, List<AppInfo> contentList,
+                          ShowPopupI showPopupI, AddSelectAppCallback addSelectAppCallback) {
+        this.mContext = context;
+        if (contentList != null) {
+            this.contentList.addAll(contentList);
+        }
+        this.showPopupI = showPopupI;
+        this.addSelectAppCallback = addSelectAppCallback;
+    }
 
     public void setContentList(List<AppInfo> contentList) {
         this.contentList.clear();
-        this.contentList.addAll(contentList);
+        if (contentList != null) {
+            this.contentList.addAll(contentList);
+        }
         notifyDataSetChanged();
-    }
-
-    private ShowPopupI showPopupI;
-    private AddSelectAppCallback addSelectAppCallback;
-
-    public AppInofAdapter(Context context, List<AppInfo> contentList, ShowPopupI showPopupI, AddSelectAppCallback addSelectAppCallback) {
-        this.contentList.addAll(contentList);
-        this.mContext = context;
-        this.showPopupI = showPopupI;
-        this.addSelectAppCallback = addSelectAppCallback;
     }
 
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_app_rv_item, parent, false);
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.layout_app_rv_item, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-
         AppInfo appInfo = contentList.get(position);
-        if (appInfo == null) return;
-        if ("placeholder_mismatch".equals(appInfo.package_name)){
-            holder.iv_app_icon.setImageResource(R.drawable.collect_add);
-        }else {
-            Integer iconResId = IconManager.getPackageIconDarkMap().get(appInfo.package_name);
-            Drawable icon_bg = iconResId != null ? ResourcesCompat.getDrawable(mContext.getResources(), iconResId, null) : null;
-            if (icon_bg != null) {
-                holder.iv_app_icon.setImageDrawable(icon_bg);
-            } else {
-                try {
-                    PackageManager pm = mContext.getPackageManager();
-                    Drawable icon = pm.getApplicationIcon(appInfo.package_name);
-                    holder.iv_app_icon.setImageDrawable(icon);
-                } catch (PackageManager.NameNotFoundException e) {
-                    e.printStackTrace();
-                    // holder.iv_app_icon.setImageResource(R.drawable.sf_app_navi);
-                }
-            }
-        }
-        holder.tv_app_name.setText(appInfo.getLabel());
-        holder.iv_app_icon_bg.setBackground(appInfo.getIcon_bg());
-
-        holder.iv_app_layout.setOnLongClickListener(view -> {
-            contentList.remove(position);
-            notifyDataSetChanged();
-            addSelectAppCallback.removeAppInfo(appInfo.package_name);
-            return true;
-        });
-
-        holder.iv_app_layout.setOnClickListener(vie -> {
-            if (appInfo == null || appInfo.package_name == null) return;
-            Intent intent = mContext.getPackageManager().getLaunchIntentForPackage(appInfo.package_name);
-            if (intent != null) {
-                mContext.startActivity(intent);
-            }
-        });
-
-        if (position == contentList.size() - 1) {
-            holder.iv_app_layout.setOnClickListener(vie -> {
-                showPopupI.showPopup();
-            });
-
-            holder.iv_app_layout.setOnLongClickListener(view -> false);
-
-//            Log.e("getwidth"," width = " + holder.ll_item.getLayoutParams().width);
-            /*RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(65,65);
-            layoutParams.setMargins(32,30,0,0);
-            holder.iv_app_icon.setLayoutParams(layoutParams);*/
+        if (appInfo == null) {
+            return;
         }
 
+        if (isPlaceholder(appInfo)) {
+            holder.ivAppIcon.setImageResource(R.drawable.collect_add);
+        } else {
+            holder.ivAppIcon.setImageDrawable(IconManager.loadAppIcon(mContext, appInfo.package_name));
+        }
+        holder.tvAppName.setText(appInfo.getLabel());
+        holder.ivAppIconBg.setBackground(appInfo.getIcon_bg());
+
+        holder.appLayout.setOnClickListener(v -> onItemClick(appInfo));
+        holder.appLayout.setOnLongClickListener(v -> onItemLongClick(appInfo));
+    }
+
+    private void onItemClick(AppInfo appInfo) {
+        if (isPlaceholder(appInfo)) {
+            showPopupI.showPopup();
+            return;
+        }
+        if (appInfo.package_name == null) {
+            return;
+        }
+        Intent intent = mContext.getPackageManager().getLaunchIntentForPackage(appInfo.package_name);
+        if (intent != null) {
+            mContext.startActivity(intent);
+        }
+    }
+
+    private boolean onItemLongClick(AppInfo appInfo) {
+        if (isPlaceholder(appInfo) || appInfo.package_name == null) {
+            return false;
+        }
+        addSelectAppCallback.removeAppInfo(appInfo.package_name);
+        return true;
+    }
+
+    private static boolean isPlaceholder(AppInfo appInfo) {
+        return appInfo != null && PLACEHOLDER_PACKAGE.equals(appInfo.package_name);
     }
 
     @Override
@@ -115,21 +110,19 @@ public class AppInofAdapter extends RecyclerView.Adapter<AppInofAdapter.ViewHold
         return contentList.size();
     }
 
-    public class ViewHolder extends RecyclerView.ViewHolder {
+    public static class ViewHolder extends RecyclerView.ViewHolder {
 
-        private RelativeLayout iv_app_layout;
-        private LinearLayout ll_item;
-        private ImageView iv_app_icon, iv_app_icon_bg;
-        private TextView tv_app_name;
-//        private ImageView iv_app_icon_bg;
+        private final RelativeLayout appLayout;
+        private final ImageView ivAppIcon;
+        private final ImageView ivAppIconBg;
+        private final TextView tvAppName;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
-            ll_item = itemView.findViewById(R.id.ll_item);
-            iv_app_icon = itemView.findViewById(R.id.iv_app_icon);
-            tv_app_name = itemView.findViewById(R.id.tv_app_name);
-            iv_app_icon_bg = itemView.findViewById(R.id.iv_app_icon_bg);
-            iv_app_layout = itemView.findViewById(R.id.app_layout);
+            appLayout = itemView.findViewById(R.id.app_layout);
+            ivAppIcon = itemView.findViewById(R.id.iv_app_icon);
+            ivAppIconBg = itemView.findViewById(R.id.iv_app_icon_bg);
+            tvAppName = itemView.findViewById(R.id.tv_app_name);
         }
     }
 }

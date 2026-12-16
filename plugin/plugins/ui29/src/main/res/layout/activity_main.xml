@@ -13,7 +13,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.0" />
+        app:layout_constraintGuide_percent="0.094" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_top1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.3689" />
 
 
     <androidx.constraintlayout.widget.Guideline
@@ -87,59 +94,109 @@
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.9523" />
 
+    <!-- ==================== 时间卡：400 × 180 @ x59 · 顶部信息带左侧 ==================== -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/car_time_layout"
-        android:layout_width="400dp"
-        android:layout_height="124dp"
-        android:onClick="onClick"
+        android:id="@+id/time_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:background="@drawable/time_card_bg"
-        app:layout_constraintBottom_toTopOf="@+id/guide_bottom1"
+        android:onClick="onClick"
+        android:padding="1dp"
+        app:layout_constraintBottom_toBottomOf="@+id/guide_top1"
+        app:layout_constraintEnd_toStartOf="@+id/radio_card"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:layout_constraintStart_toStartOf="@+id/guide_left"
-        app:layout_constraintTop_toTopOf="@+id/guide_top">
+        app:layout_constraintTop_toTopOf="@+id/guide_top"
+        app:layout_constraintWidth_percent="0.2890">
 
-        <TextClock
-            android:id="@+id/car_time_tv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/harmonyos_sans_sc_regular"
-            android:format12Hour="hh:mm"
-            android:format24Hour="HH:mm"
-            android:text="00:00"
-            android:textColor="@color/white"
-            android:textSize="@dimen/time_font_size"
-            app:layout_constraintBottom_toBottomOf="parent"
+        <TextView
+            android:id="@+id/time_title"
+            style="@style/Hmi.Card.Title"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="center_vertical"
+            android:text="@string/hmi_time"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.22"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.9" />
 
-        <TextClock
-            android:id="@+id/date"
-            android:layout_width="wrap_content"
+        <!-- 头栏底部横线：1dp 高，白色由左至右渐隐 -->
+        <View
+            android:id="@+id/hmi_time_divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@drawable/header_divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/time_title" />
+
+        <!-- 内容区（138dp）：主时间 ｜ 日期 + 星期胶囊 -->
+        <LinearLayout
+            android:id="@+id/hmi_time_body"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/date_margin_start"
-            android:fontFamily="@font/harmonyos_sans_sc_regular"
-            android:format12Hour="yyyy/MM/dd"
-            android:format24Hour="yyyy/MM/dd"
-            android:text="2020年5月18日"
-            android:textColor="@color/white"
-            android:textSize="@dimen/weekday_font_size"
-            app:layout_constraintBottom_toTopOf="@+id/weekday"
-            app:layout_constraintStart_toEndOf="@+id/car_time_tv"
-            app:layout_constraintTop_toTopOf="@+id/car_time_tv" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/hmi_time_divider">
 
-        <TextClock
-            android:id="@+id/weekday"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/harmonyos_sans_sc_regular"
-            android:format12Hour="E"
-            android:format24Hour="E"
-            android:onClick="onClick"
-            android:textColor="@color/white"
-            android:textSize="@dimen/weekday_font_size"
-            app:layout_constraintBottom_toBottomOf="@+id/car_time_tv"
-            app:layout_constraintStart_toStartOf="@+id/date"
-            app:layout_constraintTop_toBottomOf="@+id/date" />
+            <TextClock
+                android:id="@+id/car_time_tv"
+                style="@style/Hmi.Card.Num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:format12Hour="hh:mm"
+                android:format24Hour="HH:mm"
+                android:letterSpacing="-0.02"
+                android:text="11:46"
+                android:textSize="@dimen/hmi_time_text_size" />
 
+            <View
+                android:layout_width="1dp"
+                android:layout_height="66dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:background="@color/hmi_divider" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <TextClock
+                    android:id="@+id/date"
+                    style="@style/Hmi.Card.Date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:format12Hour="yyyy/MM/dd"
+                    android:format24Hour="yyyy/MM/dd"
+                    android:text="2026/12/15" />
+
+                <TextClock
+                    android:id="@+id/weekday"
+                    style="@style/Hmi.Card.Weekday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="23dp"
+                    android:layout_marginTop="13dp"
+                    android:background="@drawable/bg_hmi_week_chip"
+                    android:format12Hour="EEEE"
+                    android:format24Hour="EEEE"
+                    android:gravity="center"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:text="周二" />
+            </LinearLayout>
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!--music-->
@@ -202,38 +259,302 @@
             app:layout_constraintWidth_percent="0.8" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!--weather-->
+    <!-- ==================== 收音机卡：380 × 180 @ x471 · 顶部信息带中间（重排：居中调谐条） ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/radio_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/radio_card_bg"
+        android:padding="1dp"
+        app:layout_constraintBottom_toBottomOf="@+id/guide_top1"
+        app:layout_constraintEnd_toStartOf="@+id/weather_card"
+        app:layout_constraintStart_toEndOf="@+id/time_card"
+        app:layout_constraintTop_toTopOf="@+id/guide_top"
+        app:layout_constraintWidth_percent="0.2890">
 
-    <LinearLayout
-        android:id="@+id/iv_weather_bg"
-        android:layout_width="264dp"
-        android:layout_height="126dp"
-        android:onClick="onClick"
-        android:orientation="horizontal"
-        android:background="@drawable/weather_card_bg"
-        app:layout_constraintBottom_toTopOf="@+id/guide_bottom1"
-        app:layout_constraintEnd_toEndOf="@+id/guide_right"
-        app:layout_constraintTop_toTopOf="@+id/guide_top">
+            <TextView
+                android:id="@+id/radio_title"
+                style="@style/Hmi.Card.Title"
+                android:text="@string/radio"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:gravity="center_vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.22"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_percent="0.9"
+                />
 
-        <TextView
-            android:id="@+id/weater_tv_temp"
-            style="@style/weather_tv_title_style"
-            android:layout_width="wrap_content"
+        <!-- 头栏底部横线：1dp 高，白色由左至右渐隐 -->
+        <View
+            android:id="@+id/hmi_radio_divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@drawable/header_divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/radio_title" />
+
+        <!-- 内容区（138dp）：上一台 60dp（带点击水波纹） ｜ 98.7 FM / MHz ｜ 下一台 60dp（带点击水波纹），整行水平居中 -->
+        <LinearLayout
+            android:id="@+id/hmi_radio_body"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:fontFamily="@font/harmonyos_sans_sc_regular"
-            android:includeFontPadding="false"
-            android:singleLine="true"
-            android:text="10° " />
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/hmi_radio_divider">
 
-        <ImageView
-            android:id="@+id/weater_iv_info"
-            android:layout_width="@dimen/weather_iv_size"
-            android:layout_height="@dimen/weather_iv_size"
-            android:scaleType="fitXY"
-            android:src="@drawable/weather_duoyun_icon"/>
+            <ImageView
+                android:id="@+id/hmi_radio_prev"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:clickable="true"
+                android:contentDescription="@string/hmi_cd_prev_station"
+                android:focusable="true"
+                android:foreground="@drawable/bg_hmi_radio_btn_ripple"
+                android:src="@drawable/ic_hmi_radio_prev" />
 
-    </LinearLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/hmi_radio_freq"
+                    style="@style/Hmi.Card.Num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:letterSpacing="-0.017"
+                    android:text="87.5"
+                    android:textSize="66sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="9dp"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Hmi.Card.Band"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hmi_fm" />
+
+                    <TextView
+                        style="@style/Hmi.Card.Unit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/hmi_mhz" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/hmi_radio_next"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:clickable="true"
+                android:contentDescription="@string/hmi_cd_next_station"
+                android:focusable="true"
+                android:foreground="@drawable/bg_hmi_radio_btn_ripple"
+                android:src="@drawable/ic_hmi_radio_next" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ==================== 天气卡：356 × 180 @ x863 · 顶部信息带右侧（加宽 + 放大内容） ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/weather_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/weather_card_bg"
+        android:onClick="onClick"
+        android:padding="1dp"
+        app:layout_constraintBottom_toBottomOf="@+id/guide_top1"
+        app:layout_constraintEnd_toEndOf="@+id/guide_right"
+        app:layout_constraintStart_toEndOf="@+id/radio_card"
+        app:layout_constraintTop_toTopOf="@+id/guide_top"
+        app:layout_constraintWidth_percent="0.2890">
+
+
+            <TextView
+                android:id="@+id/weather_title"
+                style="@style/Hmi.Card.Title"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:gravity="center_vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.22"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_percent="0.9"
+                android:text="@string/hmi_weather" />
+
+        <!-- 头栏底部横线：1dp 高，白色由左至右渐隐 -->
+        <View
+            android:id="@+id/hmi_weather_divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@drawable/header_divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/weather_title" />
+
+        <!-- 内容区（138dp）：天气图标 88dp（+光晕） ｜ 主温度（固定 3 位数字宽） ｜ 竖线 ｜ 状态（最多两行自适应）+ 最高/最低胶囊（适配多语言长文案） -->
+        <LinearLayout
+            android:id="@+id/hmi_weather_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="10dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/hmi_weather_divider">
+
+            <!-- 天气图标：88dp 槽位，底下叠 88dp 同色温柔光晕 -->
+            <FrameLayout
+                android:layout_width="88dp"
+                android:layout_height="88dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:src="@drawable/bg_hmi_weather_icon_glow" />
+
+                <ImageView
+                    android:id="@+id/weater_iv_info"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/weather_duoyun_icon" />
+            </FrameLayout>
+
+            <!-- 温度：固定 124dp 宽度，常驻 3 位数字位（如 100° / -12°），文本居中，数值变化时右侧不跳动 -->
+            <TextView
+                android:id="@+id/weater_tv_temp"
+                style="@style/weather_tv_title_style"
+                android:layout_width="124dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.017"
+                android:shadowColor="@color/hmi_shadow_strong"
+                android:shadowDy="2"
+                android:shadowRadius="12"
+                android:singleLine="true"
+                android:text="17°"
+                android:textScaleX="0.9"
+                android:textSize="64sp" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="68dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="8dp"
+                android:background="@color/hmi_divider" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/hmi_weather_cond"
+                    style="@style/Hmi.Card.Condition"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:autoSizeMinTextSize="14sp"
+                    android:autoSizeStepGranularity="1sp"
+                    android:autoSizeTextType="uniform"
+                    android:text="@string/hmi_weather_cond_demo" />
+
+                <!-- 最高温胶囊 -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:background="@drawable/bg_hmi_weather_pill_high"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="7dp"
+                    android:paddingEnd="8dp">
+
+                    <ImageView
+                        android:layout_width="9dp"
+                        android:layout_height="9dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_hmi_arrow_up" />
+
+                    <TextView
+                        style="@style/Hmi.Card.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:text="@string/hmi_temp_high" />
+
+                    <TextView
+                        android:id="@+id/hmi_weather_high"
+                        style="@style/Hmi.Card.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:text="22°" />
+                </LinearLayout>
+
+                <!-- 最低温胶囊 -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_hmi_weather_pill_low"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="7dp"
+                    android:paddingEnd="8dp">
+
+                    <ImageView
+                        android:layout_width="9dp"
+                        android:layout_height="9dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_hmi_arrow_down" />
+
+                    <TextView
+                        style="@style/Hmi.Card.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:text="@string/hmi_temp_low" />
+
+                    <TextView
+                        android:id="@+id/hmi_weather_low"
+                        style="@style/Hmi.Card.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:text="12°" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!--all apps-->
     <ImageView
