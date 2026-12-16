@@ -4,7 +4,7 @@
     <string name="ui_key" translatable="false">LauncherUI29</string>
     <string name="ui_clazz" translatable="false">com.launcher.ui29.MainActivity</string>
 
-    <string name="click_play_music">Unknown Song</string>
+    <string name="click_play_music">Song Title</string>
     <string name="music_artist">Unknown Artist</string>
     <string name="radio">Radio</string>
     <string name="navigation">Navigation</string>
@@ -58,5 +58,10 @@
         <item>wallpaper_02</item>
         <item>wallpaper_03</item>
     </string-array>
+
+    <string name="hmi_time">Time</string>
+    <string name="hmi_weather">Weather</string>
+    <string name="hmi_temp_high">High</string>
+    <string name="hmi_temp_low">Low</string>
 
 </resources>

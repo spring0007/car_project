@@ -9,4 +9,17 @@
     <color name="white">#FFFFFFFF</color>
 
     <color name="tv_color">#15f7f6</color>
+    <!-- HMI 顶部卡片（时间 / 收音机 / 天气），与 weather-module.html 对应 -->
+    <color name="hmi_text_title">#F5F0F8FB</color>
+    <color name="hmi_text_status">#94D4E7EE</color>
+    <color name="hmi_text_date">#F5F4FAFC</color>
+    <color name="hmi_text_degree">#E6FFFFFF</color>
+    <color name="hmi_text_muted">#B3DBECF2</color>
+    <color name="hmi_text_value">#F2F4FAFC</color>
+    <color name="hmi_text_unit">#9EDBECF2</color>
+    <color name="hmi_accent_amber">#FFFFD98C</color>
+    <color name="hmi_divider">#21FFFFFF</color>
+    <color name="hmi_shadow_strong">#4D000000</color>
+    <color name="hmi_shadow_soft">#38000000</color>
+
 </resources>
