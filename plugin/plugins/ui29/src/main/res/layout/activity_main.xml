@@ -45,49 +45,6 @@
         app:layout_constraintGuide_percent="0.046" />
 
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guide_left_nav"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.2609" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guide_left_car"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.2773" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guide_left_car1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.4914" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guide_right_music"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5078" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guide_right_music1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.7218" />
-
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guide_right_apps"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.7382" />
-
-    <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guide_right"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -131,7 +88,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/time_title" />
 
-        <!-- 内容区（138dp）：主时间 ｜ 日期 + 星期胶囊 -->
+        <!-- 内容区：主时间 ｜ 日期 + 星期胶囊（窄屏时文字自动缩放，避免被卡片裁切） -->
         <LinearLayout
             android:id="@+id/hmi_time_body"
             android:layout_width="match_parent"
@@ -219,9 +176,10 @@
         android:layout_height="0dp"
         android:scaleType="fitXY"
         android:src="@drawable/music_bg"
+        app:layout_constraintWidth_percent="0.214"
         app:layout_constraintBottom_toBottomOf="@+id/guide_bottom"
-        app:layout_constraintEnd_toEndOf="@+id/guide_right_music1"
-        app:layout_constraintStart_toStartOf="@+id/guide_right_music"
+        app:layout_constraintEnd_toStartOf="@+id/iv_apps_bg"
+        app:layout_constraintStart_toEndOf="@+id/iv_car_bg"
         app:layout_constraintTop_toTopOf="@+id/guide_bottom1" />
 
 
@@ -242,8 +200,10 @@
         android:onClick="onClick"
         android:scaleType="fitXY"
         android:src="@drawable/navigation_bg"
+        app:layout_constraintWidth_percent="0.214"
         app:layout_constraintBottom_toBottomOf="@+id/guide_bottom"
-        app:layout_constraintEnd_toEndOf="@+id/guide_left_nav"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintEnd_toStartOf="@+id/iv_car_bg"
         app:layout_constraintStart_toStartOf="@+id/guide_left"
         app:layout_constraintTop_toTopOf="@+id/guide_bottom1" />
 
@@ -465,17 +425,20 @@
                     android:scaleType="fitCenter"
                     android:src="@drawable/weather_duoyun_icon" />
             </FrameLayout>
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="0.5" />
             <TextView
                 android:id="@+id/weater_tv_temp"
                 style="@style/weather_tv_title_style"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/weather_temp_margin_start"
                 android:fontFamily="sans-serif-condensed"
-                android:gravity="center_horizontal"
+                android:layout_gravity="center_vertical"
                 android:includeFontPadding="false"
                 android:letterSpacing="-0.017"
-                android:minWidth="@dimen/weather_temp_min_width"
+
                 android:shadowColor="@color/hmi_shadow_strong"
                 android:text="7°"/>
 
@@ -595,9 +558,10 @@
         android:layout_height="0dp"
         android:scaleType="fitXY"
         android:src="@drawable/music_bg"
+        app:layout_constraintWidth_percent="0.214"
         app:layout_constraintBottom_toBottomOf="@+id/guide_bottom"
         app:layout_constraintEnd_toEndOf="@+id/guide_right"
-        app:layout_constraintStart_toStartOf="@+id/guide_right_apps"
+        app:layout_constraintStart_toEndOf="@+id/iv_music_bg"
         app:layout_constraintTop_toTopOf="@+id/guide_bottom1" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -734,15 +698,17 @@
         android:layout_height="0dp"
         android:scaleType="fitXY"
         android:src="@drawable/ic_car_bg"
+        app:layout_constraintWidth_percent="0.214"
         app:layout_constraintBottom_toBottomOf="@+id/guide_bottom"
-        app:layout_constraintEnd_toEndOf="@+id/guide_left_car1"
-        app:layout_constraintStart_toStartOf="@+id/guide_left_car"
+        app:layout_constraintEnd_toStartOf="@+id/iv_music_bg"
+        app:layout_constraintStart_toEndOf="@+id/iv_navi_bg"
         app:layout_constraintTop_toTopOf="@+id/guide_bottom1" />
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="0dp"
         android:layout_height="0dp"
+
         app:layout_constraintBottom_toBottomOf="@+id/iv_car_bg"
         app:layout_constraintEnd_toEndOf="@+id/iv_car_bg"
         app:layout_constraintStart_toStartOf="@+id/iv_car_bg"

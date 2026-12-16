@@ -36,8 +36,6 @@
 
     <!-- 天气卡 -->
     <dimen name="weather_icon_size">88dp</dimen>
-    <dimen name="weather_temp_margin_start">5dp</dimen>
-    <dimen name="weather_temp_min_width">110dp</dimen>
     <dimen name="weather_cond_max_text_size">20sp</dimen>
     <dimen name="weather_cond_min_text_size">14sp</dimen>
     <dimen name="weather_cond_margin_bottom">8dp</dimen>
