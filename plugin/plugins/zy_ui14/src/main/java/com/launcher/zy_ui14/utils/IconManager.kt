@@ -50,7 +50,7 @@ object IconManager {
         "com.awell.eqselect" to R.drawable.ic_jhq_app,
         "com.awell.canbus" to R.drawable.ic_car_app,
         "com.awell.canbus2" to R.drawable.ic_car_app,
-        "com.autonavi.amapauto" to R.drawable.ic_navi_app,
+        "com.autonavi.amapauto" to R.drawable.ic_gaode_app,
 //        "com.tima.carnet.vt" to R.drawable.sf_zlink_circle,
 //        "net.easyconn" to R.drawable.sf_zlink_circle,
         "com.zjinnova.zlink" to R.drawable.ic_zlink_app,
@@ -69,6 +69,8 @@ object IconManager {
         "com.awell.themesetting" to R.drawable.ic_theme_app,
         "com.ms.ms2160" to R.drawable.ic_video_output_app,
         "com.awell.weather" to R.drawable.ic_weather_app,
+        "com.ss.android.ugc.aweme" to R.drawable.ic_douyin_app,
+        "com.luna.music.car" to R.drawable.ic_luna_music_app,
          ".AwellCanbusAirView" to R.drawable.ic_air_app
     )
 

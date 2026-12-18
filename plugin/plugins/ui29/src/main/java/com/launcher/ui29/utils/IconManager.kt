@@ -41,7 +41,7 @@ object IconManager {
         "com.awell.themesetting" to "apple_theme_square",
         "com.awell.weather" to "apple_weather_square",
         "com.awell.eqselect" to "apple_jhq_square",
-        "com.ms.ms2160" to "apple_wjsr_square",
+        "com.ms.ms2160" to "apple_usb_video_output",
         "cn.kuwo.kwmusiccar" to "apple_kuwoyinyue",
         ".AwellCanbusAirView" to "apple_air"
     )

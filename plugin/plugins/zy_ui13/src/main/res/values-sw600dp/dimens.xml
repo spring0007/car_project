@@ -44,5 +44,6 @@
     <dimen name="music_seekbar_height">10dp</dimen>
     <dimen name="music_seekbar_padding_start">6dp</dimen>
     <dimen name="music_name_tv_size">26sp</dimen>
+    <dimen name="text_26sp">21sp</dimen>
 
 </resources>

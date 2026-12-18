@@ -131,7 +131,7 @@ class UIActivity : Activity(), View.OnClickListener {
                 .setIconTextPadding(resources.getDimensionPixelSize(R.dimen.text_padding))
                 .setThemeMode(0xff)
                 .setRefresh(false)
-		.setCellHeightDp(resources.getDimensionPixelSize(R.dimen.cell_height))
+		        .setCellHeightDp(resources.getDimensionPixelSize(R.dimen.cell_height))
                 .setIconMap(IconManager.getPackageIconMap())
                 .setPluginPackageName("com.launcher.zy_ui13")
                 .setAutoHeightGap(true)
@@ -805,9 +805,13 @@ class UIActivity : Activity(), View.OnClickListener {
                 startActivity("com.awell.localmusic")
             }
 
-            mViewBinding.hostSetting.id-> {
-                startActivity("com.awell.carsetting")
+            mViewBinding.hostAppEq.id-> {
+                startActivity("com.awell.eqselect");
             }
+
+            /*mViewBinding.hostSetting.id-> {
+                startActivity("com.awell.carsetting")
+            }*/
 
             mViewBinding.hostApps.id->  {
                 AppsCustomizeControl.showApps(this.findViewById<ViewGroup>(android.R.id.content))
@@ -904,7 +908,10 @@ class UIActivity : Activity(), View.OnClickListener {
     }
 
     private fun loadDefaultAppsInto(target: MutableList<AppInfo>, allApps: MutableList<AppInfo>) {
-        for (packName  in Utils.getDefaultShowApp(this)) {
+        val defaultApps = arrayOf<String>( "com.awell.navigation","com.awell.localvideo", "com.awell.radio","com.awell.bluetooth",
+            "com.luna.music.car","com.ss.android.ugc.aweme")
+        //for (packName  in Utils.getDefaultShowApp(this)) {
+        for (packName  in defaultApps) {
             val appInfo = Utils.getAppInfoFromPackage(packName, allApps)
             if (appInfo != null) target.add(appInfo)
         }

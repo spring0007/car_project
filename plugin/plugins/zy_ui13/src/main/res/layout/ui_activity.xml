@@ -262,13 +262,13 @@
             android:src="@drawable/setting_space"/>
 
         <ImageView
-            android:id="@+id/host_setting"
+            android:id="@+id/host_app_eq"
             android:layout_width="@dimen/host_cell_size"
             android:layout_height="@dimen/host_cell_size"
             android:scaleType="fitXY"
             android:onClick="onClick"
             android:layout_centerInParent="true"
-            android:src="@drawable/host_setting" />
+            android:src="@drawable/host_eq" />
 
         <ImageView
             android:layout_width="1dp"
@@ -295,14 +295,15 @@
             android:layout_height="0dp"
             android:layout_weight="2"
             />
+
         <TextView
             android:id="@+id/tv_volume_num"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/white"
             android:minWidth="30dp"
             android:text="10"
-            android:textSize="@dimen/text_20sp" />
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_26sp" />
         <Space
             android:layout_width="0dp"
             android:layout_height="0dp"
