@@ -40,4 +40,5 @@
     <string name="weather_desc_507">沙塵暴</string>
     <string name="weather_desc_508">強沙塵暴</string>
     <string name="weather_desc_unknown">未知</string>
+    <string name="music">音樂</string>
 </resources>

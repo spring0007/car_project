@@ -40,4 +40,5 @@
     <string name="weather_desc_507">Písečná bouře</string>
     <string name="weather_desc_508">Silná písečná bouře</string>
     <string name="weather_desc_unknown">Neznámé</string>
+    <string name="music">Hudba</string>
 </resources>

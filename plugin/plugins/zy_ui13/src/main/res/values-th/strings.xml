@@ -40,4 +40,5 @@
     <string name="weather_desc_507">พายุทราย</string>
     <string name="weather_desc_508">พายุทรายรุนแรง</string>
     <string name="weather_desc_unknown">ไม่ทราบ</string>
+    <string name="music">ดนตรี</string>
 </resources>

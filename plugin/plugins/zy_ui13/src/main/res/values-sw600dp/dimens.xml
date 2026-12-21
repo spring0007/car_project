@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="app_name_text_size">16sp</dimen>
+    <dimen name="app_name_text_size">14sp</dimen>
     <dimen name="tv_app_margin_top">8dp</dimen>
     <dimen name="ll_width">592dp</dimen>
     <dimen name="app_icon_width">64dp</dimen>

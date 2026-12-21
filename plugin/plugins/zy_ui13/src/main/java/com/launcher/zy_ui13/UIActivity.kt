@@ -809,9 +809,9 @@ class UIActivity : Activity(), View.OnClickListener {
                 startActivity("com.awell.eqselect");
             }
 
-            /*mViewBinding.hostSetting.id-> {
+            mViewBinding.hostAppSetting.id-> {
                 startActivity("com.awell.carsetting")
-            }*/
+            }
 
             mViewBinding.hostApps.id->  {
                 AppsCustomizeControl.showApps(this.findViewById<ViewGroup>(android.R.id.content))
@@ -829,14 +829,14 @@ class UIActivity : Activity(), View.OnClickListener {
                 startActivity("com.awell.weather")
             }
 
-            mViewBinding.hostVolume.id ->{
+            /*mViewBinding.hostVolume.id ->{
                 val intent = Intent()
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
                 intent.setPackage("com.awell.carsetting")
                 intent.component = ComponentName("com.awell.carsetting", "com.awell.carsetting.MainActivity")
                 intent.putExtra("SelectDefaultId", 2)
                 startActivity(intent)
-            }
+            }*/
 
             mViewBinding.layoutRadioWidget.ivRadioNext.id -> {
                 if (ClickUtils.isFastClick()) {

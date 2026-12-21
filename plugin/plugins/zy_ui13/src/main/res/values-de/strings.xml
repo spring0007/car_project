@@ -40,4 +40,5 @@
     <string name="weather_desc_507">Sandsturm</string>
     <string name="weather_desc_508">Starker Sandsturm</string>
     <string name="weather_desc_unknown">Unbekannt</string>
+    <string name="music">Musik</string>
 </resources>

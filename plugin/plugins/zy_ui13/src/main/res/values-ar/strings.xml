@@ -40,4 +40,5 @@
     <string name="weather_desc_507">عاصفة رملية</string>
     <string name="weather_desc_508">عاصفة رملية شديدة</string>
     <string name="weather_desc_unknown">غير معروف</string>
+    <string name="music">الموسيقى</string>
 </resources>

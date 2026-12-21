@@ -40,4 +40,5 @@
     <string name="weather_desc_507">Tempestade de areia</string>
     <string name="weather_desc_508">Tempestade de areia forte</string>
     <string name="weather_desc_unknown">Desconhecido</string>
+    <string name="music">Música</string>
 </resources>

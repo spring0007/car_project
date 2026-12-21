@@ -40,4 +40,5 @@
     <string name="weather_desc_507">砂嵐</string>
     <string name="weather_desc_508">激しい砂嵐</string>
     <string name="weather_desc_unknown">不明</string>
+    <string name="music">音楽</string>
 </resources>
