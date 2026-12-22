@@ -43,6 +43,13 @@
             android:permissionGroup="android.permission-group.SYSTEM_TOOLS"
             android:protectionLevel="normal" />
     -->
+    <!-- 主题切换通知广播(com.awell.launcher.action.THEME_CHANGED)的签名级权限:
+         仅平台签名的系统应用可持有。发送方 sendBroadcast(intent, 该权限) 限制接收方,
+         接收方 registerReceiver(..., 该权限, ...) 限制发送方, 防止第三方应用监听或伪造。 -->
+    <permission
+        android:name="com.awell.launcher.permission.THEME_CHANGED"
+        android:permissionGroup="android.permission-group.SYSTEM_TOOLS"
+        android:protectionLevel="signature" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission

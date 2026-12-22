@@ -678,5 +678,27 @@ public class Utils {
         LogUtil.w("appBeanList size: " + appBeanList.size() + ", canbusDisplay=" + CanBusDisplay());
         return appBeanList;
     }
+
+    /**
+     * 设置主题, 并通知持有 {@link #PERMISSION_THEME_CHANGED} 权限的接收方。
+     * <p>
+     * 广播使用签名权限保护: 第三方应用既不持有该权限(收不到), 也无法伪造发送。
+     * 广播仅作为尽力而为的通知(接收方进程不在线时会丢失), 接收方不要信任 extra,
+     * 应通过 {@link #getTheme(int)} 读取持久化属性作为兜底/事实源。
+     *
+     * @param context 上下文
+     * @param defaultTheme 默认主题
+     * @param theme 主题
+     */
+    public static void setThemes(Context context, int defaultTheme, int theme){
+        if(SystemProperties.getInt("persist.sys.awell.themeUI", defaultTheme) != theme) {
+            SystemProperties.set("persist.sys.awell.themeUI", String.valueOf(theme));
+            LogUtil.w("setThemes: " + theme);
+            Intent intent = new Intent("com.awell.launcher.action.THEME_CHANGED");
+            intent.putExtra("theme", theme);
+            context.sendBroadcast(intent, "com.awell.launcher.permission.THEME_CHANGED");
+        }
+    }
+
 }
 

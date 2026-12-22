@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import com.awell.addapp.AppInfo
+import com.awell.utils.Utils
 import com.launcher.yfd_ui6.R
 import com.launcher.yfd_ui6.utils.IconManager
 import androidx.core.graphics.drawable.toDrawable
@@ -103,6 +104,9 @@ class AppPopupWindow(
         val appBeanList = mutableListOf<AppInfo>()
         val packageManager = ctx.packageManager
         for (packageName in IconManager.PACKAGE_ICON_MAP.keys) {
+            // canbus 显示开关(persist.sys.awell.canbus.display)关闭时弹窗里也要隐藏。
+            // 这里每次构建列表都重新读属性, 保证重新打开弹窗能拿到最新状态
+            if (packageName == "com.awell.canbus" && !Utils.CanBusDisplay()) continue
             try {
                 val appInfo = packageManager.getApplicationInfo(packageName, 0)
                 if (!appInfo.enabled) continue

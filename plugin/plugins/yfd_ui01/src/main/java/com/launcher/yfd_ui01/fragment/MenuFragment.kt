@@ -23,6 +23,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager.widget.ViewPager
 import com.awell.addapp.AppInfo
+import com.awell.utils.Utils
 import com.launcher.yfd_ui01.MainActivity_YFD_UI01
 import com.launcher.yfd_ui01.R
 import com.launcher.yfd_ui01.app.AppPagerAdapter
@@ -398,6 +399,9 @@ class MenuFragment : Fragment() {
                 .filter { it.applicationInfo.enabled }
                 .filterNot { it.packageName.contains("launcher", ignoreCase = true) }
                 .filterNot { it.packageName in filterSet }
+                // canbus 显示开关(persist.sys.awell.canbus.display)关闭时也要隐藏。
+                // 每次构建列表都重新读属性, 保证重新进入时能拿到最新状态
+                .filterNot { it.packageName == "com.awell.canbus" && !Utils.CanBusDisplay() }
                 .mapNotNull { appInfo ->
                     val hasLaunch = packageManager.getLaunchIntentForPackage(appInfo.packageName) != null
                     if (!hasLaunch) return@mapNotNull null

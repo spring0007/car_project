@@ -39,6 +39,8 @@ import com.awell.launcher2.IconCache;
 import com.awell.library.AwellTool;
 import com.awell.library.util.ClickUtils;
 import com.awell.utils.CommonData;
+import com.awell.utils.LogUtil;
+import com.awell.utils.Utils;
 import com.launcher.ui16.databinding.ActivityMainBinding;
 import com.launcher.ui16.databinding.MusicWidgetBinding;
 
@@ -66,6 +68,8 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
         super.onCreate(savedInstanceState);
        // binding = ActivityMainUi11Binding.inflate(getLayoutInflater());
         binding = ActivityMainBinding.inflate(getLayoutInflater());
+        Utils.setThemes(this,0,0);
+        LogUtil.setIsDebuggable();
 
 
         mediaControl = new AwellMediaControl();
@@ -98,6 +102,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
                 .setRefresh(false)
                 .setPluginOtherBgName("sf_other_app3_black")
                 .setPluginPackageName("com.launcher.ui16")
+                .setStatusBarPadding(false)
                 .setAutoWidthGap(true)
                 .setAutoHeightGap(true)
                 .setColumnCount(6)
@@ -126,8 +131,8 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
 
                     int speed = (int) (location.getSpeed() * 3.6);// m/s ---> km/h
                     int speedMile = (int) (speed / 1.6093);// km/h  ---> miles/h
-                    Log.i(TAG, "onLocationChanged: float speed = " + speed);
-                    Log.i(TAG, "onLocationChanged: float speedMile = " + speedMile);
+                    LogUtil.i("onLocationChanged: float speed = " + speed);
+                    LogUtil.i("onLocationChanged: float speedMile = " + speedMile);
 
 
                     Message msg = mHandlerSpeed.obtainMessage();
@@ -154,7 +159,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
             @Override
             public void handleMessage(@NonNull Message msg) {
                 super.handleMessage(msg);
-                Log.i(TAG, "handlerNew msg.what = " + msg.what);
+                LogUtil.i("handlerNew msg.what = " + msg.what);
                 switch (msg.what) {
                     case 100:
                         break;
@@ -171,7 +176,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
 
     @SuppressLint("HandlerLeak")
     private void speedhome() {
-        Log.i(TAG, "speed come in");
+        LogUtil.i("speed come in");
         mHandlerSpeed = new Handler() {
             @SuppressLint("SetTextI18n")
             @Override
@@ -180,12 +185,12 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
                     case MSG_UPDATE_SPEED:
                         int speed_km = msg.arg1;
                         int speed_mile = msg.arg2;
-                        Log.i(TAG, "accRecor = " + accRecor);
+                        LogUtil.i("accRecor = " + accRecor);
                         if (!accRecor) {
                             byte[] unit = new byte[1];
                             CommonData.readDataToMeta(unit, 0x84);
                             int unitData = unit[0];
-                            Log.e(TAG, "unit Data = " + unitData);
+                            LogUtil.e("unit Data = " + unitData);
                             if (unitData == 0) {
                                 binding.carSpeedTv.setText(speed_km + "");
                                 binding.carSpeedUnitTv.setText("KM/h");
@@ -222,7 +227,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
         if (mLocationManager != null) {
             mLocationManager.requestLocationUpdates("gps", CommonData.MEMENTINE, CommonData.MAXINSTANCES, mLocationListener, mHandlerSpeed.getLooper());
         } else {
-            Log.e(TAG, "LocationManager is null, cannot request location updates");
+            LogUtil.e("LocationManager is null, cannot request location updates");
         }
     }
 
@@ -230,7 +235,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
         byte[] unit = new byte[1];
         CommonData.readDataToMeta(unit, 0x84);
         int unitData = unit[0];
-        Log.e(TAG, "unit Data = " + unitData);
+        LogUtil.e("unit Data = " + unitData);
         if (binding.carSpeedUnitTv != null) {
             if (unitData == 0) {
                 binding.carSpeedUnitTv.setText("KM/h");
@@ -262,7 +267,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
         @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
-            Log.i(TAG, "mainReceiver:" + action);
+            LogUtil.i("mainReceiver:" + action);
             switch (action) {
                 case CommonData.BROADCAST_LAMP_SWITCH:
                     if (intent.getIntExtra("lamplet_state", 0) == 1)
@@ -285,14 +290,14 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
                 case CommonData.ACTION_ZLINK:
                     String zlinStatus = intent.getStringExtra("status");
                     String phoneMode = intent.getStringExtra("phoneMode");
-                    Log.d(TAG, "zlinStatus:" + zlinStatus);
+                    LogUtil.d("zlinStatus:" + zlinStatus);
                     if (zlinStatus == null) {
                         return;
                     }
                     musicWidget.getCarPlayData(zlinStatus, phoneMode);
                     break;
                 case CommonData.ACTION_SHOW_ALL_APP:
-                    Log.d(TAG, "mainReceiver:" + intent.getAction());
+                    LogUtil.d("mainReceiver:" + intent.getAction());
                     AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
                     break;
                 case CommonData.ACTION_SPEED_UNIT_CHANGE:
@@ -301,7 +306,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
                 case CommonData.ACTION_TOP_SESSION_CHANGE:
                     String sessionTopPkg = intent.getStringExtra(CommonData.EXTRA_TOP_PACKAGE);
                     handleMediaPlaybackResult(sessionTopPkg, "start", 3, 4);
-                    Log.d(TAG, "88888-top_session_package_change:" + sessionTopPkg);
+                    LogUtil.d("88888-top_session_package_change:" + sessionTopPkg);
                     break;
             }
 
@@ -313,8 +318,8 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
         boolean isStartCommand = "start".equals(value2);
         boolean isStopCommand = "stop".equals(value2);
         boolean isValidPackage = !TextUtils.isEmpty(value1);
-        //Log.i(TAG, "handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:value1=" + value1 + " --oldPlayingPackage=" + oldPlayingPackage + "--value2=" + value2);
-        //Log.i(TAG, "handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:isValidPackage=" + isValidPackage + " --isStartCommand=" + isStartCommand + "-isStopCommand=" + isStopCommand);
+        //LogUtil.i("handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:value1=" + value1 + " --oldPlayingPackage=" + oldPlayingPackage + "--value2=" + value2);
+        //LogUtil.i("handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:isValidPackage=" + isValidPackage + " --isStartCommand=" + isStartCommand + "-isStopCommand=" + isStopCommand);
 
 
         // 处理停止播放的情况
@@ -328,7 +333,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
             // 当前没有播放或切换到新包时，更新并启动回调
             if (oldPlayingPackage != null && !oldPlayingPackage.equals(value1)) {
             }
-            //Log.i(TAG, "0000----Switched to new package: " + value1);
+            //LogUtil.i("0000----Switched to new package: " + value1);
         }
     }
 
@@ -450,7 +455,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
         boolean isboot = true;
         if (intent != null) {
             for (int index = 0; index < IconCache.WorkSpacePackageName.length; index++) {
-                Log.d(TAG, "packagename11=" + packName);
+                LogUtil.d("packagename11=" + packName);
                 if (!packName.equals(IconCache.WorkSpacePackageName[index])) {
                     isboot = false;
                     break;
@@ -493,7 +498,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
                         uri = parsedUri;
                     }
                 }
-                Log.i(TAG, "updateViewMusicPlayImage: huang uri=>" + uri);
+                LogUtil.i("updateViewMusicPlayImage: huang uri=>" + uri);
                 musicWidget.loadAlbumArtByUri(uri);
             });
         }
@@ -640,7 +645,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
             return true;
         } catch (PackageManager.NameNotFoundException e) {
             //e.printStackTrace();
-            Log.i(TAG,"Exception = " + e.toString());
+            LogUtil.i("Exception = " + e.toString());
         }
         return false;
     }

@@ -33,6 +33,8 @@ import com.awell.launcher2.IconCache;
 
 import com.awell.library.AwellTool;
 import com.awell.utils.CommonData;
+import com.awell.utils.LogUtil;
+import com.awell.utils.Utils;
 import com.launcher.ui14.databinding.ActivityMainBinding;
 import com.launcher.ui14.databinding.MusicWidgetBinding;
 
@@ -58,7 +60,8 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
         super.onCreate(savedInstanceState);
        // binding = ActivityMainUi11Binding.inflate(getLayoutInflater());
         binding = ActivityMainBinding.inflate(getLayoutInflater());
-
+        Utils.setThemes(this,0,0);
+        LogUtil.setIsDebuggable();
 
         mediaControl = new AwellMediaControl();
         mediaControl.bindDataService(this);
@@ -81,20 +84,20 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
             handler.sendEmptyMessageDelayed(SPEEDHOME, 1000);
         }
         AppsCustomizeControl.INSTANCE.setActivity(this);
-        AppsCustomizeControl.INSTANCE.setPluginThemeMode(new AppsCustomizeConfig.Builder().setThemeMode(100).build());
+        AppsCustomizeControl.INSTANCE.setPluginThemeMode(new AppsCustomizeConfig.Builder().setThemeMode(100).setStatusBarPadding(false).build());
 
     }
 
     @Override
     protected void onResume() {
-        Log.d(TAG, "lifedate onResume");
+        LogUtil.d("lifedate onResume");
         super.onResume();
         setBtstatus();
     }
 
     @Override
     protected void onPause() {
-        Log.d(TAG, "lifedate onPause");
+        LogUtil.d("lifedate onPause");
         super.onPause();
         setBtstatus();
     }
@@ -102,7 +105,7 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
 
     @Override
     protected void onStop() {
-        Log.d(TAG, "lifedate onStop");
+        LogUtil.d("lifedate onStop");
         super.onStop();
     }
 
@@ -120,7 +123,7 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
             @Override
             public void handleMessage(@NonNull Message msg) {
                 super.handleMessage(msg);
-                Log.i(TAG, "handlerNew msg.what = " + msg.what);
+                LogUtil.i("handlerNew msg.what = " + msg.what);
                 switch (msg.what) {
                     case 100:
                         break;
@@ -135,7 +138,7 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
     private void setBtstatus(){
         // flag 0 : BT close   1 : BT NoConnected    2 : BT Connected
         int mBTStatus = Settings.System.getInt(getContentResolver(), BTSTATUS, 0);
-        Log.d(TAG, " mBTStatus = " + mBTStatus);
+        LogUtil.d(" mBTStatus = " + mBTStatus);
         if (mBTStatus == 0){
             binding.btStatusTv.setText(getString(R.string.bt_close));
         }else if (mBTStatus == 1){
@@ -168,7 +171,7 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
         @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
-            Log.i(TAG, "mainReceiver:" + action);
+            LogUtil.i("mainReceiver:" + action);
             switch (action) {
                 case CommonData.BROADCAST_LAMP_SWITCH:
 //                    if (intent.getIntExtra("lamplet_state", 0) == 1)
@@ -191,20 +194,20 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
                 case CommonData.ACTION_ZLINK:
                     String zlinStatus = intent.getStringExtra("status");
                     String phoneMode = intent.getStringExtra("phoneMode");
-                    Log.d(TAG, "zlinStatus:" + zlinStatus);
+                    LogUtil.d("zlinStatus:" + zlinStatus);
                     if (zlinStatus == null) {
                         return;
                     }
                     musicWidget.getCarPlayData(zlinStatus, phoneMode);
                     break;
                 case CommonData.ACTION_SHOW_ALL_APP:
-                    Log.d(TAG, "mainReceiver:" + intent.getAction());
+                    LogUtil.d("mainReceiver:" + intent.getAction());
                     AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
                     break;
                 case CommonData.ACTION_TOP_SESSION_CHANGE:
                     String sessionTopPkg = intent.getStringExtra(CommonData.EXTRA_TOP_PACKAGE);
                     handleMediaPlaybackResult(sessionTopPkg, "start", 3, 4);
-                    Log.d(TAG, "88888-top_session_package_change:" + sessionTopPkg);
+                    LogUtil.d("88888-top_session_package_change:" + sessionTopPkg);
                     break;
             }
 
@@ -216,8 +219,8 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
         boolean isStartCommand = "start".equals(value2);
         boolean isStopCommand = "stop".equals(value2);
         boolean isValidPackage = !TextUtils.isEmpty(value1);
-        //Log.i(TAG, "handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:value1=" + value1 + " --oldPlayingPackage=" + oldPlayingPackage + "--value2=" + value2);
-        //Log.i(TAG, "handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:isValidPackage=" + isValidPackage + " --isStartCommand=" + isStartCommand + "-isStopCommand=" + isStopCommand);
+        //LogUtil.i("handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:value1=" + value1 + " --oldPlayingPackage=" + oldPlayingPackage + "--value2=" + value2);
+        //LogUtil.i("handleMediaPlaybackResult-- MUSIC_MEDIA_PLAY:isValidPackage=" + isValidPackage + " --isStartCommand=" + isStartCommand + "-isStopCommand=" + isStopCommand);
 
 
         // 处理停止播放的情况
@@ -231,7 +234,7 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
             // 当前没有播放或切换到新包时，更新并启动回调
             if (oldPlayingPackage != null && !oldPlayingPackage.equals(value1)) {
             }
-            //Log.i(TAG, "0000----Switched to new package: " + value1);
+            //LogUtil.i("0000----Switched to new package: " + value1);
         }
     }
 
@@ -311,7 +314,7 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
         boolean isboot = true;
         if (intent != null) {
             for (int index = 0; index < IconCache.WorkSpacePackageName.length; index++) {
-                Log.d(TAG, "packagename11=" + packName);
+                LogUtil.d("packagename11=" + packName);
                 if (!packName.equals(IconCache.WorkSpacePackageName[index])) {
                     isboot = false;
                     break;
@@ -354,7 +357,7 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
                         uri = parsedUri;
                     }
                 }
-                Log.i(TAG, "updateViewMusicPlayImage: huang uri=>" + uri);
+                LogUtil.i("updateViewMusicPlayImage: huang uri=>" + uri);
                 musicWidget.loadAlbumArtByUri(uri);
             });
         }
@@ -501,7 +504,7 @@ public class MainActivityUI14 extends Activity implements View.OnClickListener {
             return true;
         } catch (PackageManager.NameNotFoundException e) {
             //e.printStackTrace();
-            Log.i(TAG,"Exception = " + e.toString());
+            LogUtil.i("Exception = " + e.toString());
         }
         return false;
     }

@@ -1217,7 +1217,7 @@ class YFD_UIActivity : Activity(), View.OnClickListener {
                 if (appInfoAdapter != null) {
                     appInfoAdapter.setContentList(showAppInfoList)
                 }
-                com.awell.utils.LogUtil.i("end ,verifyInstalledApps")
+                LogUtil.i("end ,verifyInstalledApps")
             })
         }).start()
     }

@@ -10,7 +10,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Color
-import android.graphics.Rect
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
@@ -24,36 +23,29 @@ import android.os.Message
 import android.os.SystemProperties
 import android.provider.Settings
 import android.text.TextUtils
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
-import android.widget.ImageView
 import androidx.annotation.RequiresPermission
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import com.awell.control.AppsCustomizeConfig
 import com.awell.control.AppsCustomizeControl
 import com.awell.control.AwellMediaControl
 import com.awell.launcher2.IconCache
 import com.awell.library.AwellTool
+import com.awell.library.util.ClickUtils
+import com.awell.library.util.LogUtil
+import com.awell.library.util.WeatherHelper
 import com.awell.utils.CommonData
+import com.awell.utils.Utils
 import com.awell.utils.Utils.startWallpaper
 import com.launcher.ui02.databinding.UiActivityBinding
-import com.awell.library.util.ClickUtils
 import com.launcher.ui02.utils.IconManager
-import com.awell.library.util.LogUtil
-import com.awell.library.util.SystemUIClient
-import com.awell.library.util.WeatherHelper
 import com.launcher.ui02.utils.WeatherIconLoader
 import com.launcher.ui02.utils.WeatherTextMapper
 import com.launcher.ui02.view.MusicWidget
 import kotlinx.coroutines.Runnable
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlin.math.abs
 
 class UIActivity : Activity(), View.OnClickListener {
@@ -90,11 +82,11 @@ class UIActivity : Activity(), View.OnClickListener {
 
     @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
 
         mViewBinding = UiActivityBinding.inflate(layoutInflater)
         setContentView(mViewBinding.root)
+        Utils.setThemes(this, 1, 1)
         LogUtil.setIsDebuggable()
 
         initMediaMusic()
@@ -751,10 +743,10 @@ class UIActivity : Activity(), View.OnClickListener {
 
         //----------------
         private fun loadWeatherData() {
-            Log.i(TAG, "loadWeatherData: huang info=>")
+            LogUtil.i("loadWeatherData: huang info=>")
             Thread(java.lang.Runnable {
                 val weatherInfo: WeatherHelper.WeatherInfo? =WeatherHelper.getCurrentWeather(this)
-                Log.i(TAG, "loadWeatherData: huang info=>" + weatherInfo)
+                LogUtil.i("loadWeatherData: huang info=>$weatherInfo")
                 handler!!.post(java.lang.Runnable {
                     if (weatherInfo != null) {
                         mViewBinding.weatherIvInfoHide?.visibility = View.GONE
@@ -799,7 +791,7 @@ class UIActivity : Activity(), View.OnClickListener {
                 } else {
                     // 处理权限被拒绝
                     //showPermissionDeniedMessage()
-                    Log.e(TAG, "onRequestPermissionsResult: not have permission==>")
+                    LogUtil.e("onRequestPermissionsResult: not have permission==>")
                 }
             }
         }
@@ -810,7 +802,7 @@ class UIActivity : Activity(), View.OnClickListener {
             return true
         } catch (e: PackageManager.NameNotFoundException) {
             //e.printStackTrace();
-            Log.i(TAG, "Exception = $e")
+            LogUtil.i("Exception = $e")
         }
         return false
     }
