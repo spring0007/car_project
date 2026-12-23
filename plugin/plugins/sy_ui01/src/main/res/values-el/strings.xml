@@ -1,0 +1,6 @@
+<resources>
+    <string name="click_play_music">Τίτλος τραγουδιού</string>
+    <string name="music_artist">Καλλιτέχνης</string>
+    <string name="music">Μουσική</string>
+    <string name="no_weather_information_available_at_the_moment">Δεν υπάρχουν διαθέσιμες πληροφορίες καιρού αυτή τη στιγμή</string>
+</resources>
