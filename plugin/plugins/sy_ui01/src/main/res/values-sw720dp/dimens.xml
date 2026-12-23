@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="text_padding">10dp</dimen>
+    <dimen name="font_size">20dp</dimen>
+    <dimen name="cell_height">220dp</dimen>
+    <dimen name="icon_size">110dp</dimen>
+
+    <dimen name="recycle_app_width">60dp</dimen>
+    <dimen name="ll_height">600dp</dimen>
+    <dimen name="ll_width">800dp</dimen>
+    <dimen name="app_icon_width">90dp</dimen>
+    <dimen name="app_icon_height">160dp</dimen>
+    <dimen name="app_icon_margin">20dp</dimen>
+    <dimen name="app_icon_tv_width">90dp</dimen>
+    <dimen name="app_icon_tv_margin">10dp</dimen>
+    <dimen name="app_icon_tv_size">20sp</dimen>
+
+
+    <dimen name="recycle_app_icon_size">58dp</dimen>
+    <dimen name="app_icon_bg_size">58dp</dimen>
+    <dimen name="music_name_text_size">30sp</dimen>
+    <dimen name="host_cell_size">60dp</dimen>
+    <dimen name="time_font_size1">48sp</dimen>
+    <dimen name="date_font_size1">24sp</dimen>
+    <dimen name="car_speed_text_size">36sp</dimen>
+    <dimen name="car_speed_unit_text_size">18sp</dimen>
+    <dimen name="car_speed_min_width">80dp</dimen>
+    <dimen name="music_play_width">66dp</dimen>
+    <dimen name="music_play_height">65dp</dimen>
+    <dimen name="music_play_width1">81dp</dimen>
+    <dimen name="music_play_height1">80dp</dimen>
+    <dimen name="music_title_text_size">18sp</dimen>
+    <dimen name="space_item_offset">15dp</dimen>
+    <dimen name="weather_city_text_size">16sp</dimen>
+    <dimen name="weather_city_icon_width">12dp</dimen>
+    <dimen name="weather_city_icon_height">16dp</dimen>
+    <dimen name="weather_icon_width">80dp</dimen>
+    <dimen name="weather_icon_height">64dp</dimen>
+    <dimen name="weather_temp_text_size">32sp</dimen>
+    <dimen name="weather_week_text_size">14sp</dimen>
+    <dimen name="weather_week_min_width">70dp</dimen>
+    <dimen name="weather_week_width">35dp</dimen>
+    <dimen name="weather_week1_text_size">11sp</dimen>
+    <dimen name="weather_week1_icon_width">31dp</dimen>
+    <dimen name="weather_week1_icon_height">24dp</dimen>
+    <dimen name="weather_week1_icon_margin_bottom">5dp</dimen>
+    <dimen name="compass_circle_size">185dp</dimen>
+    <dimen name="compass_hand_width">24dp</dimen>
+    <dimen name="compass_hand_height">124dp</dimen>
+    <dimen name="weather_info_text_size">30sp</dimen>
+
+</resources>
