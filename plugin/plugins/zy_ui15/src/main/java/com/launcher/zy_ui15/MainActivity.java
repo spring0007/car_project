@@ -438,6 +438,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
             handler = null;
         }
 
+        if (mediaControl != null) {
+            mediaControl.setUpdateMusicView(null);
+        }
         cleanListener();
 
         mediaControl.unBindDataService(this);
@@ -629,6 +632,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
         @Override
         public void updateViewRadioFreq(@NotNull Bundle bundle, @NotNull String fmOrAm, @NotNull String freq, @NotNull String unit) {
             runOnUiThread(() -> {
+                if (isDestroyed() || binding == null) {
+                    return;
+                }
                 binding.layoutRadioWidget.tvRadioFreq.setText(freq);
                 binding.layoutRadioWidget.tvRadioFreqUnit.setText(unit);
                 if("FM".equals(fmOrAm)){
