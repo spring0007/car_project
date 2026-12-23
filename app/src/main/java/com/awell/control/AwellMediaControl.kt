@@ -26,12 +26,22 @@ class AwellMediaControl() {
     private val TAG = AwellMediaControl::class.simpleName
     val mNullStr = "null"
 
+    @Volatile
     var updateMusicView: UpdateMediaDataToView? = null
 
     var mediaViewModel: MediaViewModel? = null
 
     private var hostService: IHostPluginInterface? = null
+    @Volatile
     private var isBound = false
+    /** 绑定请求已发出(可能尚未回调 onServiceConnected),保证销毁时一定能解绑 */
+    @Volatile
+    private var bindRequested = false
+    /** 发起绑定时使用的 Context(解绑必须使用同一个 Context) */
+    private var bindContext: Context? = null
+    /** 已解绑/释放,迟到的 onServiceConnected 不再注册监听、不再刷新 */
+    @Volatile
+    private var released = false
 
     /**
      * 绑定服务前插件若已请求刷新媒体状态,连接建立后补发一次,
@@ -177,8 +187,20 @@ class AwellMediaControl() {
         }
     }
 
-    val serviceConnection = object : ServiceConnection {
+    val serviceConnection: ServiceConnection = object : ServiceConnection {
         override fun onServiceConnected(componentName: ComponentName?, binder: IBinder?) {
+            if (released) {
+                // 连接回调到达时 Activity 已销毁:不注册监听,立即解绑
+                Log.w(TAG, "onServiceConnected after release, ignore")
+                try {
+                    bindContext?.unbindService(this)
+                } catch (e: Exception) {
+                    Log.w(TAG, "late unbindService failed", e)
+                }
+                bindContext = null
+                bindRequested = false
+                return
+            }
             hostService = IHostPluginInterface.Stub.asInterface(binder)
             isBound = true
             hostService?.registerListener(mDataChangeListener)
@@ -206,13 +228,29 @@ class AwellMediaControl() {
      * 客户端解绑服务端
      */
     fun unBindDataService(context: Context) {
-        if (isBound) {
+        released = true
+        needRefreshAfterConnected = false
+        val wasBound = isBound
+        val hadBind = bindRequested
+        isBound = false
+        bindRequested = false
+        if (wasBound) {
             try {
                 hostService?.unregisterListener(mDataChangeListener)
             } catch (e: RemoteException) {
                 // Ignore
             }
-            context.unbindService(serviceConnection)
+        }
+        hostService = null
+        val bindCtx = bindContext ?: context
+        bindContext = null
+        // 只要发起过绑定就必须解绑,否则 onServiceConnected 晚到会注册监听并泄漏 Activity
+        if (wasBound || hadBind) {
+            try {
+                bindCtx.unbindService(serviceConnection)
+            } catch (e: Exception) {
+                Log.w(TAG, "unBindDataService failed", e)
+            }
         }
     }
 
@@ -356,6 +394,8 @@ class AwellMediaControl() {
      * 1:n
      */
     fun bindDataService(context: Context) {
+        released = false
+        bindContext = context
         val intent = Intent().apply {
             component = ComponentName(
                 context.packageName,
@@ -382,11 +422,21 @@ class AwellMediaControl() {
             ) as Boolean
 
             Log.i(TAG, "bindDataService success: $bind")
+            if (bind) {
+                bindRequested = true
+            } else {
+                bindContext = null
+            }
         } catch (e: Exception) {
             Log.e(TAG, "bindDataService failed", e)
             // 降级处理
             val bind = context.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE)
             Log.i(TAG, "bindDataService bindService: $bind")
+            if (bind) {
+                bindRequested = true
+            } else {
+                bindContext = null
+            }
         }
 
     }

@@ -155,6 +155,10 @@ public class MainActivityUI12 extends Activity implements View.OnClickListener {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if (mediaControl != null) {
+            mediaControl.setUpdateMusicView(null);
+            mediaControl.unBindDataService(this);
+        }
         AppsCustomizeControl.INSTANCE.setActivity(null);
         AppsCustomizeControl.INSTANCE.hideApps();
     }

@@ -337,6 +337,9 @@ public class MainActivityUI5 extends Activity implements View.OnClickListener {
         AppsCustomizeControl.INSTANCE.setActivity(null);
         unregisterReceiver(mainReceiver);
         AppsCustomizeControl.INSTANCE.hideApps();
+        if (mediaControl != null) {
+            mediaControl.setUpdateMusicView(null);
+        }
         cleanListener();
         try {
             mediaControl.unBindDataService(this);
@@ -494,6 +497,9 @@ public class MainActivityUI5 extends Activity implements View.OnClickListener {
         @Override
         public void updateViewRadioFreq(@NotNull Bundle bundle, @NotNull String fmOrAm, @NotNull String freq, @NotNull String unit) {
             runOnUiThread(() -> {
+                if (isDestroyed() || binding == null) {
+                    return;
+                }
                 binding.layoutRadioWidget.tvRadioFreq.setText(freq);
                 binding.layoutRadioWidget.tvRadioAmFm.setText(fmOrAm);
             });

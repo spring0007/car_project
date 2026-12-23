@@ -433,19 +433,24 @@ public class MainActivity extends Activity implements View.OnClickListener {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        unregisterReceiver(mainReceiver);
-        AppsCustomizeControl.INSTANCE.setActivity(null);
-        AppsCustomizeControl.INSTANCE.hideApps();
+        if (mediaControl != null) {
+            mediaControl.setUpdateMusicView(null);
+        }
+        try {
+            mediaControl.unBindDataService(this);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        cleanListener();                             // binding = null
         if (handler != null) {
             handler.removeCallbacksAndMessages(null);
             handler = null;
         }
-
-        cleanListener();
-
-        mediaControl.unBindDataService(this);
+        unregisterReceiver(mainReceiver);
+        AppsCustomizeControl.INSTANCE.setActivity(null);
+        AppsCustomizeControl.INSTANCE.hideApps();
     }
-	
+
 	private void cleanListener() {
         if (mHandlerSpeed != null) {
             mHandlerSpeed.removeCallbacksAndMessages(null);
@@ -625,6 +630,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
         @Override
         public void updateViewRadioFreq(@NotNull Bundle bundle, @NotNull String fmOrAm, @NotNull String freq, @NotNull String unit) {
             runOnUiThread(() -> {
+                if (isDestroyed() || binding == null) {
+                    return;
+                }
                 binding.layoutRadioWidget.tvRadioFreq.setText(freq);
                 binding.layoutRadioWidget.tvRadioFreqUnit.setText(unit);
                 if("FM".equals(fmOrAm)){
