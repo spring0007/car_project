@@ -2,14 +2,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/layout_music_widget"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content">
-    <ImageView
-        android:layout_width="@dimen/iv_radio_width"
-        android:layout_height="wrap_content"
-        android:adjustViewBounds="true"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ui27_music_bg" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
     <!-- 专辑图背景 -->
     <ImageView
         android:id="@+id/img_song_art_bg"
@@ -40,8 +34,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintVertical_bias="0.58"
-            >
+            app:layout_constraintVertical_bias="0.58">
 
             <ImageView
                 android:id="@+id/music_widget_pre"
