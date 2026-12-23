@@ -1,0 +1,90 @@
+<com.launcher.sy_ui01.view.MusicWidget xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout_music_widget"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+        <!--歌曲名-->
+        <com.awell.launcher2.EarqueeTextView
+            android:id="@+id/music_widget_music_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="marquee"
+            android:focusable="true"
+            android:fontFamily="@font/harmonyos_sans_sc_light"
+            android:gravity="center_horizontal|bottom"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:singleLine="true"
+            android:text="@string/click_play_music"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/music_name_text_size"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.081"
+            app:layout_constraintWidth_percent="0.9" />
+
+
+        <TextView
+            android:id="@+id/tv_music_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_light"
+            android:gravity="start"
+            android:text="@string/music"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/music_title_text_size"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.21"
+            app:layout_constraintWidth_percent="0.7" />
+
+        <LinearLayout
+            android:id="@+id/ll_control_layout_music"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.35"
+            app:layout_constraintWidth_percent="0.8">
+
+            <com.launcher.sy_ui01.view.ImageViewTouch
+                android:id="@+id/music_widget_pre"
+                android:layout_width="@dimen/music_play_width"
+                android:layout_height="@dimen/music_play_height"
+                android:src="@drawable/sf_music_pre"
+                tools:ignore="ContentDescription" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <com.launcher.sy_ui01.view.ImageViewTouch
+                android:id="@+id/music_widget_next"
+                android:layout_width="@dimen/music_play_width"
+                android:layout_height="@dimen/music_play_height"
+                android:src="@drawable/sf_music_next"
+                tools:ignore="ContentDescription" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="4" />
+
+            <com.launcher.sy_ui01.view.ImageViewTouch
+                android:id="@+id/music_widget_play"
+                android:layout_width="@dimen/music_play_width1"
+                android:layout_height="@dimen/music_play_height1"
+                android:src="@drawable/sf_music_bofang"
+                tools:ignore="ContentDescription" />
+        </LinearLayout>
+</com.launcher.sy_ui01.view.MusicWidget>

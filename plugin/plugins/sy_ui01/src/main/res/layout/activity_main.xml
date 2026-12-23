@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.0375" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_left1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.2172" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_ver_line1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.2266" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_ver_line2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.4922" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_right1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5031" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.9625" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.0273" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_weather_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.41" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_compass_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.4237" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_freeform_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.4527" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_car_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.4725" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bottom1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.7545" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.8109" />
+
+    <!--weather-->
+    <ImageView
+        android:id="@+id/iv_weather_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_weather_bg"
+        app:layout_constraintBottom_toBottomOf="@+id/guideline_weather_bottom"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_left1"
+        app:layout_constraintStart_toStartOf="@+id/guideline_left"
+        app:layout_constraintTop_toTopOf="@+id/guideline_top" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_weather_bg"
+        app:layout_constraintEnd_toEndOf="@+id/iv_weather_bg"
+        app:layout_constraintStart_toStartOf="@+id/iv_weather_bg"
+        app:layout_constraintTop_toTopOf="@+id/iv_weather_bg">
+
+        <ImageView
+            android:id="@+id/iv_weather_city"
+            android:layout_width="@dimen/weather_city_icon_width"
+            android:layout_height="@dimen/weather_city_icon_height"
+            android:src="@drawable/ic_weather_city"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.11"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.11" />
+
+        <TextView
+            android:id="@+id/tv_weather_city"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:gravity="bottom"
+            android:includeFontPadding="false"
+            android:text="宝安"
+            android:textColor="@color/white"
+            android:textSize="@dimen/weather_city_text_size"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_weather_city"
+            app:layout_constraintStart_toEndOf="@+id/iv_weather_city" />
+
+        <TextView
+            android:id="@+id/tv_weather_temperature"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:gravity="bottom"
+            android:includeFontPadding="false"
+            android:text="24-28°"
+            android:textColor="@color/white"
+            android:textSize="@dimen/weather_city_text_size"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_weather_city"
+            app:layout_constraintEnd_toEndOf="@+id/iv_weather_week4_icon" />
+
+        <ImageView
+            android:id="@+id/iv_weather_icon"
+            android:layout_width="@dimen/weather_icon_width"
+            android:layout_height="@dimen/weather_icon_height"
+            android:src="@drawable/weather_leizhenyu_icon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.13"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.4" />
+
+
+        <TextView
+            android:id="@+id/tv_weather_info"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_light"
+            android:text="@string/no_weather_information_available_at_the_moment"
+            android:textColor="@color/white"
+            android:textSize="@dimen/weather_info_text_size"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.9" />
+
+
+        <TextView
+            android:id="@+id/tv_weather_temp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_bold"
+            android:gravity="bottom"
+            android:includeFontPadding="false"
+            android:text="0°"
+            android:textColor="@color/white"
+            android:textSize="@dimen/weather_temp_text_size"
+            app:layout_constraintBottom_toTopOf="@+id/weather_today_week"
+            app:layout_constraintStart_toStartOf="@+id/weather_today_week"
+            app:layout_constraintTop_toTopOf="@+id/iv_weather_icon" />
+
+        <TextView
+            android:id="@+id/weather_today_week"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_light"
+            android:gravity="start"
+            android:minWidth="@dimen/weather_week_min_width"
+            android:text="星期一"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/weather_week_text_size"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_weather_icon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/iv_weather_icon"
+            app:layout_constraintTop_toBottomOf="@+id/tv_weather_temp" />
+
+
+        <TextView
+            android:id="@+id/weather_week1"
+            style="@style/week_text_style"
+            android:layout_width="@dimen/weather_week_width"
+            android:layout_height="wrap_content"
+            android:text="星期二"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/weather_week2"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.92" />
+
+        <ImageView
+            android:id="@+id/iv_weather_week1_icon"
+            android:layout_width="@dimen/weather_week1_icon_width"
+            android:layout_height="@dimen/weather_week1_icon_height"
+            android:layout_marginBottom="@dimen/weather_week1_icon_margin_bottom"
+            android:src="@drawable/weather_leizhenyu_icon"
+            app:layout_constraintBottom_toTopOf="@+id/weather_week1"
+            app:layout_constraintEnd_toEndOf="@+id/weather_week1"
+            app:layout_constraintStart_toStartOf="@+id/weather_week1" />
+
+
+        <TextView
+            android:id="@+id/weather_week2"
+            style="@style/week_text_style"
+            android:layout_width="@dimen/weather_week_width"
+            android:layout_height="wrap_content"
+            android:text="星期三"
+            app:layout_constraintBottom_toBottomOf="@+id/weather_week1"
+            app:layout_constraintEnd_toStartOf="@+id/weather_week3"
+            app:layout_constraintStart_toEndOf="@+id/weather_week1"
+            app:layout_constraintTop_toTopOf="@+id/weather_week1" />
+
+        <ImageView
+            android:id="@+id/iv_weather_week2_icon"
+            android:layout_width="@dimen/weather_week1_icon_width"
+            android:layout_height="@dimen/weather_week1_icon_height"
+            android:layout_marginBottom="@dimen/weather_week1_icon_margin_bottom"
+            android:src="@drawable/weather_leizhenyu_icon"
+            app:layout_constraintBottom_toTopOf="@+id/weather_week2"
+            app:layout_constraintEnd_toEndOf="@+id/weather_week2"
+            app:layout_constraintStart_toStartOf="@+id/weather_week2" />
+
+        <TextView
+            android:id="@+id/weather_week3"
+            style="@style/week_text_style"
+            android:layout_width="@dimen/weather_week_width"
+            android:layout_height="wrap_content"
+            android:text="星期四"
+            app:layout_constraintBottom_toBottomOf="@+id/weather_week1"
+            app:layout_constraintEnd_toStartOf="@+id/weather_week4"
+            app:layout_constraintStart_toEndOf="@+id/weather_week2"
+            app:layout_constraintTop_toTopOf="@+id/weather_week1" />
+
+        <ImageView
+            android:id="@+id/iv_weather_week3_icon"
+            android:layout_width="@dimen/weather_week1_icon_width"
+            android:layout_height="@dimen/weather_week1_icon_height"
+            android:layout_marginBottom="@dimen/weather_week1_icon_margin_bottom"
+            android:src="@drawable/weather_leizhenyu_icon"
+            app:layout_constraintBottom_toTopOf="@+id/weather_week3"
+            app:layout_constraintEnd_toEndOf="@+id/weather_week3"
+            app:layout_constraintStart_toStartOf="@+id/weather_week3" />
+
+        <TextView
+            android:id="@+id/weather_week4"
+            style="@style/week_text_style"
+            android:layout_width="@dimen/weather_week_width"
+            android:layout_height="wrap_content"
+            android:text="星期五"
+            app:layout_constraintBottom_toBottomOf="@+id/weather_week1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/weather_week3"
+            app:layout_constraintTop_toTopOf="@+id/weather_week1" />
+
+        <ImageView
+            android:id="@+id/iv_weather_week4_icon"
+            android:layout_width="@dimen/weather_week1_icon_width"
+            android:layout_height="@dimen/weather_week1_icon_height"
+            android:layout_marginBottom="@dimen/weather_week1_icon_margin_bottom"
+            android:src="@drawable/weather_leizhenyu_icon"
+            app:layout_constraintBottom_toTopOf="@+id/weather_week4"
+            app:layout_constraintEnd_toEndOf="@+id/weather_week4"
+            app:layout_constraintStart_toStartOf="@+id/weather_week4" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ImageView
+        android:id="@+id/iv_compass_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_compass_bg"
+        app:layout_constraintBottom_toBottomOf="@+id/guideline_bottom1"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_left1"
+        app:layout_constraintStart_toStartOf="@+id/guideline_left"
+        app:layout_constraintTop_toTopOf="@+id/guideline_compass_top" />
+
+
+    <ImageView
+        android:id="@+id/iv_compass_circle"
+        android:layout_width="@dimen/compass_circle_size"
+        android:layout_height="@dimen/compass_circle_size"
+        android:src="@drawable/compass_circle"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_compass_bg"
+        app:layout_constraintEnd_toEndOf="@+id/iv_compass_bg"
+        app:layout_constraintStart_toStartOf="@+id/iv_compass_bg"
+        app:layout_constraintTop_toTopOf="@+id/iv_compass_bg" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_compass_circle"
+        app:layout_constraintEnd_toEndOf="@+id/iv_compass_circle"
+        app:layout_constraintStart_toStartOf="@+id/iv_compass_circle"
+        app:layout_constraintTop_toTopOf="@+id/iv_compass_circle">
+
+        <TextView
+            android:id="@+id/compass_direction_w"
+            style="@style/compass_direction_text_style"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="W"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.08"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/compass_direction_e"
+            style="@style/compass_direction_text_style"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="E"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.92"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/compass_direction_n"
+            style="@style/compass_direction_text_style"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="N"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.08" />
+
+        <TextView
+            android:id="@+id/compass_direction_s"
+            style="@style/compass_direction_text_style"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="S"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.92" />
+
+        <ImageView
+            android:id="@+id/iv_compass_hand"
+            android:layout_width="@dimen/compass_hand_width"
+            android:layout_height="@dimen/compass_hand_height"
+            android:rotation="0"
+            android:src="@drawable/compass_hand"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <ImageView
+        android:id="@+id/iv_bottom_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_bottom_bg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/guideline_bottom" />
+
+
+    <!--time-->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ll_time"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:onClick="onClick"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_bottom_bg"
+        app:layout_constraintStart_toStartOf="@+id/iv_bottom_bg"
+        app:layout_constraintTop_toTopOf="@+id/iv_bottom_bg"
+        app:layout_constraintWidth_percent="0.2859">
+
+        <TextClock
+            android:id="@+id/time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
+            android:format12Hour="hh:mm"
+            android:format24Hour="HH:mm"
+            android:text="00:00"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/time_font_size1"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/time_week"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextClock
+            android:id="@+id/time_week"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
+            android:format12Hour="EEEE"
+            android:format24Hour="EEEE"
+            android:gravity="start"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/date_font_size1"
+            app:layout_constraintBottom_toTopOf="@+id/time_date"
+            app:layout_constraintEnd_toEndOf="@+id/time_date"
+            app:layout_constraintStart_toStartOf="@+id/time_date"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextClock
+            android:id="@+id/time_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
+            android:format12Hour="yyyy/MM/dd"
+            android:format24Hour="yyyy/MM/dd"
+            android:text="2025/02/23"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/date_font_size1"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/time"
+            app:layout_constraintTop_toBottomOf="@+id/time_week" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ImageView
+        android:id="@+id/iv_space_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:src="@drawable/space_line"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_bottom_bg"
+        app:layout_constraintEnd_toStartOf="@+id/ll_app_list"
+        app:layout_constraintStart_toEndOf="@+id/ll_time"
+        app:layout_constraintTop_toTopOf="@+id/iv_bottom_bg" />
+
+    <LinearLayout
+        android:id="@+id/ll_app_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_bottom_bg"
+        app:layout_constraintEnd_toStartOf="@+id/iv_space_right"
+        app:layout_constraintStart_toEndOf="@+id/iv_space_left"
+        app:layout_constraintTop_toTopOf="@+id/iv_bottom_bg"
+        app:layout_constraintWidth_percent="0.3382">
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.launcher.sy_ui01.view.ImageViewTouch
+            android:id="@+id/hotset_volume"
+            android:layout_width="@dimen/host_cell_size"
+            android:layout_height="@dimen/host_cell_size"
+            android:onClick="onClick"
+            android:src="@drawable/volume_normal" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.launcher.sy_ui01.view.ImageViewTouch
+            android:id="@+id/hotset_allapp"
+            android:layout_width="@dimen/host_cell_size"
+            android:layout_height="@dimen/host_cell_size"
+            android:onClick="onClick"
+            android:src="@drawable/ic_all_app" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.launcher.sy_ui01.view.ImageViewTouch
+            android:id="@+id/hotset_power"
+            android:layout_width="@dimen/host_cell_size"
+            android:layout_height="@dimen/host_cell_size"
+            android:onClick="onClick"
+            android:src="@drawable/host_poweroff" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.launcher.sy_ui01.view.ImageViewTouch
+            android:id="@+id/hotset_setting"
+            android:layout_width="@dimen/host_cell_size"
+            android:layout_height="@dimen/host_cell_size"
+            android:onClick="onClick"
+            android:src="@drawable/host_setting" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/iv_space_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:src="@drawable/space_line"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_bottom_bg"
+        app:layout_constraintEnd_toStartOf="@+id/rv_layout"
+        app:layout_constraintStart_toEndOf="@+id/ll_app_list"
+        app:layout_constraintTop_toTopOf="@+id/iv_bottom_bg" />
+
+    <LinearLayout
+        android:id="@+id/rv_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_bottom_bg"
+        app:layout_constraintEnd_toEndOf="@+id/iv_bottom_bg"
+        app:layout_constraintStart_toEndOf="@+id/iv_space_right"
+        app:layout_constraintTop_toTopOf="@+id/iv_bottom_bg"
+        app:layout_constraintWidth_percent="0.3711">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:paddingStart="@dimen/space_item_offset"
+            android:paddingEnd="@dimen/space_item_offset" />
+    </LinearLayout>
+
+    <!--freerorm-->
+    <ImageView
+        android:id="@+id/freerorm_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/freeform_bg"
+        app:layout_constraintBottom_toBottomOf="@+id/guideline_freeform_bottom"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_right"
+        app:layout_constraintStart_toStartOf="@+id/guideline_right1"
+        app:layout_constraintTop_toTopOf="@+id/guideline_top" />
+
+    <!--car-->
+    <ImageView
+        android:id="@+id/car_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_car_bg"
+        app:layout_constraintBottom_toBottomOf="@+id/guideline_bottom1"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_right"
+        app:layout_constraintStart_toStartOf="@+id/guideline_right1"
+        app:layout_constraintTop_toTopOf="@+id/guideline_car_top" />
+
+    <LinearLayout
+        android:id="@+id/car_speed_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@+id/car_card"
+        app:layout_constraintEnd_toEndOf="@+id/car_card"
+        app:layout_constraintHorizontal_bias="0.04"
+        app:layout_constraintStart_toStartOf="@+id/car_card"
+        app:layout_constraintTop_toTopOf="@+id/car_card"
+        app:layout_constraintVertical_bias="0.21">
+
+        <TextView
+            android:id="@+id/car_speed_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
+            android:gravity="center"
+            android:minWidth="@dimen/car_speed_min_width"
+            android:text="0"
+            android:textColor="@color/car_color"
+            android:textSize="@dimen/car_speed_text_size" />
+
+        <TextView
+            android:id="@+id/car_speed_unit_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
+            android:text="Km/h"
+            android:textColor="@color/car_color"
+            android:textSize="@dimen/car_speed_unit_text_size" />
+    </LinearLayout>
+
+    <!--music-->
+    <ImageView
+        android:id="@+id/iv_music_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:onClick="onClick"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_music_bg"
+        app:layout_constraintBottom_toBottomOf="@+id/guideline_bottom1"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_ver_line2"
+        app:layout_constraintStart_toStartOf="@+id/guideline_ver_line1"
+        app:layout_constraintTop_toTopOf="@+id/guideline_top" />
+
+    <include
+        android:id="@+id/layout_music_widget"
+        layout="@layout/music_widget"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@id/iv_music_bg"
+        app:layout_constraintEnd_toEndOf="@+id/iv_music_bg"
+        app:layout_constraintStart_toStartOf="@+id/iv_music_bg"
+        app:layout_constraintTop_toTopOf="@+id/iv_music_bg" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
