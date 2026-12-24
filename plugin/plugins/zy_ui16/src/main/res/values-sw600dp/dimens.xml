@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="app_icon_size">81dp</dimen>
+    <dimen name="text_padding">40dp</dimen>
+    <dimen name="logo_width">186dp</dimen>
+    <dimen name="logo_height">33dp</dimen>
+    <dimen name="title_tv_size">20dp</dimen>
+    <dimen name="bottom_tv_size">24sp</dimen>
+    <dimen name="bottom_tv_padding">24dp</dimen>
+    <dimen name="music_iv_size">48dp</dimen>
+    <dimen name="music_tv_size">20sp</dimen>
+    <dimen name="dial_textsize">42sp</dimen>
+    <dimen name="date_tv_size">24sp</dimen>
+    <dimen name="radio_textsize">18sp</dimen>
+    <dimen name="radio_freq_textsize">38sp</dimen>
+
+</resources>

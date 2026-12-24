@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <item name="music_ablum_width_percent" type="dimen" format="float">0.4</item>
+    <item name="navigation_bg_width_percent" type="dimen" format="float">0.6</item>
+</resources>

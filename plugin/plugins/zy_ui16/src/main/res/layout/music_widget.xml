@@ -2,6 +2,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/music_widget_layout"
+    android:duplicateParentState="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -9,6 +10,7 @@
         android:id="@+id/img_song_art_bg"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:duplicateParentState="true"
         android:scaleType="fitXY"
         android:src="@drawable/ablum_bg"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -17,13 +19,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.2129"
-        app:layout_constraintWidth_percent="0.5487" />
+        app:layout_constraintWidth_percent="@dimen/music_ablum_width_percent" />
 
     <com.awell.launcher2.EarqueeTextView
         android:id="@+id/music_widget_music_name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:ellipsize="marquee"
+        android:duplicateParentState="true"
         android:focusable="true"
         android:fontFamily="@font/harmonyos_sans_sc_regular"
         android:gravity="center"

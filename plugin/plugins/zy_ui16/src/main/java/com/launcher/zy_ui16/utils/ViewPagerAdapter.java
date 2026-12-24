@@ -46,7 +46,6 @@ public class ViewPagerAdapter extends RecyclerView.Adapter<ViewPagerAdapter.View
             setListener(holder.itemView, R.id.music_iv);
             setListener(holder.itemView, R.id.radio_iv);
             setListener(holder.itemView, R.id.date_time_iv);
-            setListener(holder.itemView,R.id.music_widget_layout);
             MusicWidget musicWidget = holder.itemView.findViewById(R.id.music_widget_layout);
             activity.setPageOneView(holder.itemView);
             activity.setMusicWidget(musicWidget);
@@ -75,6 +74,11 @@ public class ViewPagerAdapter extends RecyclerView.Adapter<ViewPagerAdapter.View
     @Override
     public void onViewRecycled(@NonNull ViewPagerViewHolder holder) {
         super.onViewRecycled(holder);
+        holder.itemView.setScaleX(1f);
+        holder.itemView.setScaleY(1f);
+        holder.itemView.setAlpha(1f);
+        holder.itemView.setTranslationX(0f);
+        holder.itemView.setTranslationZ(0f);
         activity.clearPageOneView(holder.itemView);
     }
 

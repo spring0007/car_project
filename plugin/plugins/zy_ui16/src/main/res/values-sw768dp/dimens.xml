@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+   <dimen name="dial_textsize">42sp</dimen>
+    <dimen name="date_tv_size">24sp</dimen>
+
+</resources>

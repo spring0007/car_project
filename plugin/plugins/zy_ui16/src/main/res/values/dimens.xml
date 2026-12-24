@@ -23,4 +23,6 @@
     <item name="guide_left_percent" type="dimen" format="float">0.0492</item>
     <item name="guide_right_percent" type="dimen" format="float">0.9508</item>
     <item name="radio_control_layout_vertical_bias" type="dimen" format="float">0.922</item>
+    <item name="music_ablum_width_percent" type="dimen" format="float">0.5487</item>
+    <item name="navigation_bg_width_percent" type="dimen" format="float">0.8953</item>
 </resources>

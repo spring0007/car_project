@@ -26,11 +26,11 @@ public final class IconManager {
         map.put("com.android.documentsui", "ic_file_manager_app");
         map.put("com.awell.carsetting", "ic_car_setting");
         map.put("com.awell.backcar", "ic_usb_app");
-        // map.put("cn.kuwo.kwmusiccar", "ic_kw_app");
+         map.put("cn.kuwo.kwmusiccar", "ic_kw_app");
         map.put("com.awell.eqselect", "ic_jhq_app");
-        // map.put( "com.awell.canbus", "ic_car_app");
-        // map.put("com.awell.canbus2", "ic_car_app");
-        // map.put("com.autonavi.amapauto", "ic_gaode_app");
+        map.put( "com.awell.canbus", "ic_car_app");
+        map.put("com.awell.canbus2", "ic_car_app");
+         map.put("com.autonavi.amapauto", "ic_gaode_app");
         //map.put("com.tima.carnet.vt", "sf_zlink_circle");
         //map.put("net.easyconn", "sf_zlink_circle");
         map.put("com.zjinnova.zlink", "ic_zlink_app");
@@ -39,7 +39,7 @@ public final class IconManager {
         map.put("com.google.android.apps.maps", "ic_googlemap_app");
         map.put("com.android.vending", "ic_app_store");
         map.put("com.android.chrome", "ic_browser_app");
-//         map.put("com.google.android.googlequicksearchbox", "sf_gg_circle,
+        map.put("com.google.android.googlequicksearchbox", "ic_google_app");
         map.put("com.android.gallery3d", "ic_gallery_app");
         map.put("org.chromium.chrome", "ic_browser_app");
         map.put("com.awell.electricfan", "ic_fan_app");
@@ -51,8 +51,8 @@ public final class IconManager {
         map.put("com.google.android.youtube", "ic_youtube_app");
         map.put("com.spotify.music", "ic_spotify_app");
         map.put("com.netflix.mediaclient", "ic_netflix_app");
-        //   map.put("com.awell.weather", "ic_weather_app");
-        //   map.put(".AwellCanbusAirView", "ic_air_app");
+        map.put("com.awell.weather", "ic_weather_app");
+        map.put(".AwellCanbusAirView", "ic_air_app");
 
 
 

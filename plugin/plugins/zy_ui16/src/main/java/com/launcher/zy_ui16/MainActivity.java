@@ -33,6 +33,7 @@ import com.awell.utils.LogUtil;
 import com.launcher.zy_ui16.view.MusicWidget;
 import com.launcher.zy_ui16.databinding.ActivityMainBinding;
 import com.launcher.zy_ui16.utils.IconManager;
+import com.launcher.zy_ui16.utils.PageScaleAlphaTransformer;
 import com.launcher.zy_ui16.utils.ViewPagerAdapter;
 
 import org.jetbrains.annotations.NotNull;
@@ -48,6 +49,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private MusicWidget musicWidget;
     private AwellMediaControl mediaControl;
     private View pageOneView;
+    private float pagerDownX;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,7 +81,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 .setAutoHeightGap(true)
                 .setAutoWidthGap(true)
                 .setStatusBarPadding(false)
-                        .setIconSizeSame(true)
+                .setIconSizeSame(true)
+                        .setIndicatorPanel(4)
                 //.setPluginOtherBgName("ic_other_app3")
                 .build()
         );
@@ -114,6 +117,36 @@ public class MainActivity extends Activity implements View.OnClickListener {
         ViewPagerAdapter adapter = new ViewPagerAdapter(pageDataList, this,this);
         binding.viewpager.setAdapter(adapter);
         binding.viewpager.setOffscreenPageLimit(2);
+        PageScaleAlphaTransformer pageTransformer = new PageScaleAlphaTransformer();
+        final int touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+        binding.viewpager.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    pagerDownX = event.getX();
+                    pageTransformer.setDirection(0);
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                    float dx = event.getX() - pagerDownX;
+                    if (dx < -touchSlop) {
+                        pageTransformer.setDirection(1);
+                    } else if (dx > touchSlop) {
+                        pageTransformer.setDirection(-1);
+                    }
+                    break;
+                default:
+                    break;
+            }
+            return false;
+        });
+        binding.viewpager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageScrollStateChanged(int state) {
+                if (state == ViewPager2.SCROLL_STATE_IDLE) {
+                    pageTransformer.setDirection(0);
+                }
+            }
+        });
+        binding.viewpager.setPageTransformer(pageTransformer);
     }
 
 

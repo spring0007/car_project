@@ -112,7 +112,6 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
         musicNextIv.setOnClickListener(this);
 
         ivLoadnim = view.findViewById(R.id.img_song_art_bg);
-        view.setOnClickListener(this);
 
 
         setImageIcon(currentMedia);
