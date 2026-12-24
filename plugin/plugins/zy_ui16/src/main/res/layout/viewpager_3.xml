@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/guide_left_percent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_right"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/guide_right_percent" />
+    <!--screen_saver-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/screen_saver_iv"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintEnd_toStartOf="@+id/settings_iv"
+        app:layout_constraintStart_toStartOf="@+id/guide_left"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintWidth_percent="@dimen/viewpager_title_width_percent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/title_bg"
+            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView
+            style="@style/marquee_text"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:text="@string/screen_saver"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="@dimen/viewpager_tv_width_percent" />
+
+        <ImageView
+            android:id="@+id/screen_saver_bg"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/body_bg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent" />
+
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/screen_saver_bg"
+            app:layout_constraintBottom_toBottomOf="@+id/screen_saver_bg"
+            app:layout_constraintDimensionRatio="H,1:1"
+            app:layout_constraintEnd_toEndOf="@+id/screen_saver_bg"
+            app:layout_constraintStart_toStartOf="@+id/screen_saver_bg"
+            app:layout_constraintTop_toTopOf="@+id/screen_saver_bg"
+            app:layout_constraintWidth_percent="@dimen/viewpager_iv_width_percent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!--settings-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/settings_iv"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintEnd_toStartOf="@+id/eq_iv"
+        app:layout_constraintStart_toEndOf="@+id/screen_saver_iv"
+        app:layout_constraintWidth_percent="@dimen/viewpager_title_width_percent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/title_bg"
+            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView
+            style="@style/marquee_text"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:text="@string/setting"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="@dimen/viewpager_tv_width_percent" />
+
+        <ImageView
+            android:id="@+id/settings_bg"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/body_bg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent" />
+
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/setting_bg"
+            app:layout_constraintBottom_toBottomOf="@+id/settings_bg"
+            app:layout_constraintDimensionRatio="H,1:1"
+            app:layout_constraintEnd_toEndOf="@+id/settings_bg"
+            app:layout_constraintStart_toStartOf="@+id/settings_bg"
+            app:layout_constraintTop_toTopOf="@+id/settings_bg"
+            app:layout_constraintWidth_percent="@dimen/viewpager_iv_width_percent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!--eq-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/eq_iv"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintEnd_toStartOf="@+id/manual_iv"
+        app:layout_constraintStart_toEndOf="@+id/settings_iv"
+        app:layout_constraintWidth_percent="@dimen/viewpager_title_width_percent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/title_bg"
+            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView
+            style="@style/marquee_text"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:text="@string/eq"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="@dimen/viewpager_tv_width_percent" />
+
+        <ImageView
+            android:id="@+id/eq_bg"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/body_bg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent" />
+
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/eq_bg"
+            app:layout_constraintBottom_toBottomOf="@+id/eq_bg"
+            app:layout_constraintDimensionRatio="H,1:1"
+            app:layout_constraintEnd_toEndOf="@+id/eq_bg"
+            app:layout_constraintStart_toStartOf="@+id/eq_bg"
+            app:layout_constraintTop_toTopOf="@+id/eq_bg"
+            app:layout_constraintWidth_percent="@dimen/viewpager_iv_width_percent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!--manual-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/manual_iv"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintEnd_toEndOf="@+id/guide_right"
+        app:layout_constraintStart_toEndOf="@+id/eq_iv"
+        app:layout_constraintWidth_percent="@dimen/viewpager_title_width_percent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/title_bg"
+            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView
+            style="@style/marquee_text"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:text="@string/manual"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="@dimen/viewpager_tv_width_percent" />
+
+        <ImageView
+            android:id="@+id/manual_bg"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/body_bg"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent" />
+
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/manual_bg"
+            app:layout_constraintBottom_toBottomOf="@+id/manual_bg"
+            app:layout_constraintDimensionRatio="H,1:1"
+            app:layout_constraintEnd_toEndOf="@+id/manual_bg"
+            app:layout_constraintStart_toStartOf="@+id/manual_bg"
+            app:layout_constraintTop_toTopOf="@+id/manual_bg"
+            app:layout_constraintWidth_percent="@dimen/viewpager_iv_width_percent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

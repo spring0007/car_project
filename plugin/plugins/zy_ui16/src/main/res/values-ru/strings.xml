@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">Название песни</string>
+    <string name="navigation">Навигация</string>
+    <string name="music">Музыка</string>
+    <string name="radio">Радио</string>
+    <string name="date_time">Дата и время</string>
+    <string name="video">Видео</string>
+    <string name="gallery">Галерея</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">Заставка</string>
+    <string name="setting">Настройки</string>
+    <string name="eq">EQ</string>
+    <string name="manual">Руководство</string>
+    <string name="bt_phone">BT-телефон</string>
+
+</resources>

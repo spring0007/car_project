@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">गाने का शीर्षक</string>
+    <string name="navigation">नेविगेशन</string>
+    <string name="music">संगीत</string>
+    <string name="radio">रेडियो</string>
+    <string name="date_time">दिनांक और समय</string>
+    <string name="video">वीडियो</string>
+    <string name="gallery">गैलरी</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">स्क्रीन सेवर</string>
+    <string name="setting">सेटिंग्स</string>
+    <string name="eq">EQ</string>
+    <string name="manual">मैनुअल</string>
+    <string name="bt_phone">बीटी फ़ोन</string>
+
+</resources>

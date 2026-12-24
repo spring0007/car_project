@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">曲名</string>
+    <string name="navigation">ナビ</string>
+    <string name="music">音楽</string>
+    <string name="radio">ラジオ</string>
+    <string name="date_time">日付と時刻</string>
+    <string name="video">ビデオ</string>
+    <string name="gallery">ギャラリー</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">スクリーンセーバー</string>
+    <string name="setting">設定</string>
+    <string name="eq">EQ</string>
+    <string name="manual">取扱説明書</string>
+    <string name="bt_phone">BT電話</string>
+
+</resources>

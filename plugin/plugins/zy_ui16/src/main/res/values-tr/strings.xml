@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">Şarkı Adı</string>
+    <string name="navigation">Navigasyon</string>
+    <string name="music">Müzik</string>
+    <string name="radio">Radyo</string>
+    <string name="date_time">Tarih ve Saat</string>
+    <string name="video">Video</string>
+    <string name="gallery">Galeri</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">Ekran Koruyucu</string>
+    <string name="setting">Ayarlar</string>
+    <string name="eq">EQ</string>
+    <string name="manual">Kılavuz</string>
+    <string name="bt_phone">BT Telefonu</string>
+
+</resources>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">Tajuk Lagu</string>
+    <string name="navigation">Navigasi</string>
+    <string name="music">Muzik</string>
+    <string name="radio">Radio</string>
+    <string name="date_time">Tarikh dan Masa</string>
+    <string name="video">Video</string>
+    <string name="gallery">Galeri</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">Penjimatan Skrin</string>
+    <string name="setting">Tetapan</string>
+    <string name="eq">EQ</string>
+    <string name="manual">Manual</string>
+    <string name="bt_phone">Telefon BT</string>
+
+</resources>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">שם השיר</string>
+    <string name="navigation">ניווט</string>
+    <string name="music">מוזיקה</string>
+    <string name="radio">רדיו</string>
+    <string name="date_time">תאריך ושעה</string>
+    <string name="video">וידאו</string>
+    <string name="gallery">גלריה</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">שומר מסך</string>
+    <string name="setting">הגדרות</string>
+    <string name="eq">EQ</string>
+    <string name="manual">מדריך</string>
+    <string name="bt_phone">טלפון BT</string>
+
+</resources>

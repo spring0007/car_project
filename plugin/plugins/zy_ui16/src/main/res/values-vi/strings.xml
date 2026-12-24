@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">Tên bài hát</string>
+    <string name="navigation">Dẫn đường</string>
+    <string name="music">Âm nhạc</string>
+    <string name="radio">Đài</string>
+    <string name="date_time">Ngày và giờ</string>
+    <string name="video">Video</string>
+    <string name="gallery">Thư viện ảnh</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">Trình bảo vệ màn hình</string>
+    <string name="setting">Cài đặt</string>
+    <string name="eq">EQ</string>
+    <string name="manual">Hướng dẫn</string>
+    <string name="bt_phone">Điện thoại BT</string>
+
+</resources>

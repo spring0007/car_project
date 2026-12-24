@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">Název skladby</string>
+    <string name="navigation">Navigace</string>
+    <string name="music">Hudba</string>
+    <string name="radio">Rádio</string>
+    <string name="date_time">Datum a čas</string>
+    <string name="video">Video</string>
+    <string name="gallery">Galerie</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">Spořič obrazovky</string>
+    <string name="setting">Nastavení</string>
+    <string name="eq">EQ</string>
+    <string name="manual">Příručka</string>
+    <string name="bt_phone">Telefon BT</string>
+
+</resources>

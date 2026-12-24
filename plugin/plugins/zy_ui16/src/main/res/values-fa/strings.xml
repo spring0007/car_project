@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">عنوان آهنگ</string>
+    <string name="navigation">مسیریابی</string>
+    <string name="music">موسیقی</string>
+    <string name="radio">رادیو</string>
+    <string name="date_time">تاریخ و زمان</string>
+    <string name="video">ویدیو</string>
+    <string name="gallery">گالری</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">محافظ صفحه</string>
+    <string name="setting">تنظیمات</string>
+    <string name="eq">EQ</string>
+    <string name="manual">راهنما</string>
+    <string name="bt_phone">تلفن بلوتوث</string>
+
+</resources>

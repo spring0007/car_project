@@ -1,0 +1,17 @@
+<resources>
+    <string name="click_play_music">Título de la canción</string>
+    <string name="navigation">Navegación</string>
+    <string name="music">Música</string>
+    <string name="radio">Radio</string>
+    <string name="date_time">Fecha y hora</string>
+    <string name="video">Vídeo</string>
+    <string name="gallery">Galería</string>
+    <string name="chrome">Chrome</string>
+    <string name="play_store">Play Store</string>
+    <string name="screen_saver">Salvapantallas</string>
+    <string name="setting">Ajustes</string>
+    <string name="eq">EQ</string>
+    <string name="manual">Manual</string>
+    <string name="bt_phone">Teléfono BT</string>
+
+</resources>

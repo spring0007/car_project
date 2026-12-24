@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="app_icon_size">101dp</dimen>
+    <dimen name="text_padding">50dp</dimen>
+    <dimen name="logo_width">232dp</dimen>
+    <dimen name="logo_height">41dp</dimen>
+    <dimen name="title_tv_size">25dp</dimen>
+    <dimen name="bottom_tv_size">30sp</dimen>
+    <dimen name="bottom_tv_padding">30dp</dimen>
+    <dimen name="music_iv_size">60dp</dimen>
+    <dimen name="music_tv_size">25sp</dimen>
+    <dimen name="dial_textsize">52sp</dimen>
+    <dimen name="date_tv_size">30sp</dimen>
+    <dimen name="radio_textsize">22sp</dimen>
+    <dimen name="radio_freq_textsize">48sp</dimen>
+
+    <item name="viewpager_title_width_percent" type="dimen" format="float">0.2164</item>
+    <item name="viewpager_title_height_percent" type="dimen" format="float">0.1278</item>
+    <item name="viewpager_item_height_percent" type="dimen" format="float">0.78</item>
+    <item name="viewpager_iv_width_percent" type="dimen" format="float">0.5776</item>
+    <item name="viewpager_tv_width_percent" type="dimen" format="float">0.78</item>
+    <item name="guide_left_percent" type="dimen" format="float">0.0492</item>
+    <item name="guide_right_percent" type="dimen" format="float">0.9508</item>
+    <item name="radio_control_layout_vertical_bias" type="dimen" format="float">0.922</item>
+</resources>
