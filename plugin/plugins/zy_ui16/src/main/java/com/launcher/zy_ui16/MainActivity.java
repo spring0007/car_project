@@ -6,10 +6,12 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Process;
 import android.os.SystemProperties;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -17,10 +19,9 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
+import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 import android.widget.TextView;
-
-import androidx.viewpager2.widget.ViewPager2;
 
 import com.awell.control.AppsCustomizeConfig;
 import com.awell.control.AppsCustomizeControl;
@@ -33,8 +34,6 @@ import com.awell.utils.LogUtil;
 import com.launcher.zy_ui16.view.MusicWidget;
 import com.launcher.zy_ui16.databinding.ActivityMainBinding;
 import com.launcher.zy_ui16.utils.IconManager;
-import com.launcher.zy_ui16.utils.PageScaleAlphaTransformer;
-import com.launcher.zy_ui16.utils.ViewPagerAdapter;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -49,25 +48,68 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private MusicWidget musicWidget;
     private AwellMediaControl mediaControl;
     private View pageOneView;
-    private float pagerDownX;
+
+    /**
+     * 首帧 inflate 之前,在后台线程预热页面用到的字体与 drawable:
+     * Typeface / Resources 的缓存是线程安全的,预热结果进缓存后,
+     * 主线程首帧 inflate 时直接命中,避免首次从插件 APK 加载/解码卡住 onLayout。
+     */
+    private void preloadResourcesAsync() {
+        final Resources res = getResources();
+        final Resources.Theme theme = getTheme();
+        new Thread(() -> {
+            Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
+            int[] fontIds = {
+                    R.font.harmonyos_sans_sc_regular,
+                    R.font.harmonyos_sans_sc_bold,
+                    R.font.harmonyos_sans_sc_medium,
+                    R.font.harmonyos_sans_sc_light
+            };
+            for (int id : fontIds) {
+                try {
+                    res.getFont(id);
+                } catch (Throwable e) {
+                    Log.w(TAG, "preload font failed id=" + id, e);
+                }
+            }
+            int[] drawableIds = {
+                    R.drawable.logo_, R.drawable.bottom_bg, R.drawable.host_app,
+                    R.drawable.host_app_d, R.drawable.host_app_red,
+                    R.drawable.title_bg, R.drawable.title_bg_d, R.drawable.title_bg_red,
+                    R.drawable.body_bg, R.drawable.body_bg_d, R.drawable.body_bg_red,
+                    R.drawable.navigation_bg, R.drawable.video_bg, R.drawable.gallery_bg,
+                    R.drawable.chrome_bg, R.drawable.play_store_bg, R.drawable.screen_saver_bg,
+                    R.drawable.setting_bg, R.drawable.eq_bg, R.drawable.manual_bg,
+                    R.drawable.ablum_bg, R.drawable.sf_music_pre, R.drawable.sf_music_next,
+                    R.drawable.sf_music_bofang, R.drawable.sf_music_zanting
+            };
+            for (int id : drawableIds) {
+                try {
+                    res.getDrawable(id, theme);
+                } catch (Throwable e) {
+                    Log.w(TAG, "preload drawable failed id=" + id, e);
+                }
+            }
+        }, "zy_ui16-preload").start();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        preloadResourcesAsync();
         binding = ActivityMainBinding.inflate(getLayoutInflater());
 
         setContentView(binding.getRoot());
-
         initLongTouch();
 
-        setUpViewPager();
-
+        // 必须在 setUpViewPager 之前创建:Page 1 在 setPages 时就会同步创建并回调 setMusicWidget,
+        // 否则 mediaControl 还是 null,MusicWidget 的 findViews(绑定按键/歌名)不会执行
         mediaControl = new AwellMediaControl();
         mediaControl.bindDataService(this);
         mediaControl.setUpdateMusicView(mediaImpl);
 
+        setUpViewPager();
         AppsCustomizeControl.INSTANCE.setActivity(this);
-		
 		AppsCustomizeControl.INSTANCE.setPluginThemeMode(
                 new AppsCustomizeConfig.Builder()
                 .setIconSize(getResources().getDimensionPixelSize(R.dimen.app_icon_size))
@@ -95,7 +137,21 @@ public class MainActivity extends Activity implements View.OnClickListener {
         if (this.musicWidget != null && mediaControl != null) {
             this.musicWidget.setMediaLibrary(mediaControl);
             this.musicWidget.setActivity(this, this.musicWidget);
-            mediaControl.refreshCurrentMediaState();
+            // 首帧布局完成后再请求媒体状态:避免在首帧布局前/布局中内联执行状态分发 + Glide 加载
+            final ViewTreeObserver vto = binding.viewpager.getViewTreeObserver();
+            vto.addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
+                public void onGlobalLayout() {
+                    ViewTreeObserver observer = binding.viewpager.getViewTreeObserver();
+                    if (observer.isAlive()) {
+                        observer.removeOnGlobalLayoutListener(this);
+                    }
+                    if (isDestroyed() || isFinishing() || musicWidget == null || mediaControl == null) {
+                        return;
+                    }
+                    mediaControl.refreshCurrentMediaState();
+                }
+            });
         }
     }
 
@@ -114,39 +170,37 @@ public class MainActivity extends Activity implements View.OnClickListener {
         pageDataList.add(new PageData(R.layout.viewpager_1));
         pageDataList.add(new PageData(R.layout.viewpager_2));
         pageDataList.add(new PageData(R.layout.viewpager_3));
-        ViewPagerAdapter adapter = new ViewPagerAdapter(pageDataList, this,this);
-        binding.viewpager.setAdapter(adapter);
-        binding.viewpager.setOffscreenPageLimit(2);
-        PageScaleAlphaTransformer pageTransformer = new PageScaleAlphaTransformer();
-        final int touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
-        binding.viewpager.setOnTouchListener((v, event) -> {
-            switch (event.getActionMasked()) {
-                case MotionEvent.ACTION_DOWN:
-                    pagerDownX = event.getX();
-                    pageTransformer.setDirection(0);
-                    break;
-                case MotionEvent.ACTION_MOVE:
-                    float dx = event.getX() - pagerDownX;
-                    if (dx < -touchSlop) {
-                        pageTransformer.setDirection(1);
-                    } else if (dx > touchSlop) {
-                        pageTransformer.setDirection(-1);
-                    }
-                    break;
-                default:
-                    break;
-            }
-            return false;
-        });
-        binding.viewpager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
-            @Override
-            public void onPageScrollStateChanged(int state) {
-                if (state == ViewPager2.SCROLL_STATE_IDLE) {
-                    pageTransformer.setDirection(0);
-                }
-            }
-        });
-        binding.viewpager.setPageTransformer(pageTransformer);
+        binding.viewpager.setPages(pageDataList, this::onPageCreated);
+    }
+
+    /** 页面按需 inflate 后只做一次控件绑定(原 ViewPagerAdapter.onBindViewHolder 逻辑) */
+    private void onPageCreated(int position, View itemView) {
+        if (position == 0) {
+            setListener(itemView, R.id.navigation_iv);
+            setListener(itemView, R.id.music_iv);
+            setListener(itemView, R.id.radio_iv);
+            setListener(itemView, R.id.date_time_iv);
+            MusicWidget musicWidget = itemView.findViewById(R.id.music_widget_layout);
+            setPageOneView(itemView);
+            setMusicWidget(musicWidget);
+        } else if (position == 1) {
+            setListener(itemView, R.id.video_iv);
+            setListener(itemView, R.id.gallery_iv);
+            setListener(itemView, R.id.chrome_iv);
+            setListener(itemView, R.id.play_store_iv);
+        } else if (position == 2) {
+            setListener(itemView, R.id.screen_saver_iv);
+            setListener(itemView, R.id.settings_iv);
+            setListener(itemView, R.id.eq_iv);
+            setListener(itemView, R.id.manual_iv);
+        }
+    }
+
+    private void setListener(View parent, int viewId) {
+        View view = parent.findViewById(viewId);
+        if (view != null) {
+            view.setOnClickListener(this);
+        }
     }
 
 

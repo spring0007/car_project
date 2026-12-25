@@ -25,4 +25,17 @@
     <item name="radio_control_layout_vertical_bias" type="dimen" format="float">0.922</item>
     <item name="music_ablum_width_percent" type="dimen" format="float">0.5487</item>
     <item name="navigation_bg_width_percent" type="dimen" format="float">0.8953</item>
+
+    <!-- 单层 ConstraintLayout 的派生百分比(由 viewpager_title_width_percent=0.2164 / guide 0.0492~0.9508 换算) -->
+    <item name="viewpager_col1_end_percent" type="dimen" format="float">0.2656</item>
+    <item name="viewpager_col2_start_percent" type="dimen" format="float">0.2776</item>
+    <item name="viewpager_col2_end_percent" type="dimen" format="float">0.4940</item>
+    <item name="viewpager_col3_start_percent" type="dimen" format="float">0.5060</item>
+    <item name="viewpager_col3_end_percent" type="dimen" format="float">0.7224</item>
+    <item name="viewpager_col4_start_percent" type="dimen" format="float">0.7344</item>
+    <item name="viewpager_c4_inner_start_percent" type="dimen" format="float">0.75604</item>
+    <item name="viewpager_c4_inner_end_percent" type="dimen" format="float">0.92916</item>
+    <item name="viewpager_title_tv_width_percent" type="dimen" format="float">0.168792</item>
+    <item name="viewpager_icon_width_percent" type="dimen" format="float">0.124993</item>
+    <item name="navigation_icon_width_percent" type="dimen" format="float">0.193743</item>
 </resources>

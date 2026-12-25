@@ -1,26 +1,18 @@
 package com.launcher.zy_ui16.view;
 
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
-import android.media.AudioManager;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
 import android.view.View.OnClickListener;
-import android.view.animation.LinearInterpolator;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
-import android.widget.SeekBar;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -115,7 +107,11 @@ public class MusicWidget extends ConstraintLayout implements OnClickListener {
 
 
         setImageIcon(currentMedia);
-        setCurMusicState(mediaControl.sendStrToHost(AwellTool.MUSIC.GET_STATE).equals("true"), MUSIC);
+        // 不在绑定/布局阶段同步跨进程查询播放状态:原 mediaControl.sendStrToHost(GET_STATE)
+        // 会经 HostToPluginService → AwellLibrary.setDataEvent 同步调用 AwellAutoApi 服务,
+        // 卡在 ViewPager2 的 onLayout 里导致 ANR Warning。
+        // 这里先置默认暂停态,真实状态由首帧后 refreshCurrentMediaState / 监听回调更新。
+        setCurMusicState(false, MUSIC);
 
     }
 

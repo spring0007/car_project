@@ -1,350 +1,396 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  单层 ConstraintLayout(原为 根CL -> 4个列CL -> 内层CL 的三层嵌套)。
+  所有百分比基于页面根 CL 换算:列宽 0.2164、列间距 0.012、左右边界 0.0492/0.9508,
+  子控件宽度百分比 = 原"列内百分比 x 0.2164", 视觉与自适应行为与原嵌套结构等价。
+-->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- 4 列区域:colX_start / colX_end -->
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guide_left"
+        android:id="@+id/col1_start"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
         app:layout_constraintGuide_percent="@dimen/guide_left_percent" />
 
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guide_right"
+        android:id="@+id/col1_end"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/viewpager_col1_end_percent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/col2_start"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/viewpager_col2_start_percent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/col2_end"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/viewpager_col2_end_percent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/col3_start"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/viewpager_col3_start_percent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/col3_end"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/viewpager_col3_end_percent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/col4_start"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/viewpager_col4_start_percent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/col4_end"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
         app:layout_constraintGuide_percent="@dimen/guide_right_percent" />
+
+    <!-- date_time 内层区域: 列宽的 80% 居中(原内层CL width_percent=0.8) -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/c4_inner_start"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/viewpager_c4_inner_start_percent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/c4_inner_end"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/viewpager_c4_inner_end_percent" />
+
     <!--navigation-->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <View
         android:id="@+id/navigation_iv"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
-        app:layout_constraintEnd_toStartOf="@+id/music_iv"
-        app:layout_constraintHorizontal_chainStyle="spread_inside"
-        app:layout_constraintStart_toStartOf="@+id/guide_left"
-        app:layout_constraintWidth_percent="@dimen/viewpager_title_width_percent">
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col1_end"
+        app:layout_constraintStart_toStartOf="@+id/col1_start"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:scaleType="fitXY"
-            android:src="@drawable/title_bg"
-            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/title_bg"
+        app:layout_constraintEnd_toEndOf="@+id/col1_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col1_start"
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        style="@style/marquee_text"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/navigation"
+        app:layout_constraintEnd_toEndOf="@+id/col1_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col1_start"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="@dimen/viewpager_title_tv_width_percent" />
 
-        <TextView
-            style="@style/marquee_text"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:text="@string/navigation"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="@dimen/viewpager_tv_width_percent" />
+    <ImageView
+        android:id="@+id/navigation_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/body_bg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col1_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col1_start" />
 
-        <ImageView
-            android:id="@+id/navigation_bg"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:scaleType="fitXY"
-            android:src="@drawable/body_bg"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent" />
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/navigation_bg"
+        app:layout_constraintBottom_toBottomOf="@+id/navigation_bg"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintEnd_toEndOf="@+id/navigation_bg"
+        app:layout_constraintStart_toStartOf="@+id/navigation_bg"
+        app:layout_constraintTop_toTopOf="@+id/navigation_bg"
+        app:layout_constraintWidth_percent="@dimen/navigation_icon_width_percent" />
 
-        <ImageView
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:scaleType="fitXY"
-            android:src="@drawable/navigation_bg"
-            app:layout_constraintBottom_toBottomOf="@+id/navigation_bg"
-            app:layout_constraintDimensionRatio="H,1:1"
-            app:layout_constraintEnd_toEndOf="@+id/navigation_bg"
-            app:layout_constraintStart_toStartOf="@+id/navigation_bg"
-            app:layout_constraintTop_toTopOf="@+id/navigation_bg"
-            app:layout_constraintWidth_percent="@dimen/navigation_bg_width_percent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
     <!--music-->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <View
         android:id="@+id/music_iv"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
-        app:layout_constraintEnd_toStartOf="@+id/radio_iv"
-        app:layout_constraintStart_toEndOf="@+id/navigation_iv"
-        app:layout_constraintWidth_percent="@dimen/viewpager_title_width_percent">
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col2_end"
+        app:layout_constraintStart_toStartOf="@+id/col2_start"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:duplicateParentState="true"
-            android:scaleType="fitXY"
-            android:src="@drawable/title_bg"
-            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/title_bg"
+        app:layout_constraintEnd_toEndOf="@+id/col2_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col2_start"
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        style="@style/marquee_text"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/music"
+        app:layout_constraintEnd_toEndOf="@+id/col2_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col2_start"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="@dimen/viewpager_title_tv_width_percent" />
 
-        <TextView
-            style="@style/marquee_text"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:text="@string/music"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="@dimen/viewpager_tv_width_percent" />
+    <ImageView
+        android:id="@+id/music_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:duplicateParentState="true"
+        android:scaleType="fitXY"
+        android:src="@drawable/body_bg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col2_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col2_start" />
 
-        <ImageView
-            android:id="@+id/music_bg"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:duplicateParentState="true"
-            android:scaleType="fitXY"
-            android:src="@drawable/body_bg"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent" />
-
-
-        <include
-            layout="@layout/music_widget"
-            android:id="@+id/music_widget_layout"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="@+id/music_bg"
-            app:layout_constraintEnd_toEndOf="@+id/music_bg"
-            app:layout_constraintStart_toStartOf="@+id/music_bg"
-            app:layout_constraintTop_toTopOf="@+id/music_bg" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    <include
+        layout="@layout/music_widget"
+        android:id="@+id/music_widget_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/music_bg"
+        app:layout_constraintEnd_toEndOf="@+id/music_bg"
+        app:layout_constraintStart_toStartOf="@+id/music_bg"
+        app:layout_constraintTop_toTopOf="@+id/music_bg" />
 
     <!--radio-->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <View
         android:id="@+id/radio_iv"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
-        app:layout_constraintEnd_toStartOf="@+id/date_time_iv"
-        app:layout_constraintStart_toEndOf="@+id/music_iv"
-        app:layout_constraintWidth_percent="@dimen/viewpager_title_width_percent">
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col3_end"
+        app:layout_constraintStart_toStartOf="@+id/col3_start"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:scaleType="fitXY"
-            android:src="@drawable/title_bg"
-            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/title_bg"
+        app:layout_constraintEnd_toEndOf="@+id/col3_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col3_start"
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        style="@style/marquee_text"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/radio"
+        app:layout_constraintEnd_toEndOf="@+id/col3_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col3_start"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="@dimen/viewpager_title_tv_width_percent" />
 
-        <TextView
-            style="@style/marquee_text"
+    <ImageView
+        android:id="@+id/radio_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/body_bg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col3_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col3_start" />
+
+    <TextView
+        android:id="@+id/tv_radio_am_fm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/harmonyos_sans_sc_regular"
+        android:onClick="onClick"
+        android:text="FM"
+        android:textColor="@color/radio_color"
+        android:textSize="@dimen/radio_textsize"
+        app:layout_constraintBottom_toBottomOf="@+id/radio_bg"
+        app:layout_constraintEnd_toEndOf="@+id/radio_bg"
+        app:layout_constraintStart_toStartOf="@+id/radio_bg"
+        app:layout_constraintTop_toTopOf="@+id/radio_bg"
+        app:layout_constraintVertical_bias="0.265" />
+
+    <TextView
+        android:id="@+id/tv_radio_freq"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/harmonyos_sans_sc_regular"
+        android:text="87.5"
+        android:textSize="@dimen/radio_freq_textsize"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/tv_radio_freq_unit"
+        app:layout_constraintEnd_toEndOf="@+id/radio_bg"
+        app:layout_constraintStart_toStartOf="@+id/radio_bg"
+        app:layout_constraintTop_toBottomOf="@+id/tv_radio_am_fm" />
+
+    <TextView
+        android:id="@+id/tv_radio_freq_unit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/harmonyos_sans_sc_regular"
+        android:onClick="onClick"
+        android:text="MHz"
+        android:textColor="@color/radio_color"
+        android:textSize="@dimen/radio_textsize"
+        app:layout_constraintBottom_toTopOf="@+id/radio_control_layout"
+        app:layout_constraintEnd_toEndOf="@+id/radio_bg"
+        app:layout_constraintStart_toStartOf="@+id/radio_bg"
+        app:layout_constraintTop_toBottomOf="@+id/tv_radio_freq" />
+
+    <LinearLayout
+        android:id="@+id/radio_control_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@+id/radio_bg"
+        app:layout_constraintEnd_toEndOf="@+id/radio_bg"
+        app:layout_constraintStart_toStartOf="@+id/radio_bg"
+        app:layout_constraintTop_toTopOf="@+id/radio_bg"
+        app:layout_constraintVertical_bias="@dimen/radio_control_layout_vertical_bias">
+
+        <Space
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:text="@string/radio"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="@dimen/viewpager_tv_width_percent" />
+            android:layout_weight="1" />
 
-        <ImageView
-            android:id="@+id/radio_bg"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:scaleType="fitXY"
-            android:src="@drawable/body_bg"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent" />
+        <com.launcher.zy_ui16.view.ImageViewTouch
+            android:id="@+id/iv_radio_pre"
+            android:layout_width="@dimen/music_iv_size"
+            android:layout_height="@dimen/music_iv_size"
+            android:onClick="onClick"
+            android:src="@drawable/sf_music_pre" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <Space
             android:layout_width="0dp"
             android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="@+id/radio_bg"
-            app:layout_constraintEnd_toEndOf="@+id/radio_bg"
-            app:layout_constraintStart_toStartOf="@+id/radio_bg"
-            app:layout_constraintTop_toTopOf="@+id/radio_bg">
+            android:layout_weight="1" />
 
+        <com.launcher.zy_ui16.view.ImageViewTouch
+            android:id="@+id/iv_radio_next"
+            android:layout_width="@dimen/music_iv_size"
+            android:layout_height="@dimen/music_iv_size"
+            android:onClick="onClick"
+            android:src="@drawable/sf_music_next" />
 
-            <TextView
-                android:id="@+id/tv_radio_am_fm"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/harmonyos_sans_sc_regular"
-                android:onClick="onClick"
-                android:text="FM"
-                android:textColor="@color/radio_color"
-                android:textSize="@dimen/radio_textsize"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.265" />
-
-            <TextView
-                android:id="@+id/tv_radio_freq"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/harmonyos_sans_sc_regular"
-                android:text="87.5"
-                android:textSize="@dimen/radio_freq_textsize"
-                android:textColor="@color/white"
-                app:layout_constraintBottom_toTopOf="@+id/tv_radio_freq_unit"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_radio_am_fm" />
-
-            <TextView
-                android:id="@+id/tv_radio_freq_unit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/harmonyos_sans_sc_regular"
-                android:onClick="onClick"
-                android:text="MHz"
-                android:textColor="@color/radio_color"
-                android:textSize="@dimen/radio_textsize"
-                app:layout_constraintBottom_toTopOf="@+id/radio_control_layout"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_radio_freq" />
-
-            <LinearLayout
-                android:id="@+id/radio_control_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="@dimen/radio_control_layout_vertical_bias">
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <com.launcher.zy_ui16.view.ImageViewTouch
-                    android:id="@+id/iv_radio_pre"
-                    android:layout_width="@dimen/music_iv_size"
-                    android:layout_height="@dimen/music_iv_size"
-                    android:onClick="onClick"
-                    android:src="@drawable/sf_music_pre" />
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <com.launcher.zy_ui16.view.ImageViewTouch
-                    android:id="@+id/iv_radio_next"
-                    android:layout_width="@dimen/music_iv_size"
-                    android:layout_height="@dimen/music_iv_size"
-                    android:onClick="onClick"
-                    android:src="@drawable/sf_music_next" />
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-            </LinearLayout>
-
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
 
     <!--date_time-->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <View
         android:id="@+id/date_time_iv"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
-        app:layout_constraintEnd_toStartOf="@+id/guide_right"
-        app:layout_constraintStart_toEndOf="@+id/radio_iv"
-        app:layout_constraintWidth_percent="@dimen/viewpager_title_width_percent">
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col4_end"
+        app:layout_constraintStart_toStartOf="@+id/col4_start"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:scaleType="fitXY"
-            android:src="@drawable/title_bg"
-            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/title_bg"
+        app:layout_constraintEnd_toEndOf="@+id/col4_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col4_start"
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        style="@style/marquee_text"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/date_time"
+        app:layout_constraintEnd_toEndOf="@+id/col4_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col4_start"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="@dimen/viewpager_title_tv_width_percent" />
 
-        <TextView
-            style="@style/marquee_text"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:text="@string/date_time"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHeight_percent="@dimen/viewpager_title_height_percent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="@dimen/viewpager_tv_width_percent" />
+    <ImageView
+        android:id="@+id/date_time_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/body_bg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col4_end"
+        app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent"
+        app:layout_constraintStart_toStartOf="@+id/col4_start" />
 
-        <ImageView
-            android:id="@+id/date_time_bg"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:scaleType="fitXY"
-            android:src="@drawable/body_bg"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHeight_percent="@dimen/viewpager_item_height_percent" />
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/harmonyos_sans_sc_bold"
+        android:format12Hour="dd"
+        android:format24Hour="dd"
+        android:textColor="@color/white"
+        android:textSize="@dimen/dial_textsize"
+        app:layout_constraintBottom_toBottomOf="@+id/date_time_bg"
+        app:layout_constraintStart_toStartOf="@+id/c4_inner_start"
+        app:layout_constraintTop_toTopOf="@+id/date_time_bg" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="@+id/date_time_bg"
-            app:layout_constraintEnd_toEndOf="@+id/date_time_bg"
-            app:layout_constraintStart_toStartOf="@+id/date_time_bg"
-            app:layout_constraintTop_toTopOf="@+id/date_time_bg"
-            app:layout_constraintWidth_percent="0.8">
+    <TextClock
+        android:id="@+id/month_tc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/harmonyos_sans_sc_regular"
+        android:format12Hour="MMMM"
+        android:format24Hour="MMMM"
+        android:textColor="@color/white"
+        android:textSize="@dimen/date_tv_size"
+        app:layout_constraintBottom_toTopOf="@+id/year_tc"
+        app:layout_constraintEnd_toEndOf="@+id/c4_inner_end"
+        app:layout_constraintTop_toTopOf="@+id/date_time_bg"
+        app:layout_constraintVertical_chainStyle="packed" />
 
-            <TextClock
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/harmonyos_sans_sc_bold"
-                android:format12Hour="dd"
-                android:format24Hour="dd"
-                android:textColor="@color/white"
-                android:textSize="@dimen/dial_textsize"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-
-            <TextClock
-                android:id="@+id/month_tc"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/harmonyos_sans_sc_regular"
-                android:format12Hour="MMMM"
-                android:format24Hour="MMMM"
-                android:textColor="@color/white"
-                android:textSize="@dimen/date_tv_size"
-                app:layout_constraintBottom_toTopOf="@+id/year_tc"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextClock
-                android:id="@+id/year_tc"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/harmonyos_sans_sc_regular"
-                android:format12Hour="yyyy"
-                android:format24Hour="yyyy"
-                android:textColor="@color/white"
-                android:textSize="@dimen/date_tv_size"
-                app:layout_constraintBottom_toTopOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/month_tc" />
-
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextClock
+        android:id="@+id/year_tc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/harmonyos_sans_sc_regular"
+        android:format12Hour="yyyy"
+        android:format24Hour="yyyy"
+        android:textColor="@color/white"
+        android:textSize="@dimen/date_tv_size"
+        app:layout_constraintBottom_toBottomOf="@+id/date_time_bg"
+        app:layout_constraintEnd_toEndOf="@+id/c4_inner_end"
+        app:layout_constraintTop_toBottomOf="@+id/month_tc" />
 </androidx.constraintlayout.widget.ConstraintLayout>

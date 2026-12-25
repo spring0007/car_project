@@ -61,7 +61,7 @@
     <!--        app:layout_constraintBottom_toBottomOf="parent"/>-->
     <!--</androidx.constraintlayout.widget.ConstraintLayout>-->
 
-    <androidx.viewpager2.widget.ViewPager2
+    <com.launcher.zy_ui16.view.ScaleAlphaPager
         android:id="@+id/viewpager"
         android:layout_width="0dp"
         android:layout_height="0dp"
