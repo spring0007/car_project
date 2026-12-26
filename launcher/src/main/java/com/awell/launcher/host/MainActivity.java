@@ -59,6 +59,10 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private Handler mainHandle;
     private static boolean isFirstBoot = true;
     private static volatile PluginInfo sLastInfo = null;
+    // 当前已成功启动的插件 Activity（进程级），用于判断主题切换：
+    // 目标插件与当前运行的不同 -> 启动时带 CLEAR_TASK 销毁旧主题实例，让新主题重新走 onCreate 下发配置
+    //private static String sActivePluginPkg = null;
+    private static String sActivePluginClazz = null;
     private PluginInfo info;
     // 进程级重试计数: 实例重建(onDestroy->onCreate)不再清零, 否则重试上限形同虚设
     private static int retryCount = 0;
@@ -159,8 +163,15 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 }
 
                 // 禁止添加 putExtra("boot", ...): 定制版 replugin-host-lib 对 boot=true 的 Intent 直接 return false 拒启, 会被误判为启动失败并耗尽重试; 全工程无读取方
-                if (clearTask && !"mt6755".equals(Build.HARDWARE)) {
-                    // 仅真正(重)安装后才清空旧任务: 保证加载的是本次安装的新插件
+                // 除刚(重)装完成外，目标插件与当前运行的插件不同也要清空旧任务：
+                // 否则旧主题 singleTask 实例会留在任务栈底部，切回时走 onNewIntent 不走 onCreate，
+                // 主题配置不会重新下发（IconCache themeMode/抽屉布局残留），且其被 showApps 隐藏的 View 无法恢复导致白屏
+                boolean switchingPlugin = sActivePluginClazz != null && !clazz.equals(sActivePluginClazz);
+                if ((clearTask || switchingPlugin) && !"mt6755".equals(Build.HARDWARE)) {
+                    // 仅真正(重)安装后或切换主题插件时才清空旧任务: 保证加载的是本次安装的新插件/新主题
+                    LogUtil.i("realStartPlugin: clearTask=true (clearTask=" + clearTask
+                            + ", switchingPlugin=" + switchingPlugin
+                            + ", active=" + sActivePluginClazz + ")");
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 }
                 RePlugin.startActivity(MainActivity.this, intent);
@@ -220,6 +231,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
         runOnUiThread(() -> {
             LogUtil.w("fallbackToInternalLauncher: starting internal Launcher");
             sLastInfo = null;
+            //sActivePluginPkg = null;
+            sActivePluginClazz = null;
             startInternalLauncher();
             isInstalling.set(false); // 释放锁，允许后续重置
         });
@@ -761,6 +774,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 retryCount = 0;
                 isFirstBoot = false;
                 isInstalling.set(false);
+                // 记录当前运行的主题插件，供下次启动判断是否需要 CLEAR_TASK
+                //sActivePluginPkg = plugin;
+                sActivePluginClazz = activity;
                 getSharedPreferences(SP_NAME, MODE_PRIVATE)
                         .edit().putBoolean(KEY_FIRST_BOOT, false).apply();
                 lastFailedPlugin="";

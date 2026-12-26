@@ -2,6 +2,7 @@ package com.awell.control
 
 import AnimationHandler
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -18,6 +19,7 @@ import com.awell.launcher2.PluginIconManager
 import com.awell.ui.AppsCustomizeIndicatorPanel
 import com.awell.utils.LogUtil
 import java.lang.ref.WeakReference
+import java.util.IdentityHashMap
 
 @SuppressLint("StaticFieldLeak")
 object AppsCustomizeControl {
@@ -28,7 +30,8 @@ object AppsCustomizeControl {
 
     private var currentViewGroup: WeakReference<ViewGroup>? = null
 
-    private var originalViewsVisibility = mutableMapOf<Int, Int>()
+
+    private val hiddenViewGroups = IdentityHashMap<ViewGroup, IdentityHashMap<View, Int>>()
 
     private val animationHandle = AnimationHandler()
 
@@ -73,6 +76,10 @@ object AppsCustomizeControl {
 
 
     fun setPluginThemeMode(config: AppsCustomizeConfig) {
+        // 主题切换/插件重建时，先清理上一个插件遗留的抽屉挂载与隐藏状态：
+        // 旧插件 Activity 可能仍留在任务栈中（singleTask 复用、不走 onCreate），
+        // 若已对其 contentView 执行过 showApps 隐藏而没恢复，切回该主题时会白屏。
+        cleanupBeforeThemeChange()
 
         //PluginIconManager.reset()
         // 设置 Plugin 配置
@@ -90,7 +97,36 @@ object AppsCustomizeControl {
         LogUtil.d("setPluginThemeMode: mAllIsShowing=${mAllIsShowing} config=${config.toString()}, attributes reset immediately")
     }
 
+    /**
+     * 主题切换前强制摘掉共享的抽屉 View 并恢复所有被隐藏的插件内容 View，
+     * 保证旧插件即使不经过 hideApps（抽屉打开时直接切主题）也不会白屏。
+     */
+    private fun cleanupBeforeThemeChange() {
+        val tabHostAttached = mAppsCustomizeTabHost?.parent != null
+        if (tabHostAttached || hiddenViewGroups.isNotEmpty()) {
+            LogUtil.d("cleanupBeforeThemeChange: tabHostAttached=$tabHostAttached, hiddenGroups=${hiddenViewGroups.size}")
+            removeFromParent()
+            restoreAllHiddenViews()
+            currentViewGroup = null
+        }
+        mAllIsShowing = false
+    }
+
     fun setActivity(context: Context?) {
+        if (context == null) {
+            // 旧插件实例 onDestroy 可能晚于新插件 onCreate 执行，
+            // 不能把新插件刚设置的 Activity 引用清掉
+            val current = mAppsCustomizeContent?.getUiActivity()
+            if (current != null) {
+                val destroyed = current is Activity && (current.isFinishing || current.isDestroyed)
+                if (!destroyed) {
+                    LogUtil.d("setActivity(null): ignore, current activity is still alive")
+                    return
+                }
+            }
+            mAppsCustomizeContent?.setActivity(null)
+            return
+        }
         mAppsCustomizeContent?.setActivity(context)
     }
 
@@ -128,19 +164,22 @@ object AppsCustomizeControl {
         // 兜底检查 canbus 显示开关(persist.sys.awell.canbus.display):
         LauncherApplication.checkCanBusDisplayChanged(mAppContext)
 
-        // 仅当抽屉 View 确实还挂在父容器时才视为「已显示」并早退；
-        // 若标志因插件切换而残留为 true、但 View 已分离，则继续重新挂载，避免抽屉打不开
-        if (mAllIsShowing && mAppsCustomizeTabHost?.parent != null) {
+        // 仅当抽屉 View 确实还挂在同一个父容器上时才视为「已显示」并早退；
+        // 若标志因插件切换而残留为 true、但 View 已分离或已属于别的插件，则继续重新挂载
+        if (mAllIsShowing && mAppsCustomizeTabHost?.parent != null && currentViewGroup?.get() === viewGroup) {
                 LogUtil.e( "showApps: huang already show all apps=>")
             return
         }
-        currentViewGroup = WeakReference(viewGroup)
-        saveActivityState(viewGroup)
 
-        // 隐藏所有内容视图
+        // 先摘掉共享抽屉并恢复上一个 owner 的隐藏内容，避免旧插件内容永久 GONE
+        removeFromParent()
+        restoreAllHiddenViews()
+
+        currentViewGroup = WeakReference(viewGroup)
+
+        // 隐藏当前插件内容视图（按 ViewGroup 记录原始可见性）
         hideAllContentViews(viewGroup)
 
-        removeFromParent()
         mAppsCustomizeContent?.forceRefreshBeforeShow()
 
         viewGroup.addView(
@@ -157,13 +196,15 @@ object AppsCustomizeControl {
     }
 
     private fun hideAllContentViews(viewGroup: ViewGroup) {
-        val contentView = viewGroup
-        for (i in 0 until contentView.childCount) {
-            val child = contentView.getChildAt(i)
+        val saved = IdentityHashMap<View, Int>()
+        for (i in 0 until viewGroup.childCount) {
+            val child = viewGroup.getChildAt(i)
             if (child != mAppsCustomizeTabHost) {
+                saved[child] = child.visibility
                 child.visibility = View.GONE
             }
         }
+        hiddenViewGroups[viewGroup] = saved
     }
 
     /**
@@ -186,47 +227,34 @@ object AppsCustomizeControl {
     }
 
     /**
-     * 在显示全部app列表时需要隐藏当前Activity的全部子view，否则会显示在全部app列表后面
-     *
+     * 恢复所有被 showApps 隐藏过的 ViewGroup 的子 View 可见性。
+     * 不再只依赖 currentViewGroup（切主题后它可能已被新插件覆盖）。
      */
-    private fun saveActivityState(viewGroup: ViewGroup) {
-        // 保存视图可见性状态
-        val contentView = viewGroup
-        for (i in 0 until contentView.childCount) {
-            val child = contentView.getChildAt(i)
-            if (child != mAppsCustomizeTabHost) {
-                originalViewsVisibility[child.id] = child.visibility
-            }
-        }
-    }
-
-    /**
-     * 隐藏全部app时显示当前Activity的子view
-     */
-    private fun restoreActivityState() {
-        currentViewGroup?.get()?.let { viewGroup ->
-
-            // 恢复视图可见性
-            val contentView = viewGroup
-            for (i in 0 until contentView.childCount) {
-                val child = contentView.getChildAt(i)
-                if (child != mAppsCustomizeTabHost) {
-                    originalViewsVisibility[child.id]?.let { visibility ->
-                        child.visibility = visibility
-                    }
+    private fun restoreAllHiddenViews() {
+        if (hiddenViewGroups.isEmpty()) return
+        val iterator = hiddenViewGroups.entries.iterator()
+        while (iterator.hasNext()) {
+            val entry = iterator.next()
+            val viewGroup = entry.key
+            val saved = entry.value
+            for ((child, visibility) in saved) {
+                // 仅当 child 仍属于原 ViewGroup 时恢复，避免布局已重建时误改
+                if (child.parent === viewGroup) {
+                    child.visibility = visibility
                 }
             }
-            originalViewsVisibility.clear()
+            iterator.remove()
         }
     }
 
     fun hideApps() {
         LogUtil.d("hideApps: mAllIsShowing=$mAllIsShowing")
-        
+
         // 无论 mAllIsShowing 是什么状态，都尝试清理
         // 这样可以确保在 plugin 切换时能够正确清理
         removeFromParent()
-        restoreActivityState()
+        restoreAllHiddenViews()
+        currentViewGroup = null
 
         LogUtil.d("hideApps: apps hidden successfully")
     }
