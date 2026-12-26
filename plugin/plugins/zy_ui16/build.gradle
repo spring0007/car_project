@@ -64,13 +64,12 @@ if (isPlugin) {
 }
 
 dependencies {
-    // RePlugin 插件运行库(打包进插件)
     implementation(libs.replugin.plugin.lib)
+    // 仅编译期需要 ContextCompat,运行期由宿主提供;不能用 implementation(libs.androidx.core) 1.20.0(KMP 产物,AGP 7.4.2 无法消歧)
+    compileOnly libs.appcompat
 
-    // 编译期依赖,不打包进插件,运行时由宿主提供
     compileOnly project(path: ':app')
     compileOnly project(path: ':AwellLibrary')
-    // 通过 okhttp3-integration 传递引入 Glide,供 MusicWidget 编译用
     compileOnly(libs.okhttp3.integration) {
         exclude group: 'androidx.core', module: 'core'
         exclude group: 'androidx.interpolator', module: 'interpolator'
@@ -90,7 +89,7 @@ dependencies {
 if (isPlugin) {
     repluginPluginConfig {
         //插件名
-        pluginName = "plugin_zy_ui16"
+        pluginName = "plugin_zy16"
         //使用根项目中定义的宿主app包名
         hostApplicationId = rootProject.ext.hostApplicationId
         //使用根项目中定义的宿主app启动activity

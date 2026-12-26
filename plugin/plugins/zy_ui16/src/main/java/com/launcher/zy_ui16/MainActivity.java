@@ -2,8 +2,12 @@ package com.launcher.zy_ui16;
 
 import static com.awell.utils.Utils.startWallpaper;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
@@ -12,6 +16,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
+import android.os.Message;
 import android.os.SystemProperties;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -22,6 +27,7 @@ import android.view.ViewConfiguration;
 import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 import android.widget.TextView;
+import androidx.core.content.ContextCompat;
 
 import com.awell.control.AppsCustomizeConfig;
 import com.awell.control.AppsCustomizeControl;
@@ -30,6 +36,7 @@ import com.awell.launcher2.IconCache;
 import com.awell.library.AwellTool;
 import com.awell.library.util.ClickUtils;
 import com.awell.library.util.PageData;
+import com.awell.utils.CommonData;
 import com.awell.utils.LogUtil;
 import com.launcher.zy_ui16.view.MusicWidget;
 import com.launcher.zy_ui16.databinding.ActivityMainBinding;
@@ -48,6 +55,11 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private MusicWidget musicWidget;
     private AwellMediaControl mediaControl;
     private View pageOneView;
+	private final int MSG_UPDATE_SPEED = 1;
+    private final int MSG_CLEAR_SPEED = 2;
+    private boolean accRecor;
+    private final int SPEEDHOME = 20;
+    private static final String BTSTATUS = "awell_bt_status";
 
     /**
      * 首帧 inflate 之前,在后台线程预热页面用到的字体与 drawable:
@@ -96,7 +108,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        preloadResourcesAsync();
+        //preloadResourcesAsync();
         binding = ActivityMainBinding.inflate(getLayoutInflater());
 
         setContentView(binding.getRoot());
@@ -108,16 +120,21 @@ public class MainActivity extends Activity implements View.OnClickListener {
         mediaControl.bindDataService(this);
         mediaControl.setUpdateMusicView(mediaImpl);
 
+		initReceiver();
         setUpViewPager();
+ 		if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            handler.removeMessages(SPEEDHOME);
+            handler.sendEmptyMessageDelayed(SPEEDHOME, 1000);
+        }
         AppsCustomizeControl.INSTANCE.setActivity(this);
 		AppsCustomizeControl.INSTANCE.setPluginThemeMode(
                 new AppsCustomizeConfig.Builder()
-                .setIconSize(getResources().getDimensionPixelSize(R.dimen.app_icon_size))
-                .setIconTextPadding(getResources().getDimensionPixelSize(R.dimen.text_padding))
                 .setThemeMode(0xff)
                 .setRefresh(false)
 		        //.setCellHeightDp(getResources().getDimensionPixelSize(R.dimen.cell_height))
                         .setColumnCount(5)
+                        .setIconSize(getResources().getDimensionPixelSize(R.dimen.app_icon_size))
+                .setIconTextPadding(getResources().getDimensionPixelSize(R.dimen.text_padding))
                 .setIconMap(IconManager.getPackageIconMap())
                 .setPluginPackageName("com.launcher.zy_ui16")
                 .setAutoHeightGap(true)
@@ -126,8 +143,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 .setIconSizeSame(true)
                         .setIndicatorPanel(4)
                 //.setPluginOtherBgName("ic_other_app3")
-                .build()
-        );
+                .build());
     }
 
     public void setMusicWidget(MusicWidget musicWidget) {
@@ -155,14 +171,86 @@ public class MainActivity extends Activity implements View.OnClickListener {
         }
     }
 
+
+    private void initReceiver() {
+        IntentFilter filter = new IntentFilter();
+
+        filter.addAction(CommonData.BROADCAST_LAMP_SWITCH);
+        filter.addAction(CommonData.ACTION_ACC_ON);
+        filter.addAction(CommonData.ACTION_ACC_OFF);
+        filter.addAction(CommonData.ACTION_ZLINK);
+        filter.addAction(CommonData.ACTION_SHOW_ALL_APP);
+        filter.addAction(CommonData.BROADCAST_MEDIA_EXIT);
+        filter.addAction(CommonData.ACTION_SPEED_UNIT_CHANGE);
+        filter.addAction(CommonData.ACTION_TOP_SESSION_CHANGE);
+        filter.addAction(Intent.ACTION_TIME_CHANGED);
+        filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
+        filter.addAction(Intent.ACTION_TIME_TICK);
+        filter.addAction(Intent.ACTION_DATE_CHANGED);
+        registerReceiver(mainReceiver, filter, RECEIVER_EXPORTED);
+//        updateTime();
+    }
+	
+	 private BroadcastReceiver mainReceiver = new BroadcastReceiver() {
+        String SYSTEM_REASON = "reason";
+        String SYSTEM_HOME_KEY = "homekey";
+
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            String action = intent.getAction();
+            Log.i(TAG, "mainReceiver:" + action);
+            switch (action) {
+                case CommonData.BROADCAST_LAMP_SWITCH:
+//                    if (intent.getIntExtra("lamplet_state", 0) == 1)
+//                        ivLampSwitchBg.setImageResource(com.awell.launcher.library.R.drawable.open);
+//                    else ivLampSwitchBg.setImageResource(com.awell.launcher.library.R.drawable.off);
+                    break;
+                case CommonData.ACTION_ACC_ON:
+//                    if (ivLampSwitchBg != null)
+//                        ivLampSwitchBg.postDelayed(() -> accRecor = false, 8 * 1000);
+                    break;
+                case CommonData.ACTION_ACC_OFF:
+                    accRecor = true;
+                    break;
+                case CommonData.BROADCAST_MEDIA_EXIT:
+                    String packge = intent.getStringExtra("package");
+                    if (packge != null && (packge.equals("cn.kuwo.kwmusiccar") || packge.equals("exitAll"))) {
+
+                    }
+                    break;
+                case CommonData.ACTION_ZLINK:
+                    String zlinStatus = intent.getStringExtra("status");
+                    String phoneMode = intent.getStringExtra("phoneMode");
+                    Log.d(TAG, "zlinStatus:" + zlinStatus);
+                    if (zlinStatus == null) {
+                        return;
+                    }
+                    //musicWidget.getCarPlayData(zlinStatus, phoneMode);
+                    break;
+                case CommonData.ACTION_SHOW_ALL_APP:
+                    Log.d(TAG, "mainReceiver:" + intent.getAction());
+                    AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
+                    break;
+                case CommonData.ACTION_TOP_SESSION_CHANGE:
+                    String sessionTopPkg = intent.getStringExtra(CommonData.EXTRA_TOP_PACKAGE);
+                    //handleMediaPlaybackResult(sessionTopPkg, "start", 3, 4);
+                    Log.d(TAG, "88888-top_session_package_change:" + sessionTopPkg);
+                    break;
+                case Intent.ACTION_TIME_CHANGED:
+                    // 用户手动更改了时间
+                case Intent.ACTION_TIMEZONE_CHANGED:
+                    // 时区发生了变化
+                case Intent.ACTION_DATE_CHANGED:
+                    // 日期发生了变化
+                case Intent.ACTION_TIME_TICK:
+                    //系统时间变化
+                    break;
+            }
+        }
+    };
+	
     public void setPageOneView(View view) {
         this.pageOneView = view;
-    }
-
-    public void clearPageOneView(View view) {
-        if (this.pageOneView == view) {
-            this.pageOneView = null;
-        }
     }
 
     private void setUpViewPager() {
@@ -203,9 +291,6 @@ public class MainActivity extends Activity implements View.OnClickListener {
         }
     }
 
-
-
-
     private void initLongTouch() {
         handler = new Handler(Looper.getMainLooper());
         viewConfiguration = ViewConfiguration.get(this);
@@ -226,11 +311,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        AppsCustomizeControl.INSTANCE.setActivity(null);
+        unregisterReceiver(mainReceiver);
         AppsCustomizeControl.INSTANCE.hideApps();
+        AppsCustomizeControl.INSTANCE.setActivity(null);
         if (mediaControl != null) {
-            mediaControl.setUpdateMusicView(null);
             mediaControl.unBindDataService(this);
+            mediaControl.setUpdateMusicView(null);
+
         }
         pageOneView = null;
         musicWidget = null;

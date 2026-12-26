@@ -249,8 +249,15 @@ public class MainActivityUI8 extends Activity implements View.OnClickListener {
     protected void onDestroy() {
         super.onDestroy();
         unregisterReceiver(mainReceiver);
-        mediaControl.unBindDataService(this);
+        try {
+            mediaControl.unBindDataService(this);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
         AppsCustomizeControl.INSTANCE.hideApps();
+        AppsCustomizeControl.INSTANCE.setActivity(null);
+
+
     }
 
 
