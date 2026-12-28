@@ -178,6 +178,7 @@ public class IconCache {
             , "com.awell.weather"
             , "com.ss.android.ugc.aweme"
             , "com.luna.music.car"
+            , "com.awell.carupdate"
     };
     public static final Set<String> HOME_PACKAGE_SET =
             Collections.unmodifiableSet(new HashSet<>(Arrays.asList(mHomePackageName_lehang)));

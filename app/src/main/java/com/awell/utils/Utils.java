@@ -693,7 +693,7 @@ public class Utils {
     public static void setThemes(Context context, int defaultTheme, int theme){
         if(SystemProperties.getInt("persist.sys.awell.themeUI", defaultTheme) != theme) {
             SystemProperties.set("persist.sys.awell.themeUI", String.valueOf(theme));
-            LogUtil.w("setThemes: " + theme);
+            LogUtil.i("setThemes: " + theme);
             Intent intent = new Intent("com.awell.launcher.action.THEME_CHANGED");
             intent.putExtra("theme", theme);
             context.sendBroadcast(intent, "com.awell.launcher.permission.THEME_CHANGED");

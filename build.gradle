@@ -107,7 +107,7 @@ task assembleAllRelease {
 // 所有插件模块共享的 Glide annotationProcessor 配置
 // 排除不含 Glide 注解的模块（AwellLibrary、launcher host 等）
 subprojects { subproject ->
-    if (subproject.name in ['AwellLibrary', 'launcher', 'app']) return
+    if (subproject.name in ['AwellLibrary', "AwellSplitWindow" ,'launcher', 'app']) return
     plugins.whenPluginAdded { plugin ->
         if (plugin.class.name == 'com.android.build.gradle.LibraryPlugin' ||
             plugin.class.name == 'com.android.build.gradle.AppPlugin' ||
