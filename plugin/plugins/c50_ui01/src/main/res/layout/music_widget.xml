@@ -157,7 +157,7 @@
             app:layout_constraintVertical_bias="0.94"
             >
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
                 android:id="@+id/music_widget_pre"
                 android:layout_width="@dimen/music_iv_size"
                 android:layout_height="@dimen/music_iv_size"
@@ -170,7 +170,7 @@
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
                 android:id="@+id/music_widget_play"
                 android:layout_width="@dimen/music_iv_play_size"
                 android:layout_height="@dimen/music_iv_play_size"
@@ -183,7 +183,7 @@
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
                 android:id="@+id/music_widget_next"
                 android:layout_width="@dimen/music_iv_size"
                 android:layout_height="@dimen/music_iv_size"

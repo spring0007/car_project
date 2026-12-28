@@ -310,7 +310,7 @@
         app:layout_constraintStart_toEndOf="@+id/guideline_left"
         app:layout_constraintTop_toBottomOf="@+id/guideline_bottom1">
 
-        <ImageView
+        <com.launcher.ui02.view.ImageViewTouch
             android:id="@+id/host_nav_iv"
             android:layout_width="@dimen/host_icon_size"
             android:layout_height="@dimen/host_icon_size"
@@ -336,7 +336,7 @@
             app:layout_constraintTop_toBottomOf="@+id/host_nav_iv"
             app:layout_constraintWidth_percent="@dimen/host_tv_width_percent" />
 
-        <ImageView
+        <com.launcher.ui02.view.ImageViewTouch
             android:id="@+id/host_radio_iv"
             android:layout_width="@dimen/host_icon_size"
             android:layout_height="@dimen/host_icon_size"
@@ -361,7 +361,7 @@
             app:layout_constraintTop_toBottomOf="@+id/host_radio_iv"
             app:layout_constraintWidth_percent="@dimen/host_tv_width_percent" />
 
-        <ImageView
+        <com.launcher.ui02.view.ImageViewTouch
             android:id="@+id/host_phone_iv"
             android:layout_width="@dimen/host_icon_size"
             android:layout_height="@dimen/host_icon_size"
@@ -387,7 +387,7 @@
             app:layout_constraintWidth_percent="@dimen/host_tv_width_percent" />
 
 
-        <ImageView
+        <com.launcher.ui02.view.ImageViewTouch
             android:id="@+id/host_brower_iv"
             android:layout_width="@dimen/host_icon_size"
             android:layout_height="@dimen/host_icon_size"
@@ -412,7 +412,7 @@
             app:layout_constraintTop_toBottomOf="@+id/host_brower_iv"
             app:layout_constraintWidth_percent="@dimen/host_tv_width_percent" />
 
-        <ImageView
+        <com.launcher.ui02.view.ImageViewTouch
             android:id="@+id/host_music_iv"
             android:layout_width="@dimen/host_icon_size"
             android:layout_height="@dimen/host_icon_size"
@@ -437,7 +437,7 @@
             app:layout_constraintTop_toBottomOf="@+id/host_music_iv"
             app:layout_constraintWidth_percent="@dimen/host_tv_width_percent" />
 
-        <ImageView
+        <com.launcher.ui02.view.ImageViewTouch
             android:id="@+id/host_setting_iv"
             android:layout_width="@dimen/host_icon_size"
             android:layout_height="@dimen/host_icon_size"
@@ -463,7 +463,7 @@
             app:layout_constraintWidth_percent="@dimen/host_tv_width_percent" />
 
 
-        <ImageView
+        <com.launcher.ui02.view.ImageViewTouch
             android:id="@+id/host_app_iv"
             android:layout_width="@dimen/host_icon_size"
             android:layout_height="@dimen/host_icon_size"

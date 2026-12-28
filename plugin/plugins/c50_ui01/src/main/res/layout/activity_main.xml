@@ -322,7 +322,8 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_chainStyle="spread">
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
+                android:id="@+id/iv_apps_nav"
                 android:layout_width="@dimen/app_icon_width"
                 android:layout_height="@dimen/app_icon_height"
                 android:src="@drawable/navigation_app" />
@@ -346,7 +347,8 @@
             app:layout_constraintStart_toEndOf="@+id/item_apps_nav"
             app:layout_constraintTop_toTopOf="@+id/item_apps_nav">
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
+                android:id="@+id/iv_apps_music"
                 android:layout_width="@dimen/app_icon_width"
                 android:layout_height="@dimen/app_icon_height"
                 android:src="@drawable/music_app" />
@@ -370,7 +372,8 @@
             app:layout_constraintStart_toEndOf="@+id/item_apps_music"
             app:layout_constraintTop_toTopOf="@+id/item_apps_nav">
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
+                android:id="@+id/iv_apps_phone"
                 android:layout_width="@dimen/app_icon_width"
                 android:layout_height="@dimen/app_icon_height"
                 android:src="@drawable/phone_app" />
@@ -395,7 +398,8 @@
             app:layout_constraintStart_toStartOf="@+id/item_apps_nav"
             app:layout_constraintTop_toBottomOf="@+id/item_apps_nav">
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
+                android:id="@+id/iv_apps_carinfo"
                 android:layout_width="@dimen/app_icon_width"
                 android:layout_height="@dimen/app_icon_height"
                 android:src="@drawable/carinfo_app" />
@@ -419,7 +423,8 @@
             app:layout_constraintStart_toStartOf="@+id/item_apps_music"
             app:layout_constraintTop_toTopOf="@+id/item_apps_carinfo">
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
+                android:id="@+id/iv_apps_setting"
                 android:layout_width="@dimen/app_icon_width"
                 android:layout_height="@dimen/app_icon_height"
                 android:src="@drawable/settings_app" />
@@ -443,7 +448,8 @@
             app:layout_constraintStart_toStartOf="@+id/item_apps_phone"
             app:layout_constraintTop_toTopOf="@+id/item_apps_carinfo">
 
-            <ImageView
+            <com.launcher.ui01.utils.ImageViewTouch
+                android:id="@+id/iv_apps_apps"
                 android:layout_width="@dimen/app_icon_width"
                 android:layout_height="@dimen/app_icon_height"
                 android:src="@drawable/all_apps" />

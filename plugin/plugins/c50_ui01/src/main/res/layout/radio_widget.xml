@@ -137,7 +137,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintWidth_percent="0.43">
 
-        <ImageView
+        <com.launcher.ui01.utils.ImageViewTouch
             android:id="@+id/iv_radio_pre"
             android:layout_width="@dimen/iv_radio_size"
             android:layout_height="@dimen/iv_radio_size"
@@ -151,7 +151,7 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <ImageView
+        <com.launcher.ui01.utils.ImageViewTouch
             android:id="@+id/iv_radio_next"
             android:layout_width="@dimen/iv_radio_size"
             android:layout_height="@dimen/iv_radio_size"

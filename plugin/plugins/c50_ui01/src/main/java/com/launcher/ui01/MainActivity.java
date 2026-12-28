@@ -90,6 +90,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         mediaControl.refreshCurrentMediaState();
 
         setContentView(binding.getRoot());
+        initAppsCustomize();
         initLongTouch();
         initReceiver();
 		initLocationListener();
@@ -129,7 +130,16 @@ public class MainActivity extends Activity implements View.OnClickListener {
 
         binding.getRoot().postDelayed(this::checkAndRequestPermission, 50);
     }
-	
+
+    private void initAppsCustomize() {
+        binding.ivAppsNav.setOnClickListener(v -> binding.itemAppsNav.performClick());
+        binding.ivAppsMusic.setOnClickListener(v -> binding.itemAppsMusic.performClick());
+        binding.ivAppsPhone.setOnClickListener(v -> binding.itemAppsPhone.performClick());
+        binding.ivAppsCarinfo.setOnClickListener(v -> binding.itemAppsCarinfo.performClick());
+        binding.ivAppsSetting.setOnClickListener(v -> binding.itemAppsSetting.performClick());
+        binding.ivAppsApps.setOnClickListener(v -> binding.itemAppsApps.performClick());
+    }
+
 
     private void initLocationListener() {
         mLocationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
