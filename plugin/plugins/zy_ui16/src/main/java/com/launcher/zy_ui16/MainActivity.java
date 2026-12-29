@@ -61,54 +61,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private final int SPEEDHOME = 20;
     private static final String BTSTATUS = "awell_bt_status";
 
-    /**
-     * 首帧 inflate 之前,在后台线程预热页面用到的字体与 drawable:
-     * Typeface / Resources 的缓存是线程安全的,预热结果进缓存后,
-     * 主线程首帧 inflate 时直接命中,避免首次从插件 APK 加载/解码卡住 onLayout。
-     */
-    private void preloadResourcesAsync() {
-        final Resources res = getResources();
-        final Resources.Theme theme = getTheme();
-        new Thread(() -> {
-            Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
-            int[] fontIds = {
-                    R.font.harmonyos_sans_sc_regular,
-                    R.font.harmonyos_sans_sc_bold,
-                    R.font.harmonyos_sans_sc_medium,
-                    R.font.harmonyos_sans_sc_light
-            };
-            for (int id : fontIds) {
-                try {
-                    res.getFont(id);
-                } catch (Throwable e) {
-                    Log.w(TAG, "preload font failed id=" + id, e);
-                }
-            }
-            int[] drawableIds = {
-                    R.drawable.logo_, R.drawable.bottom_bg, R.drawable.host_app,
-                    R.drawable.host_app_d, R.drawable.host_app_red,
-                    R.drawable.title_bg, R.drawable.title_bg_d, R.drawable.title_bg_red,
-                    R.drawable.body_bg, R.drawable.body_bg_d, R.drawable.body_bg_red,
-                    R.drawable.navigation_bg, R.drawable.video_bg, R.drawable.gallery_bg,
-                    R.drawable.chrome_bg, R.drawable.play_store_bg, R.drawable.screen_saver_bg,
-                    R.drawable.setting_bg, R.drawable.eq_bg, R.drawable.manual_bg,
-                    R.drawable.ablum_bg, R.drawable.sf_music_pre, R.drawable.sf_music_next,
-                    R.drawable.sf_music_bofang, R.drawable.sf_music_zanting
-            };
-            for (int id : drawableIds) {
-                try {
-                    res.getDrawable(id, theme);
-                } catch (Throwable e) {
-                    Log.w(TAG, "preload drawable failed id=" + id, e);
-                }
-            }
-        }, "zy_ui16-preload").start();
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        //preloadResourcesAsync();
         binding = ActivityMainBinding.inflate(getLayoutInflater());
 
         setContentView(binding.getRoot());

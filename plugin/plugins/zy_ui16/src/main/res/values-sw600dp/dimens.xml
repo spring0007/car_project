@@ -3,8 +3,6 @@
 
     <dimen name="app_icon_size">81dp</dimen>
     <dimen name="text_padding">40dp</dimen>
-    <dimen name="logo_width">186dp</dimen>
-    <dimen name="logo_height">33dp</dimen>
     <dimen name="title_tv_size">20dp</dimen>
     <dimen name="bottom_tv_size">24sp</dimen>
     <dimen name="bottom_tv_padding">24dp</dimen>
