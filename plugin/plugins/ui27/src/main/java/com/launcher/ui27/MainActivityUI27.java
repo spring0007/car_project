@@ -44,7 +44,7 @@ public class MainActivityUI27 extends Activity implements View.OnClickListener {
         super.onCreate(savedInstanceState);
         binding = ActivityMainUi27Binding.inflate(getLayoutInflater());
 
-        Utils.setThemes(this, 0, 0);
+        Utils.setThemes(this, 4, 4);
 
         mediaControl = new AwellMediaControl();
         mediaControl.bindDataService(this);

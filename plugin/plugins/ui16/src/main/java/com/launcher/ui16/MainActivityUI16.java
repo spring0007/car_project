@@ -68,7 +68,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
         super.onCreate(savedInstanceState);
        // binding = ActivityMainUi11Binding.inflate(getLayoutInflater());
         binding = ActivityMainBinding.inflate(getLayoutInflater());
-        Utils.setThemes(this,0,0);
+        Utils.setThemes(this,4,4);
         LogUtil.setIsDebuggable();
 
 
