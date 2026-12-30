@@ -417,6 +417,15 @@ public class MainActivity extends Activity implements View.OnClickListener {
 //        findViewById(R.id.rl_content_view).setOnClickListener(v -> hidePopup());
         appInfoAdapter = new AppInofAdapter(this, showAppInfoList, showPopupI, addSelectAppCallback);
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+        int horizontalSpacing = getResources().getDimensionPixelSize(R.dimen.space_item_offset);
+        binding.rv.addItemDecoration(new RecyclerView.ItemDecoration() {
+            @Override
+            public void getItemOffsets(Rect outRect, View view, RecyclerView parent, RecyclerView.State state) {
+                //int position = parent.getChildAdapterPosition(view);
+                outRect.left = horizontalSpacing;
+                outRect.right = horizontalSpacing;
+            }
+        });
         binding.rv.setLayoutManager(linearLayoutManager);
         binding.rv.setAdapter(appInfoAdapter);
 
@@ -543,9 +552,10 @@ public class MainActivity extends Activity implements View.OnClickListener {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        AppsCustomizeControl.INSTANCE.setActivity(null);
+
         unregisterReceiver(mainReceiver);
         AppsCustomizeControl.INSTANCE.hideApps();
+        AppsCustomizeControl.INSTANCE.setActivity(null);
         if (mediaControl != null) {
             mediaControl.setUpdateMusicView(null);
         }
@@ -984,8 +994,5 @@ public class MainActivity extends Activity implements View.OnClickListener {
         }
         return false;
     }
-
-
-
 
 }

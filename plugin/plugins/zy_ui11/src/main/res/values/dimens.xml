@@ -29,5 +29,6 @@
     <dimen name="app_icon_tv_width">90dp</dimen>
     <dimen name="app_icon_tv_margin">10dp</dimen>
     <dimen name="app_icon_tv_size">20sp</dimen>
+    <dimen name="space_item_offset">6dp</dimen>
 
 </resources>

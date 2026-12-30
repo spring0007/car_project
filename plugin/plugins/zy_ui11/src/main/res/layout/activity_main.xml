@@ -258,8 +258,8 @@
         app:layout_constraintTop_toTopOf="@+id/app_card" >
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv"
-            android:paddingStart="28dp"
-            android:paddingEnd="28dp"
+            android:paddingStart="@dimen/space_item_offset"
+            android:paddingEnd="@dimen/space_item_offset"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="center"/>
