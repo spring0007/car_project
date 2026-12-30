@@ -21,7 +21,7 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Launcher2_awell"
-include ':app', ':AwellLibrary'
+include ':app', ':AwellLibrary',':AwellSplitWindow'
 include ':plugin:plugins:ui1'
 include ':plugin:plugins:ui1_zy'
 include ':plugin:plugins:ui1_zy_ui100' //zy ui100 海外白牌
@@ -44,6 +44,7 @@ include ':plugin:plugins:ui14'
 include ':plugin:plugins:ui15' //freeform
 include ':plugin:plugins:ui17' //freeform
 include ':plugin:plugins:ui16'
+include ':plugin:plugins:ui18' //new freeform
 include ':plugin:plugins:ui19'
 include ':plugin:plugins:ui20'
 include ':plugin:plugins:ui21'
@@ -80,4 +81,4 @@ include ':plugin:plugins:zy_ui13'
 include ':plugin:plugins:zy_ui14'
 include ':plugin:plugins:zy_ui15'
 include ':plugin:plugins:zy_ui16'
-include ':plugin:plugins:sy_ui01'
+include ':plugin:plugins:sy_ui01'//new freeform
