@@ -69,7 +69,6 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
        // binding = ActivityMainUi11Binding.inflate(getLayoutInflater());
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         Utils.setThemes(this,4,4);
-        LogUtil.setIsDebuggable();
 
 
         mediaControl = new AwellMediaControl();
@@ -106,6 +105,7 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
                 .setAutoWidthGap(true)
                 .setAutoHeightGap(true)
                 .setColumnCount(6)
+                .setCellHeightDp((int) getResources().getDimension(R.dimen.cell_height))
                 .setIconSize((int) getResources().getDimension(R.dimen.app_icon_size))
                 .setIconTextPadding((int) getResources().getDimension(R.dimen.app_icon_padding))
                 .build();
@@ -143,6 +143,12 @@ public class MainActivityUI16 extends Activity implements View.OnClickListener {
                 }
             }
         };
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        LogUtil.setIsDebuggable();
     }
 
     @Override

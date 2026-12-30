@@ -539,23 +539,19 @@ public class MainActivityUI4 extends Activity implements View.OnClickListener {
     protected void onDestroy() {
         super.onDestroy();
         unregisterReceiver(mainReceiver);
-        AppsCustomizeControl.INSTANCE.setActivity(null);
-        AppsCustomizeControl.INSTANCE.hideApps();
+
         if (handler != null) {
             handler.removeCallbacksAndMessages(null);
             handler = null;
         }
-
-        if (mediaControl != null) {
-            mediaControl.setUpdateMusicView(null);
-        }
-        cleanListener();
-
         try {
             mediaControl.unBindDataService(this);
         } catch (Exception e) {
             e.printStackTrace();
         }
+        cleanListener();
+        AppsCustomizeControl.INSTANCE.hideApps();
+        AppsCustomizeControl.INSTANCE.setActivity(null);
     }
 
     private void cleanListener() {

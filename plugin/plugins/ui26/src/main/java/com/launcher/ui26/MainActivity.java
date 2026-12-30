@@ -136,6 +136,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         contentView = binding.getRoot();
         setContentView(contentView);
 
+        Utils.setThemes(this,4,4);
         mediaControl = new AwellMediaControl();
         mediaControl.bindDataService(this);
         mediaControl.setUpdateMusicView(mediaImpl);
@@ -574,8 +575,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
     @Override
     protected void onDestroy() {
         dismissPopup();
-        AppsCustomizeControl.INSTANCE.setActivity(null);
         AppsCustomizeControl.INSTANCE.hideApps();
+        AppsCustomizeControl.INSTANCE.setActivity(null);
         if (receiversRegistered) {
             unregisterReceiver(mainReceiver);
             unregisterReceiver(packageReceiver);
