@@ -1,0 +1,13 @@
+<resources>
+    <string name="click_play_music">Название песни</string>
+    <string name="music_artist">Исполнитель</string>
+
+    <string name="navigation">Навигация</string>
+    <string name="phone">Телефон</string>
+    <string name="radio">Радио</string>
+    <string name="music">Музыка</string>
+    <string name="apps">Приложения</string>
+
+    <string name="apps_no_install">Приложение не установлено</string>
+    <string name="no_install_app">Не удалось запустить приложение</string>
+</resources>

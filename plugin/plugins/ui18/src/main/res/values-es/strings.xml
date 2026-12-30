@@ -1,0 +1,13 @@
+<resources>
+    <string name="click_play_music">Título de la canción</string>
+    <string name="music_artist">Artista</string>
+
+    <string name="navigation">Navegación</string>
+    <string name="phone">Teléfono</string>
+    <string name="radio">Radio</string>
+    <string name="music">Música</string>
+    <string name="apps">Aplicaciones</string>
+
+    <string name="apps_no_install">La app no está instalada</string>
+    <string name="no_install_app">No se puede iniciar la app</string>
+</resources>

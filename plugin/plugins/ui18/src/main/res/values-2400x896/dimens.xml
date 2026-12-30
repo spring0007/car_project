@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ 底部导航栏 ============ -->
+    <!-- 单个导航按钮宽度占底栏的百分比 -->
+    <item name="bottom_cell_width_percent" type="dimen" format="float">0.062</item>
+    <dimen name="bottom_nav_icon_width">66dp</dimen>
+    <dimen name="bottom_nav_icon_height">64dp</dimen>
+    <dimen name="bottom_nav_text_size">15sp</dimen>
+    <dimen name="bottom_nav_text_margin_top">8dp</dimen>
+
+    <!-- ============ 收音机卡片 ============ -->
+    <dimen name="radio_fm_text_size">19sp</dimen>
+    <dimen name="radio_freq_text_size">38sp</dimen>
+    <dimen name="radio_ctrl_icon_size">40dp</dimen>
+
+    <!-- ============ 音乐卡片 ============ -->
+    <dimen name="music_album_size">170dp</dimen>
+    <dimen name="music_title_text_size">14sp</dimen>
+    <dimen name="music_name_text_size">19sp</dimen>
+    <dimen name="music_artist_text_size">13sp</dimen>
+    <dimen name="music_play_width">63dp</dimen>
+    <dimen name="music_play_height">66dp</dimen>
+
+    <!-- ============ 全部应用弹窗 ============ -->
+    <dimen name="all_app_popup_width">640dp</dimen>
+    <dimen name="all_app_popup_margin">4dp</dimen>
+    <dimen name="app_item_width">72dp</dimen>
+    <dimen name="app_item_height">128dp</dimen>
+    <dimen name="app_item_margin_horizontal">16dp</dimen>
+    <dimen name="app_item_name_width">64dp</dimen>
+    <dimen name="app_item_name_margin_top">8dp</dimen>
+    <dimen name="app_item_name_text_size">16sp</dimen>
+    <dimen name="arrow_width">34dp</dimen>
+    <dimen name="arrow_height">34dp</dimen>
+</resources>
