@@ -1,7 +1,6 @@
 package com.launcher.sy_ui01.adapter;
 
 import android.content.Context;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,19 +28,27 @@ public class AppInofAdapter extends RecyclerView.Adapter<AppInofAdapter.ViewHold
     /** 与 MainActivity#createPlaceholder 约定的占位包名 */
     public static final String PLACEHOLDER_PACKAGE = "placeholder_mismatch";
 
+    /** 普通应用点击回调，实际启动（含分屏判断）由宿主 Activity 实现 */
+    public interface OnAppClickListener {
+        void onAppClick(String packageName);
+    }
+
     private final Context mContext;
     private final List<AppInfo> contentList = new ArrayList<>();
     private final ShowPopupI showPopupI;
     private final AddSelectAppCallback addSelectAppCallback;
+    private final OnAppClickListener onAppClickListener;
 
     public AppInofAdapter(Context context, List<AppInfo> contentList,
-                          ShowPopupI showPopupI, AddSelectAppCallback addSelectAppCallback) {
+                          ShowPopupI showPopupI, AddSelectAppCallback addSelectAppCallback,
+                          OnAppClickListener onAppClickListener) {
         this.mContext = context;
         if (contentList != null) {
             this.contentList.addAll(contentList);
         }
         this.showPopupI = showPopupI;
         this.addSelectAppCallback = addSelectAppCallback;
+        this.onAppClickListener = onAppClickListener;
     }
 
     public void setContentList(List<AppInfo> contentList) {
@@ -86,9 +93,8 @@ public class AppInofAdapter extends RecyclerView.Adapter<AppInofAdapter.ViewHold
         if (appInfo.package_name == null) {
             return;
         }
-        Intent intent = mContext.getPackageManager().getLaunchIntentForPackage(appInfo.package_name);
-        if (intent != null) {
-            mContext.startActivity(intent);
+        if (onAppClickListener != null) {
+            onAppClickListener.onAppClick(appInfo.package_name);
         }
     }
 

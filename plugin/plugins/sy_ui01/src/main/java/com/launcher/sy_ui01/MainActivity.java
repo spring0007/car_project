@@ -53,7 +53,11 @@ import com.awell.control.AwellMediaControl;
 import com.awell.library.AwellTool;
 import com.awell.library.util.LogUtil;
 import com.awell.library.util.WeatherHelper;
+import com.awell.splitwindow.SplitManager;
+import com.awell.splitwindow.splitswitcher.TransparentListener;
+import com.awell.splitwindow.splitwindow.SplitTextureView;
 import com.awell.utils.CommonData;
+import com.awell.utils.SpeedSimulator;
 import com.awell.utils.Utils;
 import com.launcher.sy_ui01.utils.IconManager;
 import com.launcher.sy_ui01.adapter.AppInofAdapter;
@@ -67,8 +71,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -91,8 +93,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private static final long SPEED_CLEAR_DELAY_MS = 3000L;
     private static final long SPEED_START_DELAY_MS = 1000L;
     private static final long ACC_RESUME_DELAY_MS = 8000L;
-    private static final int LONG_PRESS = 0x05;
-    private static final int POWER = 0x49;
+    private static final int LONG_PRESS = 0x03;
+    private static final int POWER = 0x01;
     private ActivityMainBinding binding;
     private MusicWidget musicWidget;
     private AwellMediaControl mediaControl;
@@ -123,6 +125,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private AudioManager mAudioManager;
     private ImageView[] iv_weeks;
     private TextView[] tv_weeks;
+    public static final String FREEFORM_PKG_PROP = "persist.sys.lz.default_freeform_pkg";
+    public static final String FREEFORM_DEFAULT_PKG = "com.awell.localmusic";
     @SuppressLint("HandlerLeak")
     private final Handler mHandler = new Handler(Looper.getMainLooper()) {
         @Override
@@ -158,6 +162,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         contentView = binding.getRoot();
         setContentView(contentView);
+        Utils.setThemes(this,1,1);
 
         iv_weeks = new ImageView[]{ binding.ivWeatherIcon,binding.ivWeatherWeek1Icon, binding.ivWeatherWeek2Icon, binding.ivWeatherWeek3Icon, binding.ivWeatherWeek4Icon};
         tv_weeks = new TextView[]{ binding.weatherTodayWeek,binding.weatherWeek1, binding.weatherWeek2, binding.weatherWeek3, binding.weatherWeek4};
@@ -176,16 +181,26 @@ public class MainActivity extends Activity implements View.OnClickListener {
         viewConfiguration = ViewConfiguration.get(this);
         // 先初始化应用列表（占位符），再注册广播，避免广播先到导致空数据
         initAddAppView();
+        initWindow();
         initReceiver();
         initLocationListener();
 
-        if (hasLocationPermission()) {
+        if (hasLocationPermission() || SpeedSimulator.isSimEnabled()) {
             mHandler.removeMessages(MSG_START_SPEED);
             mHandler.sendEmptyMessageDelayed(MSG_START_SPEED, SPEED_START_DELAY_MS);
         }
         updateSpeedUnitText();
         configureAppDrawer();
-		 binding.getRoot().postDelayed(this::checkAndRequestPermission, 50);
+        binding.getRoot().postDelayed(this::checkAndRequestPermission, 50);
+    }
+
+    private void initWindow() {
+        //mSplitWindow = findViewById(R.id.split_window);
+        SplitManager.getInstance().init(this,1,true);
+        SplitManager.getInstance().setSplitSwitcherListener(new TransparentListener(this));
+        SplitManager.getInstance().setSplitWindow(binding.splitWindow , binding.splitWindow);
+        //mSplitFullWindow = findViewById(R.id.split_full);
+        binding.splitFull.setRadius(0);
     }
 
     /**
@@ -202,12 +217,12 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 .setIconMap(IconManager.getPackageIconMap())
                 .setPluginPackageName("com.launcher.sy_ui01")
                 .setRefresh(false)
-                .setIconSizeSame(true)
                 .setAutoWidthGap(true)
                 .setAutoHeightGap(true)
                 .setStatusBarPadding(false)
                 .setIconTextPadding(textPadding)
                 .setCellHeightDp(cellHeight)
+                .setIndicatorPanel(1)
                 .setPluginOtherBgName("ic_other_square")
                 .setIconSize(iconSize).build();
         AppsCustomizeControl.INSTANCE.setPluginThemeMode(config);
@@ -269,6 +284,15 @@ public class MainActivity extends Activity implements View.OnClickListener {
      */
     @SuppressLint("MissingPermission")
     private void startSpeedUpdates() {
+        // 调试模拟车速：仅 debug 构建且打开模拟开关时生效，原 GPS 逻辑保持不变
+        if (SpeedSimulator.isSimEnabled()) {
+            if (mLocationListener == null) {
+                LogUtil.e("startSpeedUpdates: LocationListener is null");
+                return;
+            }
+            SpeedSimulator.requestLocationUpdates(this, mHandler.getLooper(), mLocationListener);
+            return;
+        }
         if (mLocationManager == null || mLocationListener == null) {
             LogUtil.e("startSpeedUpdates: LocationManager is null");
             return;
@@ -292,7 +316,6 @@ public class MainActivity extends Activity implements View.OnClickListener {
         boolean mileUnit = isMileUnit();
         binding.carSpeedTv.setText(String.valueOf(mileUnit ? speedMph : speedKmh));
         binding.carSpeedUnitTv.setText(unitLabel(mileUnit));
-
         binding.ivCompassHand.setRotation(bearing);
 
         mHandler.removeMessages(MSG_CLEAR_SPEED);
@@ -408,7 +431,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         new Thread(() -> {
             WeatherHelper.WeatherInfo weatherInfo = WeatherHelper.getCurrentWeather(MainActivity.this);
             List<WeatherHelper.ForecastInfo> forecastInfo = WeatherHelper.getForecast(MainActivity.this);
-            LogUtil.i("loadWeatherData: huang info=>" + weatherInfo);
+            LogUtil.i("loadWeatherData: info=>" + weatherInfo);
             mHandler.post(() -> {
                 if (binding == null || iv_weeks == null || tv_weeks == null) {
                     return;
@@ -483,6 +506,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
     protected void onResume() {
         super.onResume();
         LogUtil.setLogSwitch();
+        SplitManager.getInstance().onResume(true);
         openVolume();
         refreshAppListAsync();
 		if (!isWeatherTimerRunning) {
@@ -499,7 +523,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
 
     private void initAddAppView() {
         placeholderInfo = createPlaceholder();
-        appInfoAdapter = new AppInofAdapter(this, showAppInfoList, showPopupI, addSelectAppCallback);
+        appInfoAdapter = new AppInofAdapter(this, showAppInfoList, showPopupI, addSelectAppCallback,
+                this::launchApp);
         binding.rv.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
 
         // item 水平方向间距，首尾与容器的间距一致
@@ -621,12 +646,41 @@ public class MainActivity extends Activity implements View.OnClickListener {
         return apps.removeIf(appInfo -> appInfo != null && packageName.equals(appInfo.package_name));
     }
 
+    /** 点击车机箭头：弹出全部应用，选中的应用设为自由窗口默认应用 */
+    private final AddSelectAppCallback freeformSelectCallback = new AddSelectAppCallback() {
+        @Override
+        public void addAppInfo(AppInfo appInfo) {
+            if (appInfo == null || TextUtils.isEmpty(appInfo.package_name)) {
+                return;
+            }
+            setFreeformPackage(appInfo.package_name);
+            dismissPopup();
+        }
+
+        @Override
+        public void removeAppInfo(String packageName) {
+        }
+    };
+
+    private void setFreeformPackage(String pkgName) {
+        String oldPkgName = SystemProperties.get(FREEFORM_PKG_PROP ,FREEFORM_DEFAULT_PKG);
+        if(!TextUtils.isEmpty(pkgName) && !pkgName.equals(oldPkgName)) {
+            LogUtil.i("setFreeformPackage: " + pkgName);
+            SplitManager.getInstance().setSplitPkgName(pkgName);
+            SystemProperties.set(FREEFORM_PKG_PROP, pkgName);
+        }
+    }
+
     /**
      * 弹出“全部应用”选择框。
      * 必须使用 TYPE_APPLICATION_OVERLAY：普通 PopupWindow 是 Activity 的子窗口，
      * 会被裁剪在 Activity 窗口内，无法遮住状态栏。
      */
     private void showPopupAllApps() {
+        showPopupAllApps(addSelectAppCallback);
+    }
+
+    private void showPopupAllApps(AddSelectAppCallback callback) {
         if (popupWindow != null && popupWindow.isShowing()) {
             return;
         }
@@ -653,7 +707,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
             }
         });
         recyclerView.setLayoutManager(new GridLayoutManager(this, 2, RecyclerView.HORIZONTAL, false));
-        recyclerView.setAdapter(new AppPopAdapter(this, allAppInfoList, addSelectAppCallback));
+        recyclerView.setAdapter(new AppPopAdapter(this, allAppInfoList, callback));
 
         popupView.setOnClickListener(v -> window.dismiss());
         window.setOnDismissListener(() -> {
@@ -674,16 +728,25 @@ public class MainActivity extends Activity implements View.OnClickListener {
     }
 
     private void showAllApps() {
+        if (SplitManager.getInstance().mIsSpltWindowShowing) {
+            //表示隐藏小窗口应用显示你的车速布局控件
+            SplitManager.getInstance().hideTargetSplitWindow(binding.splitWindow);
+        }
         AppsCustomizeControl.INSTANCE.showApps(findViewById(android.R.id.content));
     }
 
     @Override
     public void onBackPressed() {
+        LogUtil.d("onBackPressed");
         if (popupWindow != null && popupWindow.isShowing()) {
             dismissPopup();
             return;
         }
         AppsCustomizeControl.INSTANCE.hideApps();
+        //if (mSplitWindow != null) {
+            //表示显示小窗口应用，覆盖在你的车速布局控件来进行显示
+            SplitManager.getInstance().showTargetSplitWindow(binding.splitWindow);
+       // }
     }
 
     @Override
@@ -718,6 +781,10 @@ public class MainActivity extends Activity implements View.OnClickListener {
     }
 
     private void stopSpeedUpdates() {
+        // 清理调试模拟（未开启模拟时无操作）
+        if (mLocationListener != null) {
+            SpeedSimulator.removeUpdates(mLocationListener);
+        }
         if (mLocationManager != null && mLocationListener != null) {
             try {
                 mLocationManager.removeUpdates(mLocationListener);
@@ -738,15 +805,15 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 showAllApps();
                 break;
             case R.id.hotset_volume:
-
-                if(mAudioManager != null && mAudioManager.getRingerMode() == AudioManager.RINGER_MODE_NORMAL)
-                {
-                    mAudioManager.setRingerMode(AudioManager.RINGER_MODE_SILENT);
-                    binding.hotsetVolume.setImageResource(R.drawable.volume_mute);
-                }else {
-                    mAudioManager.setRingerMode(AudioManager.RINGER_MODE_NORMAL);
-                    binding.hotsetVolume.setImageResource(R.drawable.volume_normal);
-                }
+                sendKeyBroadcast(POWER, 0x05);
+//                if(mAudioManager != null && mAudioManager.getRingerMode() == AudioManager.RINGER_MODE_NORMAL)
+//                {
+//                    mAudioManager.setRingerMode(AudioManager.RINGER_MODE_SILENT);
+//                    binding.hotsetVolume.setImageResource(R.drawable.volume_mute);
+//                }else {
+//                    mAudioManager.setRingerMode(AudioManager.RINGER_MODE_NORMAL);
+//                    binding.hotsetVolume.setImageResource(R.drawable.volume_normal);
+//                }
                 break;
             case R.id.ll_time:
                 startActivity(new Intent(Settings.ACTION_DATE_SETTINGS));
@@ -760,6 +827,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
 
              case R.id.iv_weather_bg:
                  launchApp("com.awell.weather");
+                break;
+            case R.id.car_arrow:
+                showPopupAllApps(freeformSelectCallback);
                 break;
             default:
                 break;
@@ -782,12 +852,19 @@ public class MainActivity extends Activity implements View.OnClickListener {
     }
 
     private void launchApp(String packageName) {
-        Intent intent = getPackageManager().getLaunchIntentForPackage(packageName);
-        if (intent == null) {
-            LogUtil.e("launchApp: no launch intent for " + packageName);
-            return;
+
+        if(SplitManager.getInstance().checkSplitAndStart(packageName,true)) {
+            //startActivity(mStartTargetActivityIntent);
+            SplitManager.getInstance().setSplitFullWindow(binding.splitFull , binding.splitFull);
+        }else {
+
+            Intent intent = getPackageManager().getLaunchIntentForPackage(packageName);
+            if (intent == null) {
+                LogUtil.e("launchApp: no launch intent for " + packageName);
+                return;
+            }
+            startActivity(intent);
         }
-        startActivity(intent);
     }
 
     private boolean isPackageInstalled(String packageName) {
@@ -869,12 +946,22 @@ public class MainActivity extends Activity implements View.OnClickListener {
         }
     };
 
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        //freeform
+        return super.onTouchEvent(event);
+    }
+
     /**
      * 重写只为长按弹出壁纸选择
      */
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         // 先让子 View 处理事件
+        //如果是大窗口全屏模式，那么焦点事件就全部给到系统自己分发处理，不然的大窗口里面SplitTextureView收不到完整的事件
+        if (SplitManager.getInstance().isFullMode()) {
+            return  super.dispatchTouchEvent(ev);
+        }
         boolean consumed = super.dispatchTouchEvent(ev);
 
         switch (ev.getActionMasked()) {

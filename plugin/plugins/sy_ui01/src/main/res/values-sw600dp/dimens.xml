@@ -49,5 +49,6 @@
     <dimen name="compass_hand_width">19dp</dimen>
     <dimen name="compass_hand_height">99dp</dimen>
     <dimen name="weather_info_text_size">24sp</dimen>
+    <dimen name="car_arrow_size">40dp</dimen>
 
 </resources>

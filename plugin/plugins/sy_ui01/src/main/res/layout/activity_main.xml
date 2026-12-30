@@ -103,6 +103,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:scaleType="fitXY"
+        android:onClick="onClick"
         android:src="@drawable/ic_weather_bg"
         app:layout_constraintBottom_toBottomOf="@+id/guideline_weather_bottom"
         app:layout_constraintEnd_toStartOf="@+id/guideline_left1"
@@ -581,18 +582,6 @@
             android:paddingEnd="@dimen/space_item_offset" />
     </LinearLayout>
 
-    <!--freerorm-->
-    <ImageView
-        android:id="@+id/freerorm_card"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:scaleType="fitXY"
-        android:src="@drawable/freeform_bg"
-        app:layout_constraintBottom_toBottomOf="@+id/guideline_freeform_bottom"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_right"
-        app:layout_constraintStart_toStartOf="@+id/guideline_right1"
-        app:layout_constraintTop_toTopOf="@+id/guideline_top" />
-
     <!--car-->
     <ImageView
         android:id="@+id/car_card"
@@ -605,6 +594,18 @@
         app:layout_constraintStart_toStartOf="@+id/guideline_right1"
         app:layout_constraintTop_toTopOf="@+id/guideline_car_top" />
 
+    <ImageView
+        android:id="@+id/car_arrow"
+        android:layout_width="@dimen/car_arrow_size"
+        android:layout_height="@dimen/car_arrow_size"
+        android:src="@drawable/arrow"
+        android:onClick="onClick"
+        app:layout_constraintVertical_bias="0.1"
+        app:layout_constraintHorizontal_bias="0.95"
+        app:layout_constraintBottom_toBottomOf="@+id/car_card"
+        app:layout_constraintEnd_toEndOf="@+id/car_card"
+        app:layout_constraintStart_toStartOf="@+id/car_card"
+        app:layout_constraintTop_toTopOf="@+id/car_card" />
     <LinearLayout
         android:id="@+id/car_speed_layout"
         android:layout_width="wrap_content"
@@ -663,6 +664,34 @@
         app:layout_constraintEnd_toEndOf="@+id/iv_music_bg"
         app:layout_constraintStart_toStartOf="@+id/iv_music_bg"
         app:layout_constraintTop_toTopOf="@+id/iv_music_bg" />
+
+    <!--freerorm-->
+    <ImageView
+        android:id="@+id/freerorm_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/freeform_bg"
+        app:layout_constraintBottom_toBottomOf="@+id/guideline_freeform_bottom"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_right"
+        app:layout_constraintStart_toStartOf="@+id/guideline_right1"
+        app:layout_constraintTop_toTopOf="@+id/guideline_top" />
+
+
+    <com.awell.splitwindow.splitwindow.SplitTextureView
+        android:id="@+id/split_window"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/freerorm_card"
+        app:layout_constraintEnd_toEndOf="@+id/freerorm_card"
+        app:layout_constraintStart_toStartOf="@+id/freerorm_card"
+        app:layout_constraintTop_toTopOf="@+id/freerorm_card" />
+
+    <com.awell.splitwindow.splitwindow.SplitTextureView
+        android:id="@+id/split_full"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

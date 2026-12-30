@@ -78,9 +78,10 @@ dependencies {
 
         compileOnly project(path: ':app')
         compileOnly project(path: ':AwellLibrary')
+        // 分屏能力由宿主提供，插件只参与编译，避免重复打包
+        compileOnly project(path: ':AwellSplitWindow')
 
         //编译期 不会打包
-
         compileOnly libs.recyclerview
 
         compileOnly(libs.okhttp3.integration) {

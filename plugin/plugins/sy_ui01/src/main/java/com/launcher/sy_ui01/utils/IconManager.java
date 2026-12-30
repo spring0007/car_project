@@ -39,6 +39,7 @@ public final class IconManager {
         register(iconNames, iconResIds, "cn.kuwo.kwmusiccar", "ic_kuwo", R.drawable.ic_kuwo);
         register(iconNames, iconResIds, "com.awell.eqselect", "ic_jhq", R.drawable.ic_jhq);
         register(iconNames, iconResIds, "com.awell.canbus", "ic_yuanche", R.drawable.ic_yuanche);
+        register(iconNames, iconResIds, "com.awell.canbus2", "ic_yuanche", R.drawable.ic_yuanche);
         register(iconNames, iconResIds, "net.easyconn", "ic_net_easyconn", R.drawable.ic_net_easyconn);
         register(iconNames, iconResIds, "com.zjinnova.zlink", "ic_net_easyconn", R.drawable.ic_net_easyconn);
         register(iconNames, iconResIds, "com.awell.awellmanual", "ic_manual", R.drawable.ic_manual);
@@ -50,11 +51,16 @@ public final class IconManager {
         register(iconNames, iconResIds, "com.awell.themesetting", "ic_theme", R.drawable.ic_theme);
         register(iconNames, iconResIds, "com.ms.ms2160", "ic_usb_video_output", R.drawable.ic_usb_video_output);
         register(iconNames, iconResIds, "com.awell.weather", "ic_weather", R.drawable.ic_weather);
+        register(iconNames, iconResIds, "com.awell.electricfan", "ic_fan_app", R.drawable.ic_fan_app);
+        register(iconNames, iconResIds, "com.awell.carupdate", "ic_carupdate", R.drawable.ic_carupdate);
+        register(iconNames, iconResIds, "com.google.android.googlequicksearchbox", "ic_gg", R.drawable.ic_gg);
+        register(iconNames, iconResIds, "com.google.android.apps.maps", "ic_googlemap", R.drawable.ic_googlemap);
+        register(iconNames, iconResIds, "com.google.android.youtube", "ic_youtube", R.drawable.ic_youtube);
+        register(iconNames, iconResIds, "com.android.vending", "ic_playstore", R.drawable.ic_playstore);
         register(iconNames, iconResIds, ".AwellCanbusAirView", "ic_air", R.drawable.ic_air);
-        // map.put("com.awell.canbus2", R.drawable.ic_yuanche);
         //map.put("com.autonavi.amapauto", R.drawable.ic_navi);
         // map.put("com.tima.carnet.vt", R.drawable.ic_zlink);
-        //map.put("com.awell.electricfan", R.drawable.ic_fan);
+
         // map.put("com.awell.keylight", R.drawable.ic_color_light);
 
         PACKAGE_ICON_MAP = Collections.unmodifiableMap(iconNames);
