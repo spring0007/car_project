@@ -1,0 +1,40 @@
+apply plugin: 'com.android.library'
+
+android {
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildFeatures {
+        aidl true
+    }
+
+    sourceSets {
+        main {
+            aidl.srcDirs += "src/main/aidl"
+        }
+    }
+
+}
+
+dependencies {
+    implementation files('libs/mtkSystemUISharedLib.jar')
+    // 推荐 1.2.83（1.x最后稳定安全版）
+    implementation("com.alibaba:fastjson:1.2.83")
+
+    // 复用 AwellLibrary 中的隐藏 API 桩(android.os.SystemProperties 等),仅编译期引用
+    compileOnly project(path: ':AwellLibrary')
+}
